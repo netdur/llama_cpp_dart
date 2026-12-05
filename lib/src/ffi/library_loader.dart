@@ -211,7 +211,36 @@ final class LlamaLibrary {
       );
     }
 
-    final lib = DynamicLibrary.process();
+    var lib = DynamicLibrary.process();
+    if (Platform.isIOS || Platform.isMacOS) {
+      var foundInProcess = false;
+      try {
+        lib.lookup<NativeFunction<Void Function()>>('llama_backend_init');
+        foundInProcess = true;
+      } on ArgumentError {
+        foundInProcess = false;
+      }
+      if (!foundInProcess) {
+        // When llama.framework is embedded as a dynamic framework (SwiftPM
+        // binary target) and hasn't been eagerly loaded into the process
+        // global namespace, open it explicitly by its framework path.
+        for (final candidate in const [
+          'llama.framework/llama',
+          '@rpath/llama.framework/llama',
+        ]) {
+          try {
+            final opened = DynamicLibrary.open(candidate);
+            opened.lookup<NativeFunction<Void Function()>>(
+              'llama_backend_init',
+            );
+            lib = opened;
+            break;
+          } on ArgumentError {
+            // Try next candidate.
+          }
+        }
+      }
+    }
     _llamaLib = lib;
     _mtmdLib = lib; // same process namespace; mtmd is statically linked too
 
