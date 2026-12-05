@@ -3,8 +3,8 @@
 # Build an Android AAR with the Hexagon NPU + OpenCL backends enabled.
 #
 # Uses the upstream Snapdragon toolchain Docker image
-# (ghcr.io/snapdragon-toolchain/arm64-android:v0.3), which bundles the
-# Android NDK, Hexagon SDK 6.4, and OpenCL SDK pre-installed. This is
+# (ghcr.io/snapdragon-toolchain/arm64-android:v0.8), which bundles the
+# Android NDK, Hexagon SDK 6.7, and OpenCL SDK pre-installed. This is
 # the same image llama.cpp's Hexagon docs recommend.
 #
 # Output: build/android-hexagon/llama-cpp-dart-hexagon.aar
@@ -27,9 +27,9 @@ OUT_ROOT="$PROJECT_ROOT/build/android-hexagon"
 PKG_DIR="$OUT_ROOT/pkg"
 AAR_OUT="$OUT_ROOT/llama-cpp-dart-hexagon.aar"
 ABI="arm64-v8a"
-ANDROID_PLATFORM=31
+ANDROID_PLATFORM=34
 
-IMAGE="ghcr.io/snapdragon-toolchain/arm64-android:v0.3"
+IMAGE="ghcr.io/snapdragon-toolchain/arm64-android:v0.8"
 CLEAN=0
 DO_PULL=1
 
@@ -98,7 +98,7 @@ docker run --rm \
     # compile-time memory and OOM-kills cpp-httplib under Rosetta.
     # Drop -flto here — small runtime perf hit, much smaller memory
     # footprint. The vector / fast-math flags stay.
-    NOLTO_C_FLAGS='-march=armv8.7a+fp16 -fvectorize -ffp-model=fast -fno-finite-math-only -D_GNU_SOURCE'
+    NOLTO_C_FLAGS='-march=armv8.7a+fp16+dotprod+i8mm -fvectorize -ffp-model=fast -fno-finite-math-only -D_GNU_SOURCE'
     cmake --preset arm64-android-snapdragon-release \
       -B /workspace/$BUILD_DIR_REL \
       -DCMAKE_INSTALL_PREFIX=/workspace/$PKG_DIR_REL \
@@ -151,6 +151,7 @@ WANT_LIBS=(
   libggml-htp-v75.so
   libggml-htp-v79.so
   libggml-htp-v81.so
+  libggml-htp-v85.so
   libmtmd.so
 )
 COPIED=0
@@ -199,10 +200,10 @@ cat >"$STAGE_DIR/AndroidManifest.xml" <<EOF
 EOF
 
 cd "$STAGE_DIR"
-echo -n "" > /tmp/llama_cpp_dart_hexagon_empty
-zip -q classes.jar /tmp/llama_cpp_dart_hexagon_empty
-rm /tmp/llama_cpp_dart_hexagon_empty
-zip -d classes.jar llama_cpp_dart_hexagon_empty 2>/dev/null || true
+: > .classes_jar_placeholder
+zip -q classes.jar .classes_jar_placeholder
+rm .classes_jar_placeholder
+zip -q -d classes.jar .classes_jar_placeholder
 : > R.txt
 
 mkdir -p "$(dirname "$AAR_OUT")"

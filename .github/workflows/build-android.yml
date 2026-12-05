@@ -96,7 +96,7 @@ jobs:
 
       - name: build AAR (Snapdragon toolchain)
         run: tool/build_android_hexagon_aar.sh --clean
-        # Pulls ghcr.io/snapdragon-toolchain/arm64-android:v0.3 (~8 GB).
+        # Pulls ghcr.io/snapdragon-toolchain/arm64-android:v0.8 (~8 GB).
 
       - name: stage and checksum
         run: |

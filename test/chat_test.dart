@@ -130,7 +130,10 @@ void main() {
       // Use a simple ChatML template directly. Works regardless of what
       // the model has embedded — llama.cpp pattern-matches to ChatML.
       const chatml =
-          '''{% for m in messages %}<|im_start|>{{ m.role }}\n{{ m.content }}<|im_end|>\n{% endfor %}{% if add_generation_prompt %}<|im_start|>assistant\n{% endif %}''';
+          '{% for m in messages %}'
+          '<|im_start|>{{ m.role }}\n{{ m.content }}<|im_end|>\n'
+          '{% endfor %}'
+          '{% if add_generation_prompt %}<|im_start|>assistant\n{% endif %}';
 
       final chat = await engine.createChat();
       addTearDown(chat.dispose);
