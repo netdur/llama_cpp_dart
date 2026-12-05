@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.9.0-dev.13 — llama.cpp b13023, multimodal tokenization fix, in-memory KV snapshots
+
+Native rebuild required — `src/llama.cpp` moved `afeebe10` (tag `b10182`) →
+`7258196b` (tag `b13023`, `llama.cpp 1.1.1-dev` / `ggml 1.2.0`), about four
+months of upstream work.
+
+### Added
+
+- **In-memory session KV snapshots & worker chat rendering** (#114, thanks
+  @Ravinskij-Vladimir):
+  - `EngineSession.captureState()` / `restoreState(SessionSnapshot)` for
+    RAM-only KV prefix caching without disk I/O.
+  - `EngineSession.tokenCount()` and `EngineSession.kvHead()` queries.
+  - `LlamaEngine.renderChat()` to apply the model's chat template on the
+    worker isolate without generating.
+
+### Fixed
+
+- **GBNF grammar sampling aborts** (#112): apply the grammar stage before
+  truncation filters (`top_k`/`top_p`/`min_p`), skip feeding prompt tokens
+  into active grammars during prefill, and drop the duplicate
+  `sampler.accept(token)` after `llama_sampler_sample()`.
+- **Multimodal tokenization (`mtmd_tokenize`)** (#116): `MultimodalContext`
+  now sets `mtmd_input_text.text_len` (UTF-8 byte length) in both
+  `evalChunks()` and `tokenize()`. Previously the field stayed zero-filled
+  by `calloc`, causing `mtmd_tokenize` to see an empty prompt and fail with
+  a marker-count / preprocessing error on every image or audio request.
+- **`LlamaLibrary.loadFromProcess()` on iOS/macOS**: falls back to opening
+  `llama.framework/llama` / `@rpath/llama.framework/llama` when the embedded
+  dynamic framework isn't already visible in the process global symbol
+  namespace.
+
+### Changed
+
+- Regenerated FFI bindings (`lib/src/ffi/bindings.dart`) and adapted Dart
+  wrappers to upstream `llama.cpp` `b13023` C API changes:
+  - Removed wiring for `llama_context_params.defrag_thold` and
+    `llama_set_warmup` (pruned upstream in `b12347`); `ContextParams.defragThreshold`
+    and `LlamaContext.setWarmup` are retained as `@Deprecated` no-ops for
+    source/JSON compatibility.
+  - Updated `llama_sampler_init_penalties` to pass `n_vocab` (`SamplerFactory.build`
+    now requires `model:` when repeat/frequency/presence penalties are enabled).
+  - Updated `llama_sampler_init_dry` for the removed `n_ctx_train` parameter
+    and aligned `DryConfig.penaltyLastN` default to `64` (upstream now clamps
+    negative values to `0`/disabled; negative values passed from existing
+    callers fall back to `model.trainCtx`).
+  - Updated `mtmd_helper_bitmap_init_from_file` / `_from_buf` calls to pass
+    `mtmd_helper_init_opt_default()`, and handled the new
+    `MTMD_INPUT_CHUNK_TYPE_COUNT` enum sentinel.
+
 ## 0.9.0-dev.12 — Flutter plugin packaging, mobile API, deterministic teardown
 
 Supersedes 0.9.0-dev.11, which was tagged and built but rejected by
