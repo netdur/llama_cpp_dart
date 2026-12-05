@@ -36,6 +36,9 @@ final class MtmdChunk {
       mtmd_input_chunk_type.MTMD_INPUT_CHUNK_TYPE_TEXT => MtmdChunkKind.text,
       mtmd_input_chunk_type.MTMD_INPUT_CHUNK_TYPE_IMAGE => MtmdChunkKind.image,
       mtmd_input_chunk_type.MTMD_INPUT_CHUNK_TYPE_AUDIO => MtmdChunkKind.audio,
+      mtmd_input_chunk_type.MTMD_INPUT_CHUNK_TYPE_COUNT => throw StateError(
+        'Unexpected mtmd_input_chunk_type.MTMD_INPUT_CHUNK_TYPE_COUNT',
+      ),
     };
   }
 

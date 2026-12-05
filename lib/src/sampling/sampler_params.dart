@@ -134,7 +134,8 @@ final class DryConfig {
   /// Minimum match length before a penalty is applied.
   final int allowedLength;
 
-  /// Window size in tokens; `-1` means context size.
+  /// Window size in tokens; `0` disables. Defaults to `64` (matching
+  /// upstream llama.cpp); negative values fall back to `model.trainCtx`.
   final int penaltyLastN;
 
   /// Strings that break sequence matching (e.g. `'\n'`, `':'`).
@@ -144,7 +145,7 @@ final class DryConfig {
     this.multiplier = 0.0,
     this.base = 1.75,
     this.allowedLength = 2,
-    this.penaltyLastN = -1,
+    this.penaltyLastN = 64,
     this.seqBreakers = const [],
   });
 
@@ -164,7 +165,7 @@ final class DryConfig {
     multiplier: (json['multiplier'] as num?)?.toDouble() ?? 0.0,
     base: (json['base'] as num?)?.toDouble() ?? 1.75,
     allowedLength: (json['allowedLength'] as int?) ?? 2,
-    penaltyLastN: (json['penaltyLastN'] as int?) ?? -1,
+    penaltyLastN: (json['penaltyLastN'] as int?) ?? 64,
     seqBreakers:
         ((json['seqBreakers'] as List?)?.cast<String>()) ?? const <String>[],
   );

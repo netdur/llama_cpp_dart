@@ -44,7 +44,6 @@ final class LlamaContext implements Finalizable {
       ..yarn_beta_fast = params.yarnBetaFast
       ..yarn_beta_slow = params.yarnBetaSlow
       ..yarn_orig_ctx = params.yarnOrigCtx
-      ..defrag_thold = params.defragThreshold
       ..offload_kqv = params.offloadKqv
       ..embeddings = params.embeddings
       ..no_perf = params.noPerf
@@ -207,10 +206,10 @@ final class LlamaContext implements Finalizable {
     LlamaLibrary.bindings.llama_set_causal_attn(pointer, value);
   }
 
-  /// Mark the context as in a warmup phase (skips some bookkeeping for
-  /// faster first decode). Call with `false` once warmup completes.
+  /// No-op: `llama_set_warmup` was removed in upstream llama.cpp (b12347).
+  @Deprecated('Removed in upstream llama.cpp; this method is now a no-op.')
   void setWarmup(bool value) {
-    LlamaLibrary.bindings.llama_set_warmup(pointer, value);
+    _ensureAlive();
   }
 
   /// Block until pending async work on the context's compute backends has

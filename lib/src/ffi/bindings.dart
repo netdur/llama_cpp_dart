@@ -539,6 +539,31 @@ class LlamaBindings {
   late final _fputs = _fputsPtr
       .asFunction<int Function(ffi.Pointer<ffi.Char>, ffi.Pointer<FILE>)>();
 
+  int fread(
+    ffi.Pointer<ffi.Void> __ptr,
+    int __size,
+    int __nitems,
+    ffi.Pointer<FILE> __stream,
+  ) {
+    return _fread(__ptr, __size, __nitems, __stream);
+  }
+
+  late final _freadPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.UnsignedLong Function(
+            ffi.Pointer<ffi.Void>,
+            ffi.Size,
+            ffi.Size,
+            ffi.Pointer<FILE>,
+          )
+        >
+      >('fread');
+  late final _fread = _freadPtr
+      .asFunction<
+        int Function(ffi.Pointer<ffi.Void>, int, int, ffi.Pointer<FILE>)
+      >();
+
   ffi.Pointer<FILE> freopen(
     ffi.Pointer<ffi.Char> arg0,
     ffi.Pointer<ffi.Char> arg1,
@@ -747,6 +772,31 @@ class LlamaBindings {
             ffi.NativeFunction<ffi.Int Function(ffi.Pointer<ffi.Void>)>
           >,
         )
+      >();
+
+  int fwrite(
+    ffi.Pointer<ffi.Void> __ptr,
+    int __size,
+    int __nitems,
+    ffi.Pointer<FILE> __stream,
+  ) {
+    return _fwrite(__ptr, __size, __nitems, __stream);
+  }
+
+  late final _fwritePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.UnsignedLong Function(
+            ffi.Pointer<ffi.Void>,
+            ffi.Size,
+            ffi.Size,
+            ffi.Pointer<FILE>,
+          )
+        >
+      >('fwrite');
+  late final _fwrite = _fwritePtr
+      .asFunction<
+        int Function(ffi.Pointer<ffi.Void>, int, int, ffi.Pointer<FILE>)
       >();
 
   int getc(ffi.Pointer<FILE> arg0) {
@@ -1035,62 +1085,6 @@ class LlamaBindings {
         >
       >('ggml_add');
   late final _ggml_add = _ggml_addPtr
-      .asFunction<
-        ffi.Pointer<ggml_tensor> Function(
-          ffi.Pointer<ggml_context>,
-          ffi.Pointer<ggml_tensor>,
-          ffi.Pointer<ggml_tensor>,
-        )
-      >();
-
-  @Deprecated('use ggml_add instead')
-  ffi.Pointer<ggml_tensor> ggml_add1(
-    ffi.Pointer<ggml_context> ctx,
-    ffi.Pointer<ggml_tensor> a,
-    ffi.Pointer<ggml_tensor> b,
-  ) {
-    return _ggml_add1(ctx, a, b);
-  }
-
-  late final _ggml_add1Ptr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<ggml_tensor> Function(
-            ffi.Pointer<ggml_context>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Pointer<ggml_tensor>,
-          )
-        >
-      >('ggml_add1');
-  late final _ggml_add1 = _ggml_add1Ptr
-      .asFunction<
-        ffi.Pointer<ggml_tensor> Function(
-          ffi.Pointer<ggml_context>,
-          ffi.Pointer<ggml_tensor>,
-          ffi.Pointer<ggml_tensor>,
-        )
-      >();
-
-  @Deprecated('use ggml_add_inplace instead')
-  ffi.Pointer<ggml_tensor> ggml_add1_inplace(
-    ffi.Pointer<ggml_context> ctx,
-    ffi.Pointer<ggml_tensor> a,
-    ffi.Pointer<ggml_tensor> b,
-  ) {
-    return _ggml_add1_inplace(ctx, a, b);
-  }
-
-  late final _ggml_add1_inplacePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<ggml_tensor> Function(
-            ffi.Pointer<ggml_context>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Pointer<ggml_tensor>,
-          )
-        >
-      >('ggml_add1_inplace');
-  late final _ggml_add1_inplace = _ggml_add1_inplacePtr
       .asFunction<
         ffi.Pointer<ggml_tensor> Function(
           ffi.Pointer<ggml_context>,
@@ -1690,6 +1684,34 @@ class LlamaBindings {
             ggml_backend_buffer_t Function(ggml_backend_buffer_type_t, int)
           >();
 
+  ggml_backend_buffer_t ggml_backend_buft_alloc_buffer_n(
+    ggml_backend_buffer_type_t buft,
+    ffi.Pointer<ffi.Pointer<ggml_tensor>> tensors,
+    int n_tensors,
+  ) {
+    return _ggml_backend_buft_alloc_buffer_n(buft, tensors, n_tensors);
+  }
+
+  late final _ggml_backend_buft_alloc_buffer_nPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ggml_backend_buffer_t Function(
+            ggml_backend_buffer_type_t,
+            ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+            ffi.Int,
+          )
+        >
+      >('ggml_backend_buft_alloc_buffer_n');
+  late final _ggml_backend_buft_alloc_buffer_n =
+      _ggml_backend_buft_alloc_buffer_nPtr
+          .asFunction<
+            ggml_backend_buffer_t Function(
+              ggml_backend_buffer_type_t,
+              ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+              int,
+            )
+          >();
+
   int ggml_backend_buft_get_alignment(ggml_backend_buffer_type_t buft) {
     return _ggml_backend_buft_get_alignment(buft);
   }
@@ -1722,6 +1744,34 @@ class LlamaBindings {
       _ggml_backend_buft_get_alloc_sizePtr
           .asFunction<
             int Function(ggml_backend_buffer_type_t, ffi.Pointer<ggml_tensor>)
+          >();
+
+  int ggml_backend_buft_get_alloc_size_n(
+    ggml_backend_buffer_type_t buft,
+    ffi.Pointer<ffi.Pointer<ggml_tensor>> tensors,
+    int n_tensors,
+  ) {
+    return _ggml_backend_buft_get_alloc_size_n(buft, tensors, n_tensors);
+  }
+
+  late final _ggml_backend_buft_get_alloc_size_nPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Size Function(
+            ggml_backend_buffer_type_t,
+            ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+            ffi.Int,
+          )
+        >
+      >('ggml_backend_buft_get_alloc_size_n');
+  late final _ggml_backend_buft_get_alloc_size_n =
+      _ggml_backend_buft_get_alloc_size_nPtr
+          .asFunction<
+            int Function(
+              ggml_backend_buffer_type_t,
+              ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+              int,
+            )
           >();
 
   ggml_backend_dev_t ggml_backend_buft_get_device(
@@ -3071,6 +3121,34 @@ class LlamaBindings {
   late final _ggml_backend_sched_reset = _ggml_backend_sched_resetPtr
       .asFunction<void Function(ggml_backend_sched_t)>();
 
+  void ggml_backend_sched_set_copy_callback(
+    ggml_backend_sched_t sched,
+    ggml_backend_sched_copy_callback callback,
+    ffi.Pointer<ffi.Void> user_data,
+  ) {
+    return _ggml_backend_sched_set_copy_callback(sched, callback, user_data);
+  }
+
+  late final _ggml_backend_sched_set_copy_callbackPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ggml_backend_sched_t,
+            ggml_backend_sched_copy_callback,
+            ffi.Pointer<ffi.Void>,
+          )
+        >
+      >('ggml_backend_sched_set_copy_callback');
+  late final _ggml_backend_sched_set_copy_callback =
+      _ggml_backend_sched_set_copy_callbackPtr
+          .asFunction<
+            void Function(
+              ggml_backend_sched_t,
+              ggml_backend_sched_copy_callback,
+              ffi.Pointer<ffi.Void>,
+            )
+          >();
+
   void ggml_backend_sched_set_eval_callback(
     ggml_backend_sched_t sched,
     ggml_backend_sched_eval_callback callback,
@@ -3095,6 +3173,34 @@ class LlamaBindings {
             void Function(
               ggml_backend_sched_t,
               ggml_backend_sched_eval_callback,
+              ffi.Pointer<ffi.Void>,
+            )
+          >();
+
+  void ggml_backend_sched_set_realloc_callback(
+    ggml_backend_sched_t sched,
+    ggml_backend_sched_realloc_callback callback,
+    ffi.Pointer<ffi.Void> user_data,
+  ) {
+    return _ggml_backend_sched_set_realloc_callback(sched, callback, user_data);
+  }
+
+  late final _ggml_backend_sched_set_realloc_callbackPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ggml_backend_sched_t,
+            ggml_backend_sched_realloc_callback,
+            ffi.Pointer<ffi.Void>,
+          )
+        >
+      >('ggml_backend_sched_set_realloc_callback');
+  late final _ggml_backend_sched_set_realloc_callback =
+      _ggml_backend_sched_set_realloc_callbackPtr
+          .asFunction<
+            void Function(
+              ggml_backend_sched_t,
+              ggml_backend_sched_realloc_callback,
               ffi.Pointer<ffi.Void>,
             )
           >();
@@ -3279,6 +3385,33 @@ class LlamaBindings {
             )
           >();
 
+  void ggml_backend_tensor_copy_n(
+    ffi.Pointer<ffi.Pointer<ggml_tensor>> srcs,
+    ffi.Pointer<ffi.Pointer<ggml_tensor>> dsts,
+    int n_tensors,
+  ) {
+    return _ggml_backend_tensor_copy_n(srcs, dsts, n_tensors);
+  }
+
+  late final _ggml_backend_tensor_copy_nPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+            ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+            ffi.Size,
+          )
+        >
+      >('ggml_backend_tensor_copy_n');
+  late final _ggml_backend_tensor_copy_n = _ggml_backend_tensor_copy_nPtr
+      .asFunction<
+        void Function(
+          ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+          ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+          int,
+        )
+      >();
+
   void ggml_backend_tensor_get(
     ffi.Pointer<ggml_tensor> tensor,
     ffi.Pointer<ffi.Void> data,
@@ -3432,6 +3565,49 @@ class LlamaBindings {
           ffi.Pointer<ggml_tensor>,
           ffi.Pointer<ffi.Void>,
           int,
+          int,
+        )
+      >();
+
+  void ggml_backend_tensor_get_n(
+    ffi.Pointer<ffi.Pointer<ggml_tensor>> tensors,
+    ffi.Pointer<ffi.Void> data,
+    ffi.Pointer<ffi.Size> offsets,
+    ffi.Pointer<ffi.Size> sizes,
+    ffi.Pointer<ffi.Size> data_offsets,
+    int n_tensors,
+  ) {
+    return _ggml_backend_tensor_get_n(
+      tensors,
+      data,
+      offsets,
+      sizes,
+      data_offsets,
+      n_tensors,
+    );
+  }
+
+  late final _ggml_backend_tensor_get_nPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+            ffi.Pointer<ffi.Void>,
+            ffi.Pointer<ffi.Size>,
+            ffi.Pointer<ffi.Size>,
+            ffi.Pointer<ffi.Size>,
+            ffi.Size,
+          )
+        >
+      >('ggml_backend_tensor_get_n');
+  late final _ggml_backend_tensor_get_n = _ggml_backend_tensor_get_nPtr
+      .asFunction<
+        void Function(
+          ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+          ffi.Pointer<ffi.Void>,
+          ffi.Pointer<ffi.Size>,
+          ffi.Pointer<ffi.Size>,
+          ffi.Pointer<ffi.Size>,
           int,
         )
       >();
@@ -3616,6 +3792,49 @@ class LlamaBindings {
         )
       >();
 
+  void ggml_backend_tensor_set_n(
+    ffi.Pointer<ffi.Pointer<ggml_tensor>> tensors,
+    ffi.Pointer<ffi.Void> data,
+    ffi.Pointer<ffi.Size> offsets,
+    ffi.Pointer<ffi.Size> sizes,
+    ffi.Pointer<ffi.Size> data_offsets,
+    int n_tensors,
+  ) {
+    return _ggml_backend_tensor_set_n(
+      tensors,
+      data,
+      offsets,
+      sizes,
+      data_offsets,
+      n_tensors,
+    );
+  }
+
+  late final _ggml_backend_tensor_set_nPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+            ffi.Pointer<ffi.Void>,
+            ffi.Pointer<ffi.Size>,
+            ffi.Pointer<ffi.Size>,
+            ffi.Pointer<ffi.Size>,
+            ffi.Size,
+          )
+        >
+      >('ggml_backend_tensor_set_n');
+  late final _ggml_backend_tensor_set_n = _ggml_backend_tensor_set_nPtr
+      .asFunction<
+        void Function(
+          ffi.Pointer<ffi.Pointer<ggml_tensor>>,
+          ffi.Pointer<ffi.Void>,
+          ffi.Pointer<ffi.Size>,
+          ffi.Pointer<ffi.Size>,
+          ffi.Pointer<ffi.Size>,
+          int,
+        )
+      >();
+
   void ggml_backend_unload(ggml_backend_reg_t reg) {
     return _ggml_backend_unload(reg);
   }
@@ -3724,6 +3943,24 @@ class LlamaBindings {
         >
       >('ggml_build_forward_expand');
   late final _ggml_build_forward_expand = _ggml_build_forward_expandPtr
+      .asFunction<
+        void Function(ffi.Pointer<ggml_cgraph>, ffi.Pointer<ggml_tensor>)
+      >();
+
+  void ggml_build_forward_order(
+    ffi.Pointer<ggml_cgraph> cgraph,
+    ffi.Pointer<ggml_tensor> tensor,
+  ) {
+    return _ggml_build_forward_order(cgraph, tensor);
+  }
+
+  late final _ggml_build_forward_orderPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<ggml_cgraph>, ffi.Pointer<ggml_tensor>)
+        >
+      >('ggml_build_forward_order');
+  late final _ggml_build_forward_order = _ggml_build_forward_orderPtr
       .asFunction<
         void Function(ffi.Pointer<ggml_cgraph>, ffi.Pointer<ggml_tensor>)
       >();
@@ -3872,6 +4109,36 @@ class LlamaBindings {
         >
       >('ggml_clamp');
   late final _ggml_clamp = _ggml_clampPtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(
+          ffi.Pointer<ggml_context>,
+          ffi.Pointer<ggml_tensor>,
+          double,
+          double,
+        )
+      >();
+
+  ffi.Pointer<ggml_tensor> ggml_clamp_inplace(
+    ffi.Pointer<ggml_context> ctx,
+    ffi.Pointer<ggml_tensor> a,
+    double min,
+    double max,
+  ) {
+    return _ggml_clamp_inplace(ctx, a, min, max);
+  }
+
+  late final _ggml_clamp_inplacePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ggml_tensor> Function(
+            ffi.Pointer<ggml_context>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Float,
+            ffi.Float,
+          )
+        >
+      >('ggml_clamp_inplace');
+  late final _ggml_clamp_inplace = _ggml_clamp_inplacePtr
       .asFunction<
         ffi.Pointer<ggml_tensor> Function(
           ffi.Pointer<ggml_context>,
@@ -5421,114 +5688,6 @@ class LlamaBindings {
         )
       >();
 
-  ffi.Pointer<ggml_tensor> ggml_diag_mask_inf(
-    ffi.Pointer<ggml_context> ctx,
-    ffi.Pointer<ggml_tensor> a,
-    int n_past,
-  ) {
-    return _ggml_diag_mask_inf(ctx, a, n_past);
-  }
-
-  late final _ggml_diag_mask_infPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<ggml_tensor> Function(
-            ffi.Pointer<ggml_context>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Int,
-          )
-        >
-      >('ggml_diag_mask_inf');
-  late final _ggml_diag_mask_inf = _ggml_diag_mask_infPtr
-      .asFunction<
-        ffi.Pointer<ggml_tensor> Function(
-          ffi.Pointer<ggml_context>,
-          ffi.Pointer<ggml_tensor>,
-          int,
-        )
-      >();
-
-  ffi.Pointer<ggml_tensor> ggml_diag_mask_inf_inplace(
-    ffi.Pointer<ggml_context> ctx,
-    ffi.Pointer<ggml_tensor> a,
-    int n_past,
-  ) {
-    return _ggml_diag_mask_inf_inplace(ctx, a, n_past);
-  }
-
-  late final _ggml_diag_mask_inf_inplacePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<ggml_tensor> Function(
-            ffi.Pointer<ggml_context>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Int,
-          )
-        >
-      >('ggml_diag_mask_inf_inplace');
-  late final _ggml_diag_mask_inf_inplace = _ggml_diag_mask_inf_inplacePtr
-      .asFunction<
-        ffi.Pointer<ggml_tensor> Function(
-          ffi.Pointer<ggml_context>,
-          ffi.Pointer<ggml_tensor>,
-          int,
-        )
-      >();
-
-  ffi.Pointer<ggml_tensor> ggml_diag_mask_zero(
-    ffi.Pointer<ggml_context> ctx,
-    ffi.Pointer<ggml_tensor> a,
-    int n_past,
-  ) {
-    return _ggml_diag_mask_zero(ctx, a, n_past);
-  }
-
-  late final _ggml_diag_mask_zeroPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<ggml_tensor> Function(
-            ffi.Pointer<ggml_context>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Int,
-          )
-        >
-      >('ggml_diag_mask_zero');
-  late final _ggml_diag_mask_zero = _ggml_diag_mask_zeroPtr
-      .asFunction<
-        ffi.Pointer<ggml_tensor> Function(
-          ffi.Pointer<ggml_context>,
-          ffi.Pointer<ggml_tensor>,
-          int,
-        )
-      >();
-
-  ffi.Pointer<ggml_tensor> ggml_diag_mask_zero_inplace(
-    ffi.Pointer<ggml_context> ctx,
-    ffi.Pointer<ggml_tensor> a,
-    int n_past,
-  ) {
-    return _ggml_diag_mask_zero_inplace(ctx, a, n_past);
-  }
-
-  late final _ggml_diag_mask_zero_inplacePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<ggml_tensor> Function(
-            ffi.Pointer<ggml_context>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Int,
-          )
-        >
-      >('ggml_diag_mask_zero_inplace');
-  late final _ggml_diag_mask_zero_inplace = _ggml_diag_mask_zero_inplacePtr
-      .asFunction<
-        ffi.Pointer<ggml_tensor> Function(
-          ffi.Pointer<ggml_context>,
-          ffi.Pointer<ggml_tensor>,
-          int,
-        )
-      >();
-
   ffi.Pointer<ggml_tensor> ggml_div(
     ffi.Pointer<ggml_context> ctx,
     ffi.Pointer<ggml_tensor> a,
@@ -5676,6 +5835,36 @@ class LlamaBindings {
           ffi.Pointer<ggml_context>,
           ffi.Pointer<ggml_tensor>,
           ffi.Pointer<ggml_tensor>,
+        )
+      >();
+
+  ffi.Pointer<ggml_tensor> ggml_dsv4_hc_pre_gated(
+    ffi.Pointer<ggml_context> ctx,
+    ffi.Pointer<ggml_tensor> x,
+    ffi.Pointer<ggml_tensor> gate,
+    double scale,
+  ) {
+    return _ggml_dsv4_hc_pre_gated(ctx, x, gate, scale);
+  }
+
+  late final _ggml_dsv4_hc_pre_gatedPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ggml_tensor> Function(
+            ffi.Pointer<ggml_context>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Float,
+          )
+        >
+      >('ggml_dsv4_hc_pre_gated');
+  late final _ggml_dsv4_hc_pre_gated = _ggml_dsv4_hc_pre_gatedPtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(
+          ffi.Pointer<ggml_context>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          double,
         )
       >();
 
@@ -6047,6 +6236,36 @@ class LlamaBindings {
         )
       >();
 
+  @Deprecated('use ggml_flash_attn_ext_set_bias instead')
+  void ggml_flash_attn_ext_add_indexed_bias(
+    ffi.Pointer<ggml_tensor> a,
+    ffi.Pointer<ggml_tensor> bias,
+    ffi.Pointer<ggml_tensor> bias_idxs,
+  ) {
+    return _ggml_flash_attn_ext_add_indexed_bias(a, bias, bias_idxs);
+  }
+
+  late final _ggml_flash_attn_ext_add_indexed_biasPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+          )
+        >
+      >('ggml_flash_attn_ext_add_indexed_bias');
+  late final _ggml_flash_attn_ext_add_indexed_bias =
+      _ggml_flash_attn_ext_add_indexed_biasPtr
+          .asFunction<
+            void Function(
+              ffi.Pointer<ggml_tensor>,
+              ffi.Pointer<ggml_tensor>,
+              ffi.Pointer<ggml_tensor>,
+            )
+          >();
+
+  @Deprecated('use ggml_flash_attn_ext_set_sinks instead')
   void ggml_flash_attn_ext_add_sinks(
     ffi.Pointer<ggml_tensor> a,
     ffi.Pointer<ggml_tensor> sinks,
@@ -6076,21 +6295,135 @@ class LlamaBindings {
   late final _ggml_flash_attn_ext_get_prec = _ggml_flash_attn_ext_get_precPtr
       .asFunction<int Function(ffi.Pointer<ggml_tensor>)>();
 
-  void ggml_flash_attn_ext_set_prec(
-    ffi.Pointer<ggml_tensor> a,
-    ggml_prec prec,
-  ) {
-    return _ggml_flash_attn_ext_set_prec(a, prec.value);
+  @Deprecated('use ggml_flash_attn_ext_bias_is_indexed instead')
+  bool ggml_flash_attn_ext_has_indexed_bias(ffi.Pointer<ggml_tensor> a) {
+    return _ggml_flash_attn_ext_has_indexed_bias(a);
   }
 
-  late final _ggml_flash_attn_ext_set_precPtr =
+  late final _ggml_flash_attn_ext_has_indexed_biasPtr =
+      _lookup<ffi.NativeFunction<ffi.Bool Function(ffi.Pointer<ggml_tensor>)>>(
+        'ggml_flash_attn_ext_has_indexed_bias',
+      );
+  late final _ggml_flash_attn_ext_has_indexed_bias =
+      _ggml_flash_attn_ext_has_indexed_biasPtr
+          .asFunction<bool Function(ffi.Pointer<ggml_tensor>)>();
+
+  ffi.Pointer<ggml_tensor> ggml_flash_attn_ext_rows(
+    ffi.Pointer<ggml_context> ctx,
+    ffi.Pointer<ggml_tensor> q,
+    ffi.Pointer<ggml_tensor> k,
+    ffi.Pointer<ggml_tensor> v,
+    ffi.Pointer<ggml_tensor> mask,
+    ffi.Pointer<ggml_tensor> kv_rows,
+    double scale,
+    double max_bias,
+    double logit_softcap,
+  ) {
+    return _ggml_flash_attn_ext_rows(
+      ctx,
+      q,
+      k,
+      v,
+      mask,
+      kv_rows,
+      scale,
+      max_bias,
+      logit_softcap,
+    );
+  }
+
+  late final _ggml_flash_attn_ext_rowsPtr =
       _lookup<
         ffi.NativeFunction<
-          ffi.Void Function(ffi.Pointer<ggml_tensor>, ffi.UnsignedInt)
+          ffi.Pointer<ggml_tensor> Function(
+            ffi.Pointer<ggml_context>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Float,
+            ffi.Float,
+            ffi.Float,
+          )
         >
-      >('ggml_flash_attn_ext_set_prec');
-  late final _ggml_flash_attn_ext_set_prec = _ggml_flash_attn_ext_set_precPtr
-      .asFunction<void Function(ffi.Pointer<ggml_tensor>, int)>();
+      >('ggml_flash_attn_ext_rows');
+  late final _ggml_flash_attn_ext_rows = _ggml_flash_attn_ext_rowsPtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(
+          ffi.Pointer<ggml_context>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          double,
+          double,
+          double,
+        )
+      >();
+
+  void ggml_flash_attn_ext_set_bias(
+    ffi.Pointer<ggml_tensor> a,
+    ffi.Pointer<ggml_tensor> bias,
+    ffi.Pointer<ggml_tensor> bias_idxs,
+  ) {
+    return _ggml_flash_attn_ext_set_bias(a, bias, bias_idxs);
+  }
+
+  late final _ggml_flash_attn_ext_set_biasPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+          )
+        >
+      >('ggml_flash_attn_ext_set_bias');
+  late final _ggml_flash_attn_ext_set_bias = _ggml_flash_attn_ext_set_biasPtr
+      .asFunction<
+        void Function(
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+        )
+      >();
+
+  void ggml_flash_attn_ext_set_n_kv_max(
+    ffi.Pointer<ggml_tensor> a,
+    int n_kv_max,
+  ) {
+    return _ggml_flash_attn_ext_set_n_kv_max(a, n_kv_max);
+  }
+
+  late final _ggml_flash_attn_ext_set_n_kv_maxPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<ggml_tensor>, ffi.Int32)
+        >
+      >('ggml_flash_attn_ext_set_n_kv_max');
+  late final _ggml_flash_attn_ext_set_n_kv_max =
+      _ggml_flash_attn_ext_set_n_kv_maxPtr
+          .asFunction<void Function(ffi.Pointer<ggml_tensor>, int)>();
+
+  void ggml_flash_attn_ext_set_sinks(
+    ffi.Pointer<ggml_tensor> a,
+    ffi.Pointer<ggml_tensor> sinks,
+  ) {
+    return _ggml_flash_attn_ext_set_sinks(a, sinks);
+  }
+
+  late final _ggml_flash_attn_ext_set_sinksPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<ggml_tensor>, ffi.Pointer<ggml_tensor>)
+        >
+      >('ggml_flash_attn_ext_set_sinks');
+  late final _ggml_flash_attn_ext_set_sinks = _ggml_flash_attn_ext_set_sinksPtr
+      .asFunction<
+        void Function(ffi.Pointer<ggml_tensor>, ffi.Pointer<ggml_tensor>)
+      >();
 
   ffi.Pointer<ggml_tensor> ggml_floor(
     ffi.Pointer<ggml_context> ctx,
@@ -6492,6 +6825,7 @@ class LlamaBindings {
         )
       >();
 
+  @Deprecated('use ggml_gated_delta_net_ext instead')
   ffi.Pointer<ggml_tensor> ggml_gated_delta_net(
     ffi.Pointer<ggml_context> ctx,
     ffi.Pointer<ggml_tensor> q,
@@ -6531,6 +6865,73 @@ class LlamaBindings {
           ffi.Pointer<ggml_tensor>,
           ffi.Pointer<ggml_tensor>,
           int,
+        )
+      >();
+
+  ffi.Pointer<ggml_tensor> ggml_gated_delta_net_ext(
+    ffi.Pointer<ggml_context> ctx,
+    ffi.Pointer<ggml_tensor> q,
+    ffi.Pointer<ggml_tensor> k,
+    ffi.Pointer<ggml_tensor> v,
+    ffi.Pointer<ggml_tensor> g,
+    ffi.Pointer<ggml_tensor> beta,
+    ffi.Pointer<ggml_tensor> state,
+    ffi.Pointer<ggml_tensor> pend_k,
+    ffi.Pointer<ggml_tensor> pend_v,
+    ffi.Pointer<ggml_tensor> pend_gb,
+    ffi.Pointer<ggml_tensor> n_rep,
+    bool keep,
+  ) {
+    return _ggml_gated_delta_net_ext(
+      ctx,
+      q,
+      k,
+      v,
+      g,
+      beta,
+      state,
+      pend_k,
+      pend_v,
+      pend_gb,
+      n_rep,
+      keep,
+    );
+  }
+
+  late final _ggml_gated_delta_net_extPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ggml_tensor> Function(
+            ffi.Pointer<ggml_context>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Bool,
+          )
+        >
+      >('ggml_gated_delta_net_ext');
+  late final _ggml_gated_delta_net_ext = _ggml_gated_delta_net_extPtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(
+          ffi.Pointer<ggml_context>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          bool,
         )
       >();
 
@@ -8822,6 +9223,39 @@ class LlamaBindings {
         )
       >();
 
+  ffi.Pointer<ggml_tensor> ggml_mul_mat_ext(
+    ffi.Pointer<ggml_context> ctx,
+    ffi.Pointer<ggml_tensor> a,
+    ffi.Pointer<ggml_tensor> b,
+    ffi.Pointer<ggml_tensor> scale_a,
+    ffi.Pointer<ggml_tensor> scale_b,
+  ) {
+    return _ggml_mul_mat_ext(ctx, a, b, scale_a, scale_b);
+  }
+
+  late final _ggml_mul_mat_extPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ggml_tensor> Function(
+            ffi.Pointer<ggml_context>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+          )
+        >
+      >('ggml_mul_mat_ext');
+  late final _ggml_mul_mat_ext = _ggml_mul_mat_extPtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(
+          ffi.Pointer<ggml_context>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+        )
+      >();
+
   ffi.Pointer<ggml_tensor> ggml_mul_mat_id(
     ffi.Pointer<ggml_context> ctx,
     ffi.Pointer<ggml_tensor> as,
@@ -8852,6 +9286,42 @@ class LlamaBindings {
         )
       >();
 
+  ffi.Pointer<ggml_tensor> ggml_mul_mat_id_ext(
+    ffi.Pointer<ggml_context> ctx,
+    ffi.Pointer<ggml_tensor> as,
+    ffi.Pointer<ggml_tensor> b,
+    ffi.Pointer<ggml_tensor> ids,
+    ffi.Pointer<ggml_tensor> scale_as,
+    ffi.Pointer<ggml_tensor> scale_b,
+  ) {
+    return _ggml_mul_mat_id_ext(ctx, as, b, ids, scale_as, scale_b);
+  }
+
+  late final _ggml_mul_mat_id_extPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ggml_tensor> Function(
+            ffi.Pointer<ggml_context>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+          )
+        >
+      >('ggml_mul_mat_id_ext');
+  late final _ggml_mul_mat_id_ext = _ggml_mul_mat_id_extPtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(
+          ffi.Pointer<ggml_context>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+        )
+      >();
+
   void ggml_mul_mat_set_hint(ffi.Pointer<ggml_tensor> a, ggml_op_hint hint) {
     return _ggml_mul_mat_set_hint(a, hint.value);
   }
@@ -8863,19 +9333,6 @@ class LlamaBindings {
         >
       >('ggml_mul_mat_set_hint');
   late final _ggml_mul_mat_set_hint = _ggml_mul_mat_set_hintPtr
-      .asFunction<void Function(ffi.Pointer<ggml_tensor>, int)>();
-
-  void ggml_mul_mat_set_prec(ffi.Pointer<ggml_tensor> a, ggml_prec prec) {
-    return _ggml_mul_mat_set_prec(a, prec.value);
-  }
-
-  late final _ggml_mul_mat_set_precPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(ffi.Pointer<ggml_tensor>, ffi.UnsignedInt)
-        >
-      >('ggml_mul_mat_set_prec');
-  late final _ggml_mul_mat_set_prec = _ggml_mul_mat_set_precPtr
       .asFunction<void Function(ffi.Pointer<ggml_tensor>, int)>();
 
   int ggml_n_dims(ffi.Pointer<ggml_tensor> tensor) {
@@ -8910,6 +9367,17 @@ class LlamaBindings {
       );
   late final _ggml_nbytes_pad = _ggml_nbytes_padPtr
       .asFunction<int Function(ffi.Pointer<ggml_tensor>)>();
+
+  bool ggml_needs_scale(ggml_type type) {
+    return _ggml_needs_scale(type.value);
+  }
+
+  late final _ggml_needs_scalePtr =
+      _lookup<ffi.NativeFunction<ffi.Bool Function(ffi.UnsignedInt)>>(
+        'ggml_needs_scale',
+      );
+  late final _ggml_needs_scale = _ggml_needs_scalePtr
+      .asFunction<bool Function(int)>();
 
   ffi.Pointer<ggml_tensor> ggml_neg(
     ffi.Pointer<ggml_context> ctx,
@@ -10535,6 +11003,56 @@ class LlamaBindings {
         )
       >();
 
+  ggml_prec ggml_prec_get_acc(ffi.Pointer<ggml_tensor> a) {
+    return ggml_prec.fromValue(_ggml_prec_get_acc(a));
+  }
+
+  late final _ggml_prec_get_accPtr =
+      _lookup<
+        ffi.NativeFunction<ffi.UnsignedInt Function(ffi.Pointer<ggml_tensor>)>
+      >('ggml_prec_get_acc');
+  late final _ggml_prec_get_acc = _ggml_prec_get_accPtr
+      .asFunction<int Function(ffi.Pointer<ggml_tensor>)>();
+
+  ggml_prec ggml_prec_get_src(ffi.Pointer<ggml_tensor> a, int idx) {
+    return ggml_prec.fromValue(_ggml_prec_get_src(a, idx));
+  }
+
+  late final _ggml_prec_get_srcPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.UnsignedInt Function(ffi.Pointer<ggml_tensor>, ffi.Int)
+        >
+      >('ggml_prec_get_src');
+  late final _ggml_prec_get_src = _ggml_prec_get_srcPtr
+      .asFunction<int Function(ffi.Pointer<ggml_tensor>, int)>();
+
+  bool ggml_prec_set_acc(ffi.Pointer<ggml_tensor> a, ggml_prec prec) {
+    return _ggml_prec_set_acc(a, prec.value);
+  }
+
+  late final _ggml_prec_set_accPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(ffi.Pointer<ggml_tensor>, ffi.UnsignedInt)
+        >
+      >('ggml_prec_set_acc');
+  late final _ggml_prec_set_acc = _ggml_prec_set_accPtr
+      .asFunction<bool Function(ffi.Pointer<ggml_tensor>, int)>();
+
+  bool ggml_prec_set_src(ffi.Pointer<ggml_tensor> a, ggml_prec prec, int idx) {
+    return _ggml_prec_set_src(a, prec.value, idx);
+  }
+
+  late final _ggml_prec_set_srcPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(ffi.Pointer<ggml_tensor>, ffi.UnsignedInt, ffi.Int)
+        >
+      >('ggml_prec_set_src');
+  late final _ggml_prec_set_src = _ggml_prec_set_srcPtr
+      .asFunction<bool Function(ffi.Pointer<ggml_tensor>, int, int)>();
+
   void ggml_print_object(ffi.Pointer<ggml_object> obj) {
     return _ggml_print_object(obj);
   }
@@ -11165,142 +11683,6 @@ class LlamaBindings {
         )
       >();
 
-  @Deprecated('use ggml_rope_ext instead')
-  ffi.Pointer<ggml_tensor> ggml_rope_custom(
-    ffi.Pointer<ggml_context> ctx,
-    ffi.Pointer<ggml_tensor> a,
-    ffi.Pointer<ggml_tensor> b,
-    int n_dims,
-    int mode,
-    int n_ctx_orig,
-    double freq_base,
-    double freq_scale,
-    double ext_factor,
-    double attn_factor,
-    double beta_fast,
-    double beta_slow,
-  ) {
-    return _ggml_rope_custom(
-      ctx,
-      a,
-      b,
-      n_dims,
-      mode,
-      n_ctx_orig,
-      freq_base,
-      freq_scale,
-      ext_factor,
-      attn_factor,
-      beta_fast,
-      beta_slow,
-    );
-  }
-
-  late final _ggml_rope_customPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<ggml_tensor> Function(
-            ffi.Pointer<ggml_context>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Int,
-            ffi.Int,
-            ffi.Int,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-          )
-        >
-      >('ggml_rope_custom');
-  late final _ggml_rope_custom = _ggml_rope_customPtr
-      .asFunction<
-        ffi.Pointer<ggml_tensor> Function(
-          ffi.Pointer<ggml_context>,
-          ffi.Pointer<ggml_tensor>,
-          ffi.Pointer<ggml_tensor>,
-          int,
-          int,
-          int,
-          double,
-          double,
-          double,
-          double,
-          double,
-          double,
-        )
-      >();
-
-  @Deprecated('use ggml_rope_ext_inplace instead')
-  ffi.Pointer<ggml_tensor> ggml_rope_custom_inplace(
-    ffi.Pointer<ggml_context> ctx,
-    ffi.Pointer<ggml_tensor> a,
-    ffi.Pointer<ggml_tensor> b,
-    int n_dims,
-    int mode,
-    int n_ctx_orig,
-    double freq_base,
-    double freq_scale,
-    double ext_factor,
-    double attn_factor,
-    double beta_fast,
-    double beta_slow,
-  ) {
-    return _ggml_rope_custom_inplace(
-      ctx,
-      a,
-      b,
-      n_dims,
-      mode,
-      n_ctx_orig,
-      freq_base,
-      freq_scale,
-      ext_factor,
-      attn_factor,
-      beta_fast,
-      beta_slow,
-    );
-  }
-
-  late final _ggml_rope_custom_inplacePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<ggml_tensor> Function(
-            ffi.Pointer<ggml_context>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Int,
-            ffi.Int,
-            ffi.Int,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-          )
-        >
-      >('ggml_rope_custom_inplace');
-  late final _ggml_rope_custom_inplace = _ggml_rope_custom_inplacePtr
-      .asFunction<
-        ffi.Pointer<ggml_tensor> Function(
-          ffi.Pointer<ggml_context>,
-          ffi.Pointer<ggml_tensor>,
-          ffi.Pointer<ggml_tensor>,
-          int,
-          int,
-          int,
-          double,
-          double,
-          double,
-          double,
-          double,
-          double,
-        )
-      >();
-
   ffi.Pointer<ggml_tensor> ggml_rope_ext(
     ffi.Pointer<ggml_context> ctx,
     ffi.Pointer<ggml_tensor> a,
@@ -11772,40 +12154,40 @@ class LlamaBindings {
         )
       >();
 
-  void ggml_rope_yarn_corr_dims(
-    int n_dims,
-    int n_ctx_orig,
-    double freq_base,
-    double beta_fast,
-    double beta_slow,
-    ffi.Pointer<ffi.Float> dims,
+  ffi.Pointer<ggml_tensor> ggml_rope_set_offset(
+    ffi.Pointer<ggml_tensor> a,
+    int n_offs,
   ) {
-    return _ggml_rope_yarn_corr_dims(
-      n_dims,
-      n_ctx_orig,
-      freq_base,
-      beta_fast,
-      beta_slow,
-      dims,
-    );
+    return _ggml_rope_set_offset(a, n_offs);
   }
 
-  late final _ggml_rope_yarn_corr_dimsPtr =
+  late final _ggml_rope_set_offsetPtr =
       _lookup<
         ffi.NativeFunction<
-          ffi.Void Function(
-            ffi.Int,
-            ffi.Int,
-            ffi.Float,
-            ffi.Float,
-            ffi.Float,
-            ffi.Pointer<ffi.Float>,
-          )
+          ffi.Pointer<ggml_tensor> Function(ffi.Pointer<ggml_tensor>, ffi.Int)
         >
-      >('ggml_rope_yarn_corr_dims');
-  late final _ggml_rope_yarn_corr_dims = _ggml_rope_yarn_corr_dimsPtr
+      >('ggml_rope_set_offset');
+  late final _ggml_rope_set_offset = _ggml_rope_set_offsetPtr
       .asFunction<
-        void Function(int, int, double, double, double, ffi.Pointer<ffi.Float>)
+        ffi.Pointer<ggml_tensor> Function(ffi.Pointer<ggml_tensor>, int)
+      >();
+
+  ffi.Pointer<ggml_tensor> ggml_rope_set_truncate(
+    ffi.Pointer<ggml_tensor> a,
+    bool truncate,
+  ) {
+    return _ggml_rope_set_truncate(a, truncate);
+  }
+
+  late final _ggml_rope_set_truncatePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ggml_tensor> Function(ffi.Pointer<ggml_tensor>, ffi.Bool)
+        >
+      >('ggml_rope_set_truncate');
+  late final _ggml_rope_set_truncate = _ggml_rope_set_truncatePtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(ffi.Pointer<ggml_tensor>, bool)
       >();
 
   ffi.Pointer<ggml_tensor> ggml_round(
@@ -12599,6 +12981,33 @@ class LlamaBindings {
         )
       >();
 
+  ffi.Pointer<ggml_tensor> ggml_sigmoid_back(
+    ffi.Pointer<ggml_context> ctx,
+    ffi.Pointer<ggml_tensor> a,
+    ffi.Pointer<ggml_tensor> b,
+  ) {
+    return _ggml_sigmoid_back(ctx, a, b);
+  }
+
+  late final _ggml_sigmoid_backPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ggml_tensor> Function(
+            ffi.Pointer<ggml_context>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+          )
+        >
+      >('ggml_sigmoid_back');
+  late final _ggml_sigmoid_back = _ggml_sigmoid_backPtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(
+          ffi.Pointer<ggml_context>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+        )
+      >();
+
   ffi.Pointer<ggml_tensor> ggml_sigmoid_inplace(
     ffi.Pointer<ggml_context> ctx,
     ffi.Pointer<ggml_tensor> a,
@@ -12743,6 +13152,33 @@ class LlamaBindings {
         ffi.Pointer<ggml_tensor> Function(
           ffi.Pointer<ggml_context>,
           ffi.Pointer<ggml_tensor>,
+        )
+      >();
+
+  ffi.Pointer<ggml_tensor> ggml_sleep(
+    ffi.Pointer<ggml_context> ctx,
+    ffi.Pointer<ggml_tensor> a,
+    int us,
+  ) {
+    return _ggml_sleep(ctx, a, us);
+  }
+
+  late final _ggml_sleepPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ggml_tensor> Function(
+            ffi.Pointer<ggml_context>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Int32,
+          )
+        >
+      >('ggml_sleep');
+  late final _ggml_sleep = _ggml_sleepPtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(
+          ffi.Pointer<ggml_context>,
+          ffi.Pointer<ggml_tensor>,
+          int,
         )
       >();
 
@@ -13161,8 +13597,9 @@ class LlamaBindings {
     ffi.Pointer<ggml_tensor> B,
     ffi.Pointer<ggml_tensor> C,
     ffi.Pointer<ggml_tensor> ids,
+    int K,
   ) {
-    return _ggml_ssm_scan(ctx, s, x, dt, A, B, C, ids);
+    return _ggml_ssm_scan(ctx, s, x, dt, A, B, C, ids, K);
   }
 
   late final _ggml_ssm_scanPtr =
@@ -13177,6 +13614,7 @@ class LlamaBindings {
             ffi.Pointer<ggml_tensor>,
             ffi.Pointer<ggml_tensor>,
             ffi.Pointer<ggml_tensor>,
+            ffi.Int64,
           )
         >
       >('ggml_ssm_scan');
@@ -13191,6 +13629,7 @@ class LlamaBindings {
           ffi.Pointer<ggml_tensor>,
           ffi.Pointer<ggml_tensor>,
           ffi.Pointer<ggml_tensor>,
+          int,
         )
       >();
 
@@ -13376,6 +13815,36 @@ class LlamaBindings {
         ffi.Pointer<ggml_tensor> Function(
           ffi.Pointer<ggml_context>,
           ffi.Pointer<ggml_tensor>,
+        )
+      >();
+
+  ffi.Pointer<ggml_tensor> ggml_swiglu_clamp(
+    ffi.Pointer<ggml_context> ctx,
+    ffi.Pointer<ggml_tensor> a,
+    ffi.Pointer<ggml_tensor> b,
+    double limit,
+  ) {
+    return _ggml_swiglu_clamp(ctx, a, b, limit);
+  }
+
+  late final _ggml_swiglu_clampPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ggml_tensor> Function(
+            ffi.Pointer<ggml_context>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Float,
+          )
+        >
+      >('ggml_swiglu_clamp');
+  late final _ggml_swiglu_clamp = _ggml_swiglu_clampPtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(
+          ffi.Pointer<ggml_context>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          double,
         )
       >();
 
@@ -13747,6 +14216,42 @@ class LlamaBindings {
         )
       >();
 
+  ffi.Pointer<ggml_tensor> ggml_top_k_mask(
+    ffi.Pointer<ggml_context> ctx,
+    ffi.Pointer<ggml_tensor> mask,
+    ffi.Pointer<ggml_tensor> top_k,
+    ffi.Pointer<ggml_tensor> score,
+    ffi.Pointer<ggml_tensor> blocks,
+    ffi.Pointer<ggml_tensor> extra,
+  ) {
+    return _ggml_top_k_mask(ctx, mask, top_k, score, blocks, extra);
+  }
+
+  late final _ggml_top_k_maskPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ggml_tensor> Function(
+            ffi.Pointer<ggml_context>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+            ffi.Pointer<ggml_tensor>,
+          )
+        >
+      >('ggml_top_k_mask');
+  late final _ggml_top_k_mask = _ggml_top_k_maskPtr
+      .asFunction<
+        ffi.Pointer<ggml_tensor> Function(
+          ffi.Pointer<ggml_context>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+          ffi.Pointer<ggml_tensor>,
+        )
+      >();
+
   ffi.Pointer<ggml_tensor> ggml_transpose(
     ffi.Pointer<ggml_context> ctx,
     ffi.Pointer<ggml_tensor> a,
@@ -13870,18 +14375,6 @@ class LlamaBindings {
       );
   late final _ggml_type_size = _ggml_type_sizePtr
       .asFunction<int Function(int)>();
-
-  @Deprecated('use ggml_row_size() instead')
-  double ggml_type_sizef(ggml_type type) {
-    return _ggml_type_sizef(type.value);
-  }
-
-  late final _ggml_type_sizefPtr =
-      _lookup<ffi.NativeFunction<ffi.Double Function(ffi.UnsignedInt)>>(
-        'ggml_type_sizef',
-      );
-  late final _ggml_type_sizef = _ggml_type_sizefPtr
-      .asFunction<double Function(int)>();
 
   ffi.Pointer<ggml_tensor> ggml_unary(
     ffi.Pointer<ggml_context> ctx,
@@ -14009,46 +14502,6 @@ class LlamaBindings {
         ffi.Pointer<ggml_tensor> Function(
           ffi.Pointer<ggml_context>,
           ffi.Pointer<ggml_tensor>,
-          int,
-          int,
-        )
-      >();
-
-  @Deprecated('use ggml_interpolate instead')
-  ffi.Pointer<ggml_tensor> ggml_upscale_ext(
-    ffi.Pointer<ggml_context> ctx,
-    ffi.Pointer<ggml_tensor> a,
-    int ne0,
-    int ne1,
-    int ne2,
-    int ne3,
-    ggml_scale_mode mode,
-  ) {
-    return _ggml_upscale_ext(ctx, a, ne0, ne1, ne2, ne3, mode.value);
-  }
-
-  late final _ggml_upscale_extPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<ggml_tensor> Function(
-            ffi.Pointer<ggml_context>,
-            ffi.Pointer<ggml_tensor>,
-            ffi.Int,
-            ffi.Int,
-            ffi.Int,
-            ffi.Int,
-            ffi.UnsignedInt,
-          )
-        >
-      >('ggml_upscale_ext');
-  late final _ggml_upscale_ext = _ggml_upscale_extPtr
-      .asFunction<
-        ffi.Pointer<ggml_tensor> Function(
-          ffi.Pointer<ggml_context>,
-          ffi.Pointer<ggml_tensor>,
-          int,
-          int,
-          int,
           int,
           int,
         )
@@ -15545,6 +15998,31 @@ class LlamaBindings {
         )
       >();
 
+  ffi.Pointer<llama_adapter_lora> llama_adapter_lora_init_from_file_ptr(
+    ffi.Pointer<llama_model> model,
+    ffi.Pointer<FILE> file,
+  ) {
+    return _llama_adapter_lora_init_from_file_ptr(model, file);
+  }
+
+  late final _llama_adapter_lora_init_from_file_ptrPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<llama_adapter_lora> Function(
+            ffi.Pointer<llama_model>,
+            ffi.Pointer<FILE>,
+          )
+        >
+      >('llama_adapter_lora_init_from_file_ptr');
+  late final _llama_adapter_lora_init_from_file_ptr =
+      _llama_adapter_lora_init_from_file_ptrPtr
+          .asFunction<
+            ffi.Pointer<llama_adapter_lora> Function(
+              ffi.Pointer<llama_model>,
+              ffi.Pointer<FILE>,
+            )
+          >();
+
   int llama_adapter_meta_count(ffi.Pointer<llama_adapter_lora> adapter) {
     return _llama_adapter_meta_count(adapter);
   }
@@ -15648,30 +16126,6 @@ class LlamaBindings {
             )
           >();
 
-  @Deprecated('use llama_vocab_get_add_bos instead')
-  bool llama_add_bos_token(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_add_bos_token(vocab);
-  }
-
-  late final _llama_add_bos_tokenPtr =
-      _lookup<ffi.NativeFunction<ffi.Bool Function(ffi.Pointer<llama_vocab>)>>(
-        'llama_add_bos_token',
-      );
-  late final _llama_add_bos_token = _llama_add_bos_tokenPtr
-      .asFunction<bool Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_get_add_eos instead')
-  bool llama_add_eos_token(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_add_eos_token(vocab);
-  }
-
-  late final _llama_add_eos_tokenPtr =
-      _lookup<ffi.NativeFunction<ffi.Bool Function(ffi.Pointer<llama_vocab>)>>(
-        'llama_add_eos_token',
-      );
-  late final _llama_add_eos_token = _llama_add_eos_tokenPtr
-      .asFunction<bool Function(ffi.Pointer<llama_vocab>)>();
-
   void llama_attach_threadpool(
     ffi.Pointer<llama_context> ctx,
     ggml_threadpool_t threadpool,
@@ -15717,6 +16171,262 @@ class LlamaBindings {
   late final _llama_backend_init = _llama_backend_initPtr
       .asFunction<void Function()>();
 
+  int llama_batch_ext_add(ffi.Pointer<llama_batch_ext> batch, int seq_id) {
+    return _llama_batch_ext_add(batch, seq_id);
+  }
+
+  late final _llama_batch_ext_addPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(ffi.Pointer<llama_batch_ext>, llama_seq_id)
+        >
+      >('llama_batch_ext_add');
+  late final _llama_batch_ext_add = _llama_batch_ext_addPtr
+      .asFunction<int Function(ffi.Pointer<llama_batch_ext>, int)>();
+
+  int llama_batch_ext_add_embd(
+    ffi.Pointer<llama_batch_ext> batch,
+    int seq_id,
+    llama_embd embd,
+  ) {
+    return _llama_batch_ext_add_embd(batch, seq_id, embd);
+  }
+
+  late final _llama_batch_ext_add_embdPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<llama_batch_ext>,
+            llama_seq_id,
+            llama_embd,
+          )
+        >
+      >('llama_batch_ext_add_embd');
+  late final _llama_batch_ext_add_embd = _llama_batch_ext_add_embdPtr
+      .asFunction<
+        int Function(ffi.Pointer<llama_batch_ext>, int, llama_embd)
+      >();
+
+  int llama_batch_ext_add_embd_row(
+    ffi.Pointer<llama_batch_ext> batch,
+    int seq_id,
+    int row,
+  ) {
+    return _llama_batch_ext_add_embd_row(batch, seq_id, row);
+  }
+
+  late final _llama_batch_ext_add_embd_rowPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<llama_batch_ext>,
+            llama_seq_id,
+            ffi.Int32,
+          )
+        >
+      >('llama_batch_ext_add_embd_row');
+  late final _llama_batch_ext_add_embd_row = _llama_batch_ext_add_embd_rowPtr
+      .asFunction<int Function(ffi.Pointer<llama_batch_ext>, int, int)>();
+
+  bool llama_batch_ext_add_seq(
+    ffi.Pointer<llama_batch_ext> batch,
+    int idx,
+    int seq_id,
+  ) {
+    return _llama_batch_ext_add_seq(batch, idx, seq_id);
+  }
+
+  late final _llama_batch_ext_add_seqPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(
+            ffi.Pointer<llama_batch_ext>,
+            ffi.Int32,
+            llama_seq_id,
+          )
+        >
+      >('llama_batch_ext_add_seq');
+  late final _llama_batch_ext_add_seq = _llama_batch_ext_add_seqPtr
+      .asFunction<bool Function(ffi.Pointer<llama_batch_ext>, int, int)>();
+
+  int llama_batch_ext_add_token(
+    ffi.Pointer<llama_batch_ext> batch,
+    int seq_id,
+    int id,
+  ) {
+    return _llama_batch_ext_add_token(batch, seq_id, id);
+  }
+
+  late final _llama_batch_ext_add_tokenPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<llama_batch_ext>,
+            llama_seq_id,
+            llama_token,
+          )
+        >
+      >('llama_batch_ext_add_token');
+  late final _llama_batch_ext_add_token = _llama_batch_ext_add_tokenPtr
+      .asFunction<int Function(ffi.Pointer<llama_batch_ext>, int, int)>();
+
+  void llama_batch_ext_clear(ffi.Pointer<llama_batch_ext> batch) {
+    return _llama_batch_ext_clear(batch);
+  }
+
+  late final _llama_batch_ext_clearPtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Void Function(ffi.Pointer<llama_batch_ext>)>
+      >('llama_batch_ext_clear');
+  late final _llama_batch_ext_clear = _llama_batch_ext_clearPtr
+      .asFunction<void Function(ffi.Pointer<llama_batch_ext>)>();
+
+  void llama_batch_ext_free(ffi.Pointer<llama_batch_ext> batch) {
+    return _llama_batch_ext_free(batch);
+  }
+
+  late final _llama_batch_ext_freePtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Void Function(ffi.Pointer<llama_batch_ext>)>
+      >('llama_batch_ext_free');
+  late final _llama_batch_ext_free = _llama_batch_ext_freePtr
+      .asFunction<void Function(ffi.Pointer<llama_batch_ext>)>();
+
+  ffi.Pointer<llama_batch_ext> llama_batch_ext_init(
+    ffi.Pointer<llama_context> ctx,
+  ) {
+    return _llama_batch_ext_init(ctx);
+  }
+
+  late final _llama_batch_ext_initPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<llama_batch_ext> Function(ffi.Pointer<llama_context>)
+        >
+      >('llama_batch_ext_init');
+  late final _llama_batch_ext_init = _llama_batch_ext_initPtr
+      .asFunction<
+        ffi.Pointer<llama_batch_ext> Function(ffi.Pointer<llama_context>)
+      >();
+
+  bool llama_batch_ext_set_embd_state(
+    ffi.Pointer<llama_batch_ext> batch,
+    int idx,
+    llama_embd embd,
+  ) {
+    return _llama_batch_ext_set_embd_state(batch, idx, embd);
+  }
+
+  late final _llama_batch_ext_set_embd_statePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(ffi.Pointer<llama_batch_ext>, ffi.Int32, llama_embd)
+        >
+      >('llama_batch_ext_set_embd_state');
+  late final _llama_batch_ext_set_embd_state =
+      _llama_batch_ext_set_embd_statePtr
+          .asFunction<
+            bool Function(ffi.Pointer<llama_batch_ext>, int, llama_embd)
+          >();
+
+  bool llama_batch_ext_set_embd_state_row(
+    ffi.Pointer<llama_batch_ext> batch,
+    int idx,
+    int row,
+  ) {
+    return _llama_batch_ext_set_embd_state_row(batch, idx, row);
+  }
+
+  late final _llama_batch_ext_set_embd_state_rowPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(ffi.Pointer<llama_batch_ext>, ffi.Int32, ffi.Int32)
+        >
+      >('llama_batch_ext_set_embd_state_row');
+  late final _llama_batch_ext_set_embd_state_row =
+      _llama_batch_ext_set_embd_state_rowPtr
+          .asFunction<bool Function(ffi.Pointer<llama_batch_ext>, int, int)>();
+
+  bool llama_batch_ext_set_embd_token(
+    ffi.Pointer<llama_batch_ext> batch,
+    int idx,
+    llama_embd embd,
+  ) {
+    return _llama_batch_ext_set_embd_token(batch, idx, embd);
+  }
+
+  late final _llama_batch_ext_set_embd_tokenPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(ffi.Pointer<llama_batch_ext>, ffi.Int32, llama_embd)
+        >
+      >('llama_batch_ext_set_embd_token');
+  late final _llama_batch_ext_set_embd_token =
+      _llama_batch_ext_set_embd_tokenPtr
+          .asFunction<
+            bool Function(ffi.Pointer<llama_batch_ext>, int, llama_embd)
+          >();
+
+  bool llama_batch_ext_set_output_embd(
+    ffi.Pointer<llama_batch_ext> batch,
+    int idx,
+    bool value,
+  ) {
+    return _llama_batch_ext_set_output_embd(batch, idx, value);
+  }
+
+  late final _llama_batch_ext_set_output_embdPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(ffi.Pointer<llama_batch_ext>, ffi.Int32, ffi.Bool)
+        >
+      >('llama_batch_ext_set_output_embd');
+  late final _llama_batch_ext_set_output_embd =
+      _llama_batch_ext_set_output_embdPtr
+          .asFunction<bool Function(ffi.Pointer<llama_batch_ext>, int, bool)>();
+
+  bool llama_batch_ext_set_output_logits(
+    ffi.Pointer<llama_batch_ext> batch,
+    int idx,
+    bool value,
+  ) {
+    return _llama_batch_ext_set_output_logits(batch, idx, value);
+  }
+
+  late final _llama_batch_ext_set_output_logitsPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(ffi.Pointer<llama_batch_ext>, ffi.Int32, ffi.Bool)
+        >
+      >('llama_batch_ext_set_output_logits');
+  late final _llama_batch_ext_set_output_logits =
+      _llama_batch_ext_set_output_logitsPtr
+          .asFunction<bool Function(ffi.Pointer<llama_batch_ext>, int, bool)>();
+
+  bool llama_batch_ext_set_pos(
+    ffi.Pointer<llama_batch_ext> batch,
+    int idx,
+    ffi.Pointer<llama_pos> pos,
+  ) {
+    return _llama_batch_ext_set_pos(batch, idx, pos);
+  }
+
+  late final _llama_batch_ext_set_posPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(
+            ffi.Pointer<llama_batch_ext>,
+            ffi.Int32,
+            ffi.Pointer<llama_pos>,
+          )
+        >
+      >('llama_batch_ext_set_pos');
+  late final _llama_batch_ext_set_pos = _llama_batch_ext_set_posPtr
+      .asFunction<
+        bool Function(ffi.Pointer<llama_batch_ext>, int, ffi.Pointer<llama_pos>)
+      >();
+
+  @Deprecated('use llama_batch_ext_free instead')
   void llama_batch_free(llama_batch batch) {
     return _llama_batch_free(batch);
   }
@@ -15728,6 +16438,7 @@ class LlamaBindings {
   late final _llama_batch_free = _llama_batch_freePtr
       .asFunction<void Function(llama_batch)>();
 
+  @Deprecated('use llama_batch_ext_init and llama_batch_ext_add_token instead')
   llama_batch llama_batch_get_one(
     ffi.Pointer<llama_token> tokens,
     int n_tokens,
@@ -15744,6 +16455,7 @@ class LlamaBindings {
   late final _llama_batch_get_one = _llama_batch_get_onePtr
       .asFunction<llama_batch Function(ffi.Pointer<llama_token>, int)>();
 
+  @Deprecated('use llama_batch_ext_init instead')
   llama_batch llama_batch_init(int n_tokens, int embd, int n_seq_max) {
     return _llama_batch_init(n_tokens, embd, n_seq_max);
   }
@@ -15830,25 +16542,7 @@ class LlamaBindings {
   late final _llama_context_default_params = _llama_context_default_paramsPtr
       .asFunction<llama_context_params Function()>();
 
-  @Deprecated('use llama_state_get_data instead')
-  int llama_copy_state_data(
-    ffi.Pointer<llama_context> ctx,
-    ffi.Pointer<ffi.Uint8> dst,
-  ) {
-    return _llama_copy_state_data(ctx, dst);
-  }
-
-  late final _llama_copy_state_dataPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Size Function(ffi.Pointer<llama_context>, ffi.Pointer<ffi.Uint8>)
-        >
-      >('llama_copy_state_data');
-  late final _llama_copy_state_data = _llama_copy_state_dataPtr
-      .asFunction<
-        int Function(ffi.Pointer<llama_context>, ffi.Pointer<ffi.Uint8>)
-      >();
-
+  @Deprecated('use llama_process with LLAMA_PROCESS_TYPE_DECODE instead')
   int llama_decode(ffi.Pointer<llama_context> ctx, llama_batch batch) {
     return _llama_decode(ctx, batch);
   }
@@ -15926,6 +16620,7 @@ class LlamaBindings {
         )
       >();
 
+  @Deprecated('use llama_process with LLAMA_PROCESS_TYPE_ENCODE instead')
   int llama_encode(ffi.Pointer<llama_context> ctx, llama_batch batch) {
     return _llama_encode(ctx, batch);
   }
@@ -15963,18 +16658,6 @@ class LlamaBindings {
   late final _llama_free = _llama_freePtr
       .asFunction<void Function(ffi.Pointer<llama_context>)>();
 
-  @Deprecated('use llama_model_free instead')
-  void llama_free_model(ffi.Pointer<llama_model> model) {
-    return _llama_free_model(model);
-  }
-
-  late final _llama_free_modelPtr =
-      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<llama_model>)>>(
-        'llama_free_model',
-      );
-  late final _llama_free_model = _llama_free_modelPtr
-      .asFunction<void Function(ffi.Pointer<llama_model>)>();
-
   ffi.Pointer<ffi.Char> llama_ftype_name(llama_ftype ftype) {
     return _llama_ftype_name(ftype.value);
   }
@@ -15985,6 +16668,34 @@ class LlamaBindings {
       >('llama_ftype_name');
   late final _llama_ftype_name = _llama_ftype_namePtr
       .asFunction<ffi.Pointer<ffi.Char> Function(int)>();
+
+  bool llama_get_causal_attn(ffi.Pointer<llama_context> ctx) {
+    return _llama_get_causal_attn(ctx);
+  }
+
+  late final _llama_get_causal_attnPtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Bool Function(ffi.Pointer<llama_context>)>
+      >('llama_get_causal_attn');
+  late final _llama_get_causal_attn = _llama_get_causal_attnPtr
+      .asFunction<bool Function(ffi.Pointer<llama_context>)>();
+
+  ffi.Pointer<llama_context> llama_get_ctx_other(
+    ffi.Pointer<llama_context> ctx,
+  ) {
+    return _llama_get_ctx_other(ctx);
+  }
+
+  late final _llama_get_ctx_otherPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<llama_context> Function(ffi.Pointer<llama_context>)
+        >
+      >('llama_get_ctx_other');
+  late final _llama_get_ctx_other = _llama_get_ctx_otherPtr
+      .asFunction<
+        ffi.Pointer<llama_context> Function(ffi.Pointer<llama_context>)
+      >();
 
   ffi.Pointer<ffi.Float> llama_get_embeddings(ffi.Pointer<llama_context> ctx) {
     return _llama_get_embeddings(ctx);
@@ -16018,6 +16729,95 @@ class LlamaBindings {
       .asFunction<
         ffi.Pointer<ffi.Float> Function(ffi.Pointer<llama_context>, int)
       >();
+
+  ffi.Pointer<ffi.Float> llama_get_embeddings_layer_inp(
+    ffi.Pointer<llama_context> ctx,
+    int lid,
+  ) {
+    return _llama_get_embeddings_layer_inp(ctx, lid);
+  }
+
+  late final _llama_get_embeddings_layer_inpPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Float> Function(
+            ffi.Pointer<llama_context>,
+            ffi.Uint32,
+          )
+        >
+      >('llama_get_embeddings_layer_inp');
+  late final _llama_get_embeddings_layer_inp =
+      _llama_get_embeddings_layer_inpPtr
+          .asFunction<
+            ffi.Pointer<ffi.Float> Function(ffi.Pointer<llama_context>, int)
+          >();
+
+  ffi.Pointer<ffi.Float> llama_get_embeddings_nextn(
+    ffi.Pointer<llama_context> ctx,
+  ) {
+    return _llama_get_embeddings_nextn(ctx);
+  }
+
+  late final _llama_get_embeddings_nextnPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Float> Function(ffi.Pointer<llama_context>)
+        >
+      >('llama_get_embeddings_nextn');
+  late final _llama_get_embeddings_nextn = _llama_get_embeddings_nextnPtr
+      .asFunction<
+        ffi.Pointer<ffi.Float> Function(ffi.Pointer<llama_context>)
+      >();
+
+  ffi.Pointer<ffi.Float> llama_get_embeddings_nextn_ith(
+    ffi.Pointer<llama_context> ctx,
+    int i,
+  ) {
+    return _llama_get_embeddings_nextn_ith(ctx, i);
+  }
+
+  late final _llama_get_embeddings_nextn_ithPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Float> Function(ffi.Pointer<llama_context>, ffi.Int32)
+        >
+      >('llama_get_embeddings_nextn_ith');
+  late final _llama_get_embeddings_nextn_ith =
+      _llama_get_embeddings_nextn_ithPtr
+          .asFunction<
+            ffi.Pointer<ffi.Float> Function(ffi.Pointer<llama_context>, int)
+          >();
+
+  bool llama_get_embeddings_nextn_rows(
+    ffi.Pointer<llama_context> ctx,
+    int row0,
+    int n_rows,
+    ffi.Pointer<ffi.Float> out,
+  ) {
+    return _llama_get_embeddings_nextn_rows(ctx, row0, n_rows, out);
+  }
+
+  late final _llama_get_embeddings_nextn_rowsPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(
+            ffi.Pointer<llama_context>,
+            ffi.Int64,
+            ffi.Int64,
+            ffi.Pointer<ffi.Float>,
+          )
+        >
+      >('llama_get_embeddings_nextn_rows');
+  late final _llama_get_embeddings_nextn_rows =
+      _llama_get_embeddings_nextn_rowsPtr
+          .asFunction<
+            bool Function(
+              ffi.Pointer<llama_context>,
+              int,
+              int,
+              ffi.Pointer<ffi.Float>,
+            )
+          >();
 
   ffi.Pointer<ffi.Float> llama_get_embeddings_seq(
     ffi.Pointer<llama_context> ctx,
@@ -16218,18 +17018,6 @@ class LlamaBindings {
   late final _llama_get_sampled_token_ith = _llama_get_sampled_token_ithPtr
       .asFunction<int Function(ffi.Pointer<llama_context>, int)>();
 
-  @Deprecated('use llama_state_get_size instead')
-  int llama_get_state_size(ffi.Pointer<llama_context> ctx) {
-    return _llama_get_state_size(ctx);
-  }
-
-  late final _llama_get_state_sizePtr =
-      _lookup<
-        ffi.NativeFunction<ffi.Size Function(ffi.Pointer<llama_context>)>
-      >('llama_get_state_size');
-  late final _llama_get_state_size = _llama_get_state_sizePtr
-      .asFunction<int Function(ffi.Pointer<llama_context>)>();
-
   ffi.Pointer<llama_context> llama_init_from_model(
     ffi.Pointer<llama_model> model,
     llama_context_params params,
@@ -16259,9 +17047,9 @@ class LlamaBindings {
   }
 
   late final _llama_load_mode_from_strPtr =
-      _lookup<
-        ffi.NativeFunction<ffi.UnsignedInt Function(ffi.Pointer<ffi.Char>)>
-      >('llama_load_mode_from_str');
+      _lookup<ffi.NativeFunction<ffi.Int Function(ffi.Pointer<ffi.Char>)>>(
+        'llama_load_mode_from_str',
+      );
   late final _llama_load_mode_from_str = _llama_load_mode_from_strPtr
       .asFunction<int Function(ffi.Pointer<ffi.Char>)>();
 
@@ -16270,76 +17058,11 @@ class LlamaBindings {
   }
 
   late final _llama_load_mode_namePtr =
-      _lookup<
-        ffi.NativeFunction<ffi.Pointer<ffi.Char> Function(ffi.UnsignedInt)>
-      >('llama_load_mode_name');
+      _lookup<ffi.NativeFunction<ffi.Pointer<ffi.Char> Function(ffi.Int)>>(
+        'llama_load_mode_name',
+      );
   late final _llama_load_mode_name = _llama_load_mode_namePtr
       .asFunction<ffi.Pointer<ffi.Char> Function(int)>();
-
-  @Deprecated('use llama_model_load_from_file instead')
-  ffi.Pointer<llama_model> llama_load_model_from_file(
-    ffi.Pointer<ffi.Char> path_model,
-    llama_model_params params,
-  ) {
-    return _llama_load_model_from_file(path_model, params);
-  }
-
-  late final _llama_load_model_from_filePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<llama_model> Function(
-            ffi.Pointer<ffi.Char>,
-            llama_model_params,
-          )
-        >
-      >('llama_load_model_from_file');
-  late final _llama_load_model_from_file = _llama_load_model_from_filePtr
-      .asFunction<
-        ffi.Pointer<llama_model> Function(
-          ffi.Pointer<ffi.Char>,
-          llama_model_params,
-        )
-      >();
-
-  @Deprecated('use llama_state_load_file instead')
-  bool llama_load_session_file(
-    ffi.Pointer<llama_context> ctx,
-    ffi.Pointer<ffi.Char> path_session,
-    ffi.Pointer<llama_token> tokens_out,
-    int n_token_capacity,
-    ffi.Pointer<ffi.Size> n_token_count_out,
-  ) {
-    return _llama_load_session_file(
-      ctx,
-      path_session,
-      tokens_out,
-      n_token_capacity,
-      n_token_count_out,
-    );
-  }
-
-  late final _llama_load_session_filePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Bool Function(
-            ffi.Pointer<llama_context>,
-            ffi.Pointer<ffi.Char>,
-            ffi.Pointer<llama_token>,
-            ffi.Size,
-            ffi.Pointer<ffi.Size>,
-          )
-        >
-      >('llama_load_session_file');
-  late final _llama_load_session_file = _llama_load_session_filePtr
-      .asFunction<
-        bool Function(
-          ffi.Pointer<llama_context>,
-          ffi.Pointer<ffi.Char>,
-          ffi.Pointer<llama_token>,
-          int,
-          ffi.Pointer<ffi.Size>,
-        )
-      >();
 
   void llama_log_get(
     ffi.Pointer<ggml_log_callback> log_callback,
@@ -16643,6 +17366,31 @@ class LlamaBindings {
         int Function(ffi.Pointer<llama_model>, ffi.Pointer<ffi.Char>, int)
       >();
 
+  int llama_model_dflash_selector_top_k(ffi.Pointer<llama_model> model) {
+    return _llama_model_dflash_selector_top_k(model);
+  }
+
+  late final _llama_model_dflash_selector_top_kPtr =
+      _lookup<ffi.NativeFunction<ffi.Int32 Function(ffi.Pointer<llama_model>)>>(
+        'llama_model_dflash_selector_top_k',
+      );
+  late final _llama_model_dflash_selector_top_k =
+      _llama_model_dflash_selector_top_kPtr
+          .asFunction<int Function(ffi.Pointer<llama_model>)>();
+
+  llama_dflash_variant llama_model_dflash_variant(
+    ffi.Pointer<llama_model> model,
+  ) {
+    return llama_dflash_variant.fromValue(_llama_model_dflash_variant(model));
+  }
+
+  late final _llama_model_dflash_variantPtr =
+      _lookup<ffi.NativeFunction<ffi.Int Function(ffi.Pointer<llama_model>)>>(
+        'llama_model_dflash_variant',
+      );
+  late final _llama_model_dflash_variant = _llama_model_dflash_variantPtr
+      .asFunction<int Function(ffi.Pointer<llama_model>)>();
+
   void llama_model_free(ffi.Pointer<llama_model> model) {
     return _llama_model_free(model);
   }
@@ -16845,6 +17593,51 @@ class LlamaBindings {
           ffi.Pointer<ffi.Pointer<ffi.Char>>,
           int,
           llama_model_params,
+        )
+      >();
+
+  int llama_model_meta_arr_n(
+    ffi.Pointer<llama_model> model,
+    ffi.Pointer<ffi.Char> key,
+  ) {
+    return _llama_model_meta_arr_n(model, key);
+  }
+
+  late final _llama_model_meta_arr_nPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(ffi.Pointer<llama_model>, ffi.Pointer<ffi.Char>)
+        >
+      >('llama_model_meta_arr_n');
+  late final _llama_model_meta_arr_n = _llama_model_meta_arr_nPtr
+      .asFunction<
+        int Function(ffi.Pointer<llama_model>, ffi.Pointer<ffi.Char>)
+      >();
+
+  ffi.Pointer<ffi.Char> llama_model_meta_arr_str(
+    ffi.Pointer<llama_model> model,
+    ffi.Pointer<ffi.Char> key,
+    int i,
+  ) {
+    return _llama_model_meta_arr_str(model, key, i);
+  }
+
+  late final _llama_model_meta_arr_strPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Char> Function(
+            ffi.Pointer<llama_model>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Int32,
+          )
+        >
+      >('llama_model_meta_arr_str');
+  late final _llama_model_meta_arr_str = _llama_model_meta_arr_strPtr
+      .asFunction<
+        ffi.Pointer<ffi.Char> Function(
+          ffi.Pointer<llama_model>,
+          ffi.Pointer<ffi.Char>,
+          int,
         )
       >();
 
@@ -17168,6 +17961,33 @@ class LlamaBindings {
   late final _llama_model_size = _llama_model_sizePtr
       .asFunction<int Function(ffi.Pointer<llama_model>)>();
 
+  ffi.Pointer<ffi.Int32> llama_model_target_layer_ids(
+    ffi.Pointer<llama_model> model,
+  ) {
+    return _llama_model_target_layer_ids(model);
+  }
+
+  late final _llama_model_target_layer_idsPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Int32> Function(ffi.Pointer<llama_model>)
+        >
+      >('llama_model_target_layer_ids');
+  late final _llama_model_target_layer_ids = _llama_model_target_layer_idsPtr
+      .asFunction<ffi.Pointer<ffi.Int32> Function(ffi.Pointer<llama_model>)>();
+
+  int llama_model_target_layer_ids_n(ffi.Pointer<llama_model> model) {
+    return _llama_model_target_layer_ids_n(model);
+  }
+
+  late final _llama_model_target_layer_ids_nPtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Uint32 Function(ffi.Pointer<llama_model>)>
+      >('llama_model_target_layer_ids_n');
+  late final _llama_model_target_layer_ids_n =
+      _llama_model_target_layer_ids_nPtr
+          .asFunction<int Function(ffi.Pointer<llama_model>)>();
+
   int llama_n_batch(ffi.Pointer<llama_context> ctx) {
     return _llama_n_batch(ctx);
   }
@@ -17200,54 +18020,6 @@ class LlamaBindings {
       >('llama_n_ctx_seq');
   late final _llama_n_ctx_seq = _llama_n_ctx_seqPtr
       .asFunction<int Function(ffi.Pointer<llama_context>)>();
-
-  @Deprecated('use llama_model_n_ctx_train instead')
-  int llama_n_ctx_train(ffi.Pointer<llama_model> model) {
-    return _llama_n_ctx_train(model);
-  }
-
-  late final _llama_n_ctx_trainPtr =
-      _lookup<ffi.NativeFunction<ffi.Int32 Function(ffi.Pointer<llama_model>)>>(
-        'llama_n_ctx_train',
-      );
-  late final _llama_n_ctx_train = _llama_n_ctx_trainPtr
-      .asFunction<int Function(ffi.Pointer<llama_model>)>();
-
-  @Deprecated('use llama_model_n_embd instead')
-  int llama_n_embd(ffi.Pointer<llama_model> model) {
-    return _llama_n_embd(model);
-  }
-
-  late final _llama_n_embdPtr =
-      _lookup<ffi.NativeFunction<ffi.Int32 Function(ffi.Pointer<llama_model>)>>(
-        'llama_n_embd',
-      );
-  late final _llama_n_embd = _llama_n_embdPtr
-      .asFunction<int Function(ffi.Pointer<llama_model>)>();
-
-  @Deprecated('use llama_model_n_head instead')
-  int llama_n_head(ffi.Pointer<llama_model> model) {
-    return _llama_n_head(model);
-  }
-
-  late final _llama_n_headPtr =
-      _lookup<ffi.NativeFunction<ffi.Int32 Function(ffi.Pointer<llama_model>)>>(
-        'llama_n_head',
-      );
-  late final _llama_n_head = _llama_n_headPtr
-      .asFunction<int Function(ffi.Pointer<llama_model>)>();
-
-  @Deprecated('use llama_model_n_layer instead')
-  int llama_n_layer(ffi.Pointer<llama_model> model) {
-    return _llama_n_layer(model);
-  }
-
-  late final _llama_n_layerPtr =
-      _lookup<ffi.NativeFunction<ffi.Int32 Function(ffi.Pointer<llama_model>)>>(
-        'llama_n_layer',
-      );
-  late final _llama_n_layer = _llama_n_layerPtr
-      .asFunction<int Function(ffi.Pointer<llama_model>)>();
 
   int llama_n_rs_seq(ffi.Pointer<llama_context> ctx) {
     return _llama_n_rs_seq(ctx);
@@ -17303,43 +18075,6 @@ class LlamaBindings {
       >('llama_n_ubatch');
   late final _llama_n_ubatch = _llama_n_ubatchPtr
       .asFunction<int Function(ffi.Pointer<llama_context>)>();
-
-  @Deprecated('use llama_vocab_n_tokens instead')
-  int llama_n_vocab(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_n_vocab(vocab);
-  }
-
-  late final _llama_n_vocabPtr =
-      _lookup<ffi.NativeFunction<ffi.Int32 Function(ffi.Pointer<llama_vocab>)>>(
-        'llama_n_vocab',
-      );
-  late final _llama_n_vocab = _llama_n_vocabPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_init_from_model instead')
-  ffi.Pointer<llama_context> llama_new_context_with_model(
-    ffi.Pointer<llama_model> model,
-    llama_context_params params,
-  ) {
-    return _llama_new_context_with_model(model, params);
-  }
-
-  late final _llama_new_context_with_modelPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<llama_context> Function(
-            ffi.Pointer<llama_model>,
-            llama_context_params,
-          )
-        >
-      >('llama_new_context_with_model');
-  late final _llama_new_context_with_model = _llama_new_context_with_modelPtr
-      .asFunction<
-        ffi.Pointer<llama_context> Function(
-          ffi.Pointer<llama_model>,
-          llama_context_params,
-        )
-      >();
 
   void llama_numa_init(ggml_numa_strategy numa) {
     return _llama_numa_init(numa.value);
@@ -17540,6 +18275,33 @@ class LlamaBindings {
   late final _llama_print_system_info = _llama_print_system_infoPtr
       .asFunction<ffi.Pointer<ffi.Char> Function()>();
 
+  int llama_process(
+    ffi.Pointer<llama_context> ctx,
+    llama_process_type type,
+    ffi.Pointer<llama_batch_ext> batch,
+  ) {
+    return _llama_process(ctx, type.value, batch);
+  }
+
+  late final _llama_processPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<llama_context>,
+            ffi.UnsignedInt,
+            ffi.Pointer<llama_batch_ext>,
+          )
+        >
+      >('llama_process');
+  late final _llama_process = _llama_processPtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<llama_context>,
+          int,
+          ffi.Pointer<llama_batch_ext>,
+        )
+      >();
+
   void llama_sampler_accept(ffi.Pointer<llama_sampler> smpl, int token) {
     return _llama_sampler_accept(smpl, token);
   }
@@ -17653,9 +18415,9 @@ class LlamaBindings {
   }
 
   late final _llama_sampler_chain_nPtr =
-      _lookup<ffi.NativeFunction<ffi.Int Function(ffi.Pointer<llama_sampler>)>>(
-        'llama_sampler_chain_n',
-      );
+      _lookup<
+        ffi.NativeFunction<ffi.Int32 Function(ffi.Pointer<llama_sampler>)>
+      >('llama_sampler_chain_n');
   late final _llama_sampler_chain_n = _llama_sampler_chain_nPtr
       .asFunction<int Function(ffi.Pointer<llama_sampler>)>();
 
@@ -17695,6 +18457,27 @@ class LlamaBindings {
   late final _llama_sampler_clone = _llama_sampler_clonePtr
       .asFunction<
         ffi.Pointer<llama_sampler> Function(ffi.Pointer<llama_sampler>)
+      >();
+
+  void llama_sampler_copy(
+    ffi.Pointer<llama_sampler> src,
+    ffi.Pointer<llama_sampler> dst,
+  ) {
+    return _llama_sampler_copy(src, dst);
+  }
+
+  late final _llama_sampler_copyPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(
+            ffi.Pointer<llama_sampler>,
+            ffi.Pointer<llama_sampler>,
+          )
+        >
+      >('llama_sampler_copy');
+  late final _llama_sampler_copy = _llama_sampler_copyPtr
+      .asFunction<
+        void Function(ffi.Pointer<llama_sampler>, ffi.Pointer<llama_sampler>)
       >();
 
   void llama_sampler_free(ffi.Pointer<llama_sampler> smpl) {
@@ -17796,7 +18579,6 @@ class LlamaBindings {
   /// @details DRY sampler, designed by p-e-w, as described in: https://github.com/oobabooga/text-generation-webui/pull/5677, porting Koboldcpp implementation authored by pi6am: https://github.com/LostRuins/koboldcpp/pull/982
   ffi.Pointer<llama_sampler> llama_sampler_init_dry(
     ffi.Pointer<llama_vocab> vocab,
-    int n_ctx_train,
     double dry_multiplier,
     double dry_base,
     int dry_allowed_length,
@@ -17806,7 +18588,6 @@ class LlamaBindings {
   ) {
     return _llama_sampler_init_dry(
       vocab,
-      n_ctx_train,
       dry_multiplier,
       dry_base,
       dry_allowed_length,
@@ -17821,7 +18602,6 @@ class LlamaBindings {
         ffi.NativeFunction<
           ffi.Pointer<llama_sampler> Function(
             ffi.Pointer<llama_vocab>,
-            ffi.Int32,
             ffi.Float,
             ffi.Float,
             ffi.Int32,
@@ -17835,7 +18615,6 @@ class LlamaBindings {
       .asFunction<
         ffi.Pointer<llama_sampler> Function(
           ffi.Pointer<llama_vocab>,
-          int,
           double,
           double,
           int,
@@ -17875,55 +18654,6 @@ class LlamaBindings {
           ffi.Pointer<ffi.Char>,
         )
       >();
-
-  @Deprecated('use llama_sampler_init_grammar_lazy_patterns instead')
-  ffi.Pointer<llama_sampler> llama_sampler_init_grammar_lazy(
-    ffi.Pointer<llama_vocab> vocab,
-    ffi.Pointer<ffi.Char> grammar_str,
-    ffi.Pointer<ffi.Char> grammar_root,
-    ffi.Pointer<ffi.Pointer<ffi.Char>> trigger_words,
-    int num_trigger_words,
-    ffi.Pointer<llama_token> trigger_tokens,
-    int num_trigger_tokens,
-  ) {
-    return _llama_sampler_init_grammar_lazy(
-      vocab,
-      grammar_str,
-      grammar_root,
-      trigger_words,
-      num_trigger_words,
-      trigger_tokens,
-      num_trigger_tokens,
-    );
-  }
-
-  late final _llama_sampler_init_grammar_lazyPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<llama_sampler> Function(
-            ffi.Pointer<llama_vocab>,
-            ffi.Pointer<ffi.Char>,
-            ffi.Pointer<ffi.Char>,
-            ffi.Pointer<ffi.Pointer<ffi.Char>>,
-            ffi.Size,
-            ffi.Pointer<llama_token>,
-            ffi.Size,
-          )
-        >
-      >('llama_sampler_init_grammar_lazy');
-  late final _llama_sampler_init_grammar_lazy =
-      _llama_sampler_init_grammar_lazyPtr
-          .asFunction<
-            ffi.Pointer<llama_sampler> Function(
-              ffi.Pointer<llama_vocab>,
-              ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Pointer<ffi.Char>>,
-              int,
-              ffi.Pointer<llama_token>,
-              int,
-            )
-          >();
 
   /// @details Lazy grammar sampler, introduced in https://github.com/ggml-org/llama.cpp/pull/9639
   /// @param trigger_patterns A list of patterns that will trigger the grammar sampler. Pattern will be matched from the start of the generation output, and grammar sampler will be fed content starting from its first match group.
@@ -18105,12 +18835,14 @@ class LlamaBindings {
 
   /// NOTE: Avoid using on the full vocabulary as searching for repeated tokens can become slow. For example, apply top-k or top-p sampling first.
   ffi.Pointer<llama_sampler> llama_sampler_init_penalties(
+    int n_vocab,
     int penalty_last_n,
     double penalty_repeat,
     double penalty_freq,
     double penalty_present,
   ) {
     return _llama_sampler_init_penalties(
+      n_vocab,
       penalty_last_n,
       penalty_repeat,
       penalty_freq,
@@ -18123,6 +18855,7 @@ class LlamaBindings {
         ffi.NativeFunction<
           ffi.Pointer<llama_sampler> Function(
             ffi.Int32,
+            ffi.Int32,
             ffi.Float,
             ffi.Float,
             ffi.Float,
@@ -18131,7 +18864,7 @@ class LlamaBindings {
       >('llama_sampler_init_penalties');
   late final _llama_sampler_init_penalties = _llama_sampler_init_penaltiesPtr
       .asFunction<
-        ffi.Pointer<llama_sampler> Function(int, double, double, double)
+        ffi.Pointer<llama_sampler> Function(int, int, double, double, double)
       >();
 
   /// #details Updates the logits l_i` = l_i/t. When t <= 0.0f, the maximum logit is kept at it's original value, the rest are set to -inf
@@ -18300,37 +19033,6 @@ class LlamaBindings {
         )
       >();
 
-  @Deprecated('use llama_state_save_file instead')
-  bool llama_save_session_file(
-    ffi.Pointer<llama_context> ctx,
-    ffi.Pointer<ffi.Char> path_session,
-    ffi.Pointer<llama_token> tokens,
-    int n_token_count,
-  ) {
-    return _llama_save_session_file(ctx, path_session, tokens, n_token_count);
-  }
-
-  late final _llama_save_session_filePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Bool Function(
-            ffi.Pointer<llama_context>,
-            ffi.Pointer<ffi.Char>,
-            ffi.Pointer<llama_token>,
-            ffi.Size,
-          )
-        >
-      >('llama_save_session_file');
-  late final _llama_save_session_file = _llama_save_session_filePtr
-      .asFunction<
-        bool Function(
-          ffi.Pointer<llama_context>,
-          ffi.Pointer<ffi.Char>,
-          ffi.Pointer<llama_token>,
-          int,
-        )
-      >();
-
   void llama_set_abort_callback(
     ffi.Pointer<llama_context> ctx,
     ggml_abort_callback abort_callback,
@@ -18437,6 +19139,27 @@ class LlamaBindings {
   late final _llama_set_causal_attn = _llama_set_causal_attnPtr
       .asFunction<void Function(ffi.Pointer<llama_context>, bool)>();
 
+  bool llama_set_ctx_state_src(
+    ffi.Pointer<llama_context> ctx,
+    ffi.Pointer<llama_context> ctx_src,
+  ) {
+    return _llama_set_ctx_state_src(ctx, ctx_src);
+  }
+
+  late final _llama_set_ctx_state_srcPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(
+            ffi.Pointer<llama_context>,
+            ffi.Pointer<llama_context>,
+          )
+        >
+      >('llama_set_ctx_state_src');
+  late final _llama_set_ctx_state_src = _llama_set_ctx_state_srcPtr
+      .asFunction<
+        bool Function(ffi.Pointer<llama_context>, ffi.Pointer<llama_context>)
+      >();
+
   void llama_set_embeddings(ffi.Pointer<llama_context> ctx, bool embeddings) {
     return _llama_set_embeddings(ctx, embeddings);
   }
@@ -18449,6 +19172,106 @@ class LlamaBindings {
       >('llama_set_embeddings');
   late final _llama_set_embeddings = _llama_set_embeddingsPtr
       .asFunction<void Function(ffi.Pointer<llama_context>, bool)>();
+
+  void llama_set_embeddings_layer_inp(
+    ffi.Pointer<llama_context> ctx,
+    int lid,
+    bool value,
+  ) {
+    return _llama_set_embeddings_layer_inp(ctx, lid, value);
+  }
+
+  late final _llama_set_embeddings_layer_inpPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<llama_context>, ffi.Uint32, ffi.Bool)
+        >
+      >('llama_set_embeddings_layer_inp');
+  late final _llama_set_embeddings_layer_inp =
+      _llama_set_embeddings_layer_inpPtr
+          .asFunction<void Function(ffi.Pointer<llama_context>, int, bool)>();
+
+  void llama_set_embeddings_layer_inp_dev(
+    ffi.Pointer<llama_context> ctx,
+    bool value,
+  ) {
+    return _llama_set_embeddings_layer_inp_dev(ctx, value);
+  }
+
+  late final _llama_set_embeddings_layer_inp_devPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<llama_context>, ffi.Bool)
+        >
+      >('llama_set_embeddings_layer_inp_dev');
+  late final _llama_set_embeddings_layer_inp_dev =
+      _llama_set_embeddings_layer_inp_devPtr
+          .asFunction<void Function(ffi.Pointer<llama_context>, bool)>();
+
+  void llama_set_embeddings_nextn(
+    ffi.Pointer<llama_context> ctx,
+    bool value,
+    bool masked,
+  ) {
+    return _llama_set_embeddings_nextn(ctx, value, masked);
+  }
+
+  late final _llama_set_embeddings_nextnPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<llama_context>, ffi.Bool, ffi.Bool)
+        >
+      >('llama_set_embeddings_nextn');
+  late final _llama_set_embeddings_nextn = _llama_set_embeddings_nextnPtr
+      .asFunction<void Function(ffi.Pointer<llama_context>, bool, bool)>();
+
+  bool llama_set_embeddings_nextn_dev(
+    ffi.Pointer<llama_context> ctx,
+    bool value,
+  ) {
+    return _llama_set_embeddings_nextn_dev(ctx, value);
+  }
+
+  late final _llama_set_embeddings_nextn_devPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(ffi.Pointer<llama_context>, ffi.Bool)
+        >
+      >('llama_set_embeddings_nextn_dev');
+  late final _llama_set_embeddings_nextn_dev =
+      _llama_set_embeddings_nextn_devPtr
+          .asFunction<bool Function(ffi.Pointer<llama_context>, bool)>();
+
+  bool llama_set_embeddings_nextn_rows(
+    ffi.Pointer<llama_context> ctx,
+    int row0,
+    int n_rows,
+    ffi.Pointer<ffi.Float> data,
+  ) {
+    return _llama_set_embeddings_nextn_rows(ctx, row0, n_rows, data);
+  }
+
+  late final _llama_set_embeddings_nextn_rowsPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(
+            ffi.Pointer<llama_context>,
+            ffi.Int64,
+            ffi.Int64,
+            ffi.Pointer<ffi.Float>,
+          )
+        >
+      >('llama_set_embeddings_nextn_rows');
+  late final _llama_set_embeddings_nextn_rows =
+      _llama_set_embeddings_nextn_rowsPtr
+          .asFunction<
+            bool Function(
+              ffi.Pointer<llama_context>,
+              int,
+              int,
+              ffi.Pointer<ffi.Float>,
+            )
+          >();
 
   void llama_set_n_threads(
     ffi.Pointer<llama_context> ctx,
@@ -18466,6 +19289,22 @@ class LlamaBindings {
       >('llama_set_n_threads');
   late final _llama_set_n_threads = _llama_set_n_threadsPtr
       .asFunction<void Function(ffi.Pointer<llama_context>, int, int)>();
+
+  void llama_set_nextn_layer_offset(
+    ffi.Pointer<llama_context> ctx,
+    int offset,
+  ) {
+    return _llama_set_nextn_layer_offset(ctx, offset);
+  }
+
+  late final _llama_set_nextn_layer_offsetPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<llama_context>, ffi.Int32)
+        >
+      >('llama_set_nextn_layer_offset');
+  late final _llama_set_nextn_layer_offset = _llama_set_nextn_layer_offsetPtr
+      .asFunction<void Function(ffi.Pointer<llama_context>, int)>();
 
   bool llama_set_sampler(
     ffi.Pointer<llama_context> ctx,
@@ -18493,41 +19332,6 @@ class LlamaBindings {
           ffi.Pointer<llama_sampler>,
         )
       >();
-
-  @Deprecated('use llama_state_set_data instead')
-  int llama_set_state_data(
-    ffi.Pointer<llama_context> ctx,
-    ffi.Pointer<ffi.Uint8> src,
-  ) {
-    return _llama_set_state_data(ctx, src);
-  }
-
-  late final _llama_set_state_dataPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Size Function(ffi.Pointer<llama_context>, ffi.Pointer<ffi.Uint8>)
-        >
-      >('llama_set_state_data');
-  late final _llama_set_state_data = _llama_set_state_dataPtr
-      .asFunction<
-        int Function(ffi.Pointer<llama_context>, ffi.Pointer<ffi.Uint8>)
-      >();
-
-  @Deprecated(
-    'user code should do warmup runs manually [TAG_LLAMA_GRAPH_NO_WARMUP]',
-  )
-  void llama_set_warmup(ffi.Pointer<llama_context> ctx, bool warmup) {
-    return _llama_set_warmup(ctx, warmup);
-  }
-
-  late final _llama_set_warmupPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Void Function(ffi.Pointer<llama_context>, ffi.Bool)
-        >
-      >('llama_set_warmup');
-  late final _llama_set_warmup = _llama_set_warmupPtr
-      .asFunction<void Function(ffi.Pointer<llama_context>, bool)>();
 
   /// @details Build a split GGUF final path for this chunk.
   /// llama_split_path(split_path, sizeof(split_path), "/models/ggml-model-q4_0", 2, 4) => split_path = "/models/ggml-model-q4_0-00002-of-00004.gguf"
@@ -18979,6 +19783,17 @@ class LlamaBindings {
         int Function(ffi.Pointer<llama_context>, ffi.Pointer<ffi.Uint8>, int)
       >();
 
+  bool llama_supports_embd_row(ffi.Pointer<llama_context> ctx) {
+    return _llama_supports_embd_row(ctx);
+  }
+
+  late final _llama_supports_embd_rowPtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Bool Function(ffi.Pointer<llama_context>)>
+      >('llama_supports_embd_row');
+  late final _llama_supports_embd_row = _llama_supports_embd_rowPtr
+      .asFunction<bool Function(ffi.Pointer<llama_context>)>();
+
   bool llama_supports_gpu_offload() {
     return _llama_supports_gpu_offload();
   }
@@ -19035,240 +19850,6 @@ class LlamaBindings {
   late final _llama_time_usPtr =
       _lookup<ffi.NativeFunction<ffi.Int64 Function()>>('llama_time_us');
   late final _llama_time_us = _llama_time_usPtr.asFunction<int Function()>();
-
-  @Deprecated('use llama_vocab_bos instead')
-  int llama_token_bos(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_bos(vocab);
-  }
-
-  late final _llama_token_bosPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_bos');
-  late final _llama_token_bos = _llama_token_bosPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_cls instead')
-  int llama_token_cls(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_cls(vocab);
-  }
-
-  late final _llama_token_clsPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_cls');
-  late final _llama_token_cls = _llama_token_clsPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_eos instead')
-  int llama_token_eos(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_eos(vocab);
-  }
-
-  late final _llama_token_eosPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_eos');
-  late final _llama_token_eos = _llama_token_eosPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_eot instead')
-  int llama_token_eot(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_eot(vocab);
-  }
-
-  late final _llama_token_eotPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_eot');
-  late final _llama_token_eot = _llama_token_eotPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_fim_mid instead')
-  int llama_token_fim_mid(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_fim_mid(vocab);
-  }
-
-  late final _llama_token_fim_midPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_fim_mid');
-  late final _llama_token_fim_mid = _llama_token_fim_midPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_fim_pad instead')
-  int llama_token_fim_pad(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_fim_pad(vocab);
-  }
-
-  late final _llama_token_fim_padPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_fim_pad');
-  late final _llama_token_fim_pad = _llama_token_fim_padPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_fim_pre instead')
-  int llama_token_fim_pre(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_fim_pre(vocab);
-  }
-
-  late final _llama_token_fim_prePtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_fim_pre');
-  late final _llama_token_fim_pre = _llama_token_fim_prePtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_fim_rep instead')
-  int llama_token_fim_rep(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_fim_rep(vocab);
-  }
-
-  late final _llama_token_fim_repPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_fim_rep');
-  late final _llama_token_fim_rep = _llama_token_fim_repPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_fim_sep instead')
-  int llama_token_fim_sep(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_fim_sep(vocab);
-  }
-
-  late final _llama_token_fim_sepPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_fim_sep');
-  late final _llama_token_fim_sep = _llama_token_fim_sepPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_fim_suf instead')
-  int llama_token_fim_suf(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_fim_suf(vocab);
-  }
-
-  late final _llama_token_fim_sufPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_fim_suf');
-  late final _llama_token_fim_suf = _llama_token_fim_sufPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_get_attr instead')
-  llama_token_attr llama_token_get_attr(
-    ffi.Pointer<llama_vocab> vocab,
-    Dartllama_token token,
-  ) {
-    return llama_token_attr.fromValue(_llama_token_get_attr(vocab, token));
-  }
-
-  late final _llama_token_get_attrPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.UnsignedInt Function(ffi.Pointer<llama_vocab>, llama_token)
-        >
-      >('llama_token_get_attr');
-  late final _llama_token_get_attr = _llama_token_get_attrPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>, int)>();
-
-  @Deprecated('use llama_vocab_get_score instead')
-  double llama_token_get_score(ffi.Pointer<llama_vocab> vocab, int token) {
-    return _llama_token_get_score(vocab, token);
-  }
-
-  late final _llama_token_get_scorePtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Float Function(ffi.Pointer<llama_vocab>, llama_token)
-        >
-      >('llama_token_get_score');
-  late final _llama_token_get_score = _llama_token_get_scorePtr
-      .asFunction<double Function(ffi.Pointer<llama_vocab>, int)>();
-
-  @Deprecated('use llama_vocab_get_text instead')
-  ffi.Pointer<ffi.Char> llama_token_get_text(
-    ffi.Pointer<llama_vocab> vocab,
-    int token,
-  ) {
-    return _llama_token_get_text(vocab, token);
-  }
-
-  late final _llama_token_get_textPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Pointer<ffi.Char> Function(ffi.Pointer<llama_vocab>, llama_token)
-        >
-      >('llama_token_get_text');
-  late final _llama_token_get_text = _llama_token_get_textPtr
-      .asFunction<
-        ffi.Pointer<ffi.Char> Function(ffi.Pointer<llama_vocab>, int)
-      >();
-
-  @Deprecated('use llama_vocab_is_control instead')
-  bool llama_token_is_control(ffi.Pointer<llama_vocab> vocab, int token) {
-    return _llama_token_is_control(vocab, token);
-  }
-
-  late final _llama_token_is_controlPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Bool Function(ffi.Pointer<llama_vocab>, llama_token)
-        >
-      >('llama_token_is_control');
-  late final _llama_token_is_control = _llama_token_is_controlPtr
-      .asFunction<bool Function(ffi.Pointer<llama_vocab>, int)>();
-
-  @Deprecated('use llama_vocab_is_eog instead')
-  bool llama_token_is_eog(ffi.Pointer<llama_vocab> vocab, int token) {
-    return _llama_token_is_eog(vocab, token);
-  }
-
-  late final _llama_token_is_eogPtr =
-      _lookup<
-        ffi.NativeFunction<
-          ffi.Bool Function(ffi.Pointer<llama_vocab>, llama_token)
-        >
-      >('llama_token_is_eog');
-  late final _llama_token_is_eog = _llama_token_is_eogPtr
-      .asFunction<bool Function(ffi.Pointer<llama_vocab>, int)>();
-
-  @Deprecated('use llama_vocab_nl instead')
-  int llama_token_nl(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_nl(vocab);
-  }
-
-  late final _llama_token_nlPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_nl');
-  late final _llama_token_nl = _llama_token_nlPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_pad instead')
-  int llama_token_pad(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_pad(vocab);
-  }
-
-  late final _llama_token_padPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_pad');
-  late final _llama_token_pad = _llama_token_padPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_sep instead')
-  int llama_token_sep(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_token_sep(vocab);
-  }
-
-  late final _llama_token_sepPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_token_sep');
-  late final _llama_token_sep = _llama_token_sepPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
 
   int llama_token_to_piece(
     ffi.Pointer<llama_vocab> vocab,
@@ -19361,6 +19942,17 @@ class LlamaBindings {
         )
       >();
 
+  ffi.Pointer<ffi.Char> llama_version() {
+    return _llama_version();
+  }
+
+  late final _llama_versionPtr =
+      _lookup<ffi.NativeFunction<ffi.Pointer<ffi.Char> Function()>>(
+        'llama_version',
+      );
+  late final _llama_version = _llama_versionPtr
+      .asFunction<ffi.Pointer<ffi.Char> Function()>();
+
   int llama_vocab_bos(ffi.Pointer<llama_vocab> vocab) {
     return _llama_vocab_bos(vocab);
   }
@@ -19370,18 +19962,6 @@ class LlamaBindings {
         ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
       >('llama_vocab_bos');
   late final _llama_vocab_bos = _llama_vocab_bosPtr
-      .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
-
-  @Deprecated('use llama_vocab_bos instead')
-  int llama_vocab_cls(ffi.Pointer<llama_vocab> vocab) {
-    return _llama_vocab_cls(vocab);
-  }
-
-  late final _llama_vocab_clsPtr =
-      _lookup<
-        ffi.NativeFunction<llama_token Function(ffi.Pointer<llama_vocab>)>
-      >('llama_vocab_cls');
-  late final _llama_vocab_cls = _llama_vocab_clsPtr
       .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
 
   int llama_vocab_eos(ffi.Pointer<llama_vocab> vocab) {
@@ -19669,6 +20249,164 @@ class LlamaBindings {
   late final _llama_vocab_type = _llama_vocab_type$1Ptr
       .asFunction<int Function(ffi.Pointer<llama_vocab>)>();
 
+  int mtmd_audio_stream_flush(ffi.Pointer<mtmd_audio_stream> stream, bool end) {
+    return _mtmd_audio_stream_flush(stream, end);
+  }
+
+  late final _mtmd_audio_stream_flushPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(ffi.Pointer<mtmd_audio_stream>, ffi.Bool)
+        >
+      >('mtmd_audio_stream_flush');
+  late final _mtmd_audio_stream_flush = _mtmd_audio_stream_flushPtr
+      .asFunction<int Function(ffi.Pointer<mtmd_audio_stream>, bool)>();
+
+  void mtmd_audio_stream_free(ffi.Pointer<mtmd_audio_stream> stream) {
+    return _mtmd_audio_stream_free(stream);
+  }
+
+  late final _mtmd_audio_stream_freePtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Void Function(ffi.Pointer<mtmd_audio_stream>)>
+      >('mtmd_audio_stream_free');
+  late final _mtmd_audio_stream_free = _mtmd_audio_stream_freePtr
+      .asFunction<void Function(ffi.Pointer<mtmd_audio_stream>)>();
+
+  int mtmd_audio_stream_get_n_rows(ffi.Pointer<mtmd_audio_stream> stream) {
+    return _mtmd_audio_stream_get_n_rows(stream);
+  }
+
+  late final _mtmd_audio_stream_get_n_rowsPtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Int64 Function(ffi.Pointer<mtmd_audio_stream>)>
+      >('mtmd_audio_stream_get_n_rows');
+  late final _mtmd_audio_stream_get_n_rows = _mtmd_audio_stream_get_n_rowsPtr
+      .asFunction<int Function(ffi.Pointer<mtmd_audio_stream>)>();
+
+  int mtmd_audio_stream_get_n_rows_flushed(
+    ffi.Pointer<mtmd_audio_stream> stream,
+  ) {
+    return _mtmd_audio_stream_get_n_rows_flushed(stream);
+  }
+
+  late final _mtmd_audio_stream_get_n_rows_flushedPtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Int64 Function(ffi.Pointer<mtmd_audio_stream>)>
+      >('mtmd_audio_stream_get_n_rows_flushed');
+  late final _mtmd_audio_stream_get_n_rows_flushed =
+      _mtmd_audio_stream_get_n_rows_flushedPtr
+          .asFunction<int Function(ffi.Pointer<mtmd_audio_stream>)>();
+
+  ffi.Pointer<ffi.Float> mtmd_audio_stream_get_output_embd(
+    ffi.Pointer<mtmd_audio_stream> stream,
+  ) {
+    return _mtmd_audio_stream_get_output_embd(stream);
+  }
+
+  late final _mtmd_audio_stream_get_output_embdPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Float> Function(ffi.Pointer<mtmd_audio_stream>)
+        >
+      >('mtmd_audio_stream_get_output_embd');
+  late final _mtmd_audio_stream_get_output_embd =
+      _mtmd_audio_stream_get_output_embdPtr
+          .asFunction<
+            ffi.Pointer<ffi.Float> Function(ffi.Pointer<mtmd_audio_stream>)
+          >();
+
+  ffi.Pointer<mtmd_audio_stream> mtmd_audio_stream_init(
+    ffi.Pointer<mtmd_context> ctx,
+    mtmd_audio_stream_params params,
+  ) {
+    return _mtmd_audio_stream_init(ctx, params);
+  }
+
+  late final _mtmd_audio_stream_initPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<mtmd_audio_stream> Function(
+            ffi.Pointer<mtmd_context>,
+            mtmd_audio_stream_params,
+          )
+        >
+      >('mtmd_audio_stream_init');
+  late final _mtmd_audio_stream_init = _mtmd_audio_stream_initPtr
+      .asFunction<
+        ffi.Pointer<mtmd_audio_stream> Function(
+          ffi.Pointer<mtmd_context>,
+          mtmd_audio_stream_params,
+        )
+      >();
+
+  bool mtmd_audio_stream_is_seq_start(ffi.Pointer<mtmd_audio_stream> stream) {
+    return _mtmd_audio_stream_is_seq_start(stream);
+  }
+
+  late final _mtmd_audio_stream_is_seq_startPtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Bool Function(ffi.Pointer<mtmd_audio_stream>)>
+      >('mtmd_audio_stream_is_seq_start');
+  late final _mtmd_audio_stream_is_seq_start =
+      _mtmd_audio_stream_is_seq_startPtr
+          .asFunction<bool Function(ffi.Pointer<mtmd_audio_stream>)>();
+
+  mtmd_audio_stream_params mtmd_audio_stream_params_default() {
+    return _mtmd_audio_stream_params_default();
+  }
+
+  late final _mtmd_audio_stream_params_defaultPtr =
+      _lookup<ffi.NativeFunction<mtmd_audio_stream_params Function()>>(
+        'mtmd_audio_stream_params_default',
+      );
+  late final _mtmd_audio_stream_params_default =
+      _mtmd_audio_stream_params_defaultPtr
+          .asFunction<mtmd_audio_stream_params Function()>();
+
+  int mtmd_audio_stream_push(
+    ffi.Pointer<mtmd_audio_stream> stream,
+    ffi.Pointer<ffi.Float> samples,
+    int n_samples,
+  ) {
+    return _mtmd_audio_stream_push(stream, samples, n_samples);
+  }
+
+  late final _mtmd_audio_stream_pushPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<mtmd_audio_stream>,
+            ffi.Pointer<ffi.Float>,
+            ffi.Size,
+          )
+        >
+      >('mtmd_audio_stream_push');
+  late final _mtmd_audio_stream_push = _mtmd_audio_stream_pushPtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<mtmd_audio_stream>,
+          ffi.Pointer<ffi.Float>,
+          int,
+        )
+      >();
+
+  int mtmd_audio_stream_step(
+    ffi.Pointer<mtmd_audio_stream> stream,
+    int last_token,
+  ) {
+    return _mtmd_audio_stream_step(stream, last_token);
+  }
+
+  late final _mtmd_audio_stream_stepPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(ffi.Pointer<mtmd_audio_stream>, llama_token)
+        >
+      >('mtmd_audio_stream_step');
+  late final _mtmd_audio_stream_step = _mtmd_audio_stream_stepPtr
+      .asFunction<int Function(ffi.Pointer<mtmd_audio_stream>, int)>();
+
   int mtmd_batch_add_chunk(
     ffi.Pointer<mtmd_batch> batch,
     ffi.Pointer<mtmd_input_chunk> chunk,
@@ -19911,6 +20649,17 @@ class LlamaBindings {
   late final _mtmd_bitmap_is_audio = _mtmd_bitmap_is_audioPtr
       .asFunction<bool Function(ffi.Pointer<mtmd_bitmap>)>();
 
+  bool mtmd_bitmap_is_voice(ffi.Pointer<mtmd_bitmap> bitmap) {
+    return _mtmd_bitmap_is_voice(bitmap);
+  }
+
+  late final _mtmd_bitmap_is_voicePtr =
+      _lookup<ffi.NativeFunction<ffi.Bool Function(ffi.Pointer<mtmd_bitmap>)>>(
+        'mtmd_bitmap_is_voice',
+      );
+  late final _mtmd_bitmap_is_voice = _mtmd_bitmap_is_voicePtr
+      .asFunction<bool Function(ffi.Pointer<mtmd_bitmap>)>();
+
   void mtmd_bitmap_set_id(
     ffi.Pointer<mtmd_bitmap> bitmap,
     ffi.Pointer<ffi.Char> id,
@@ -19925,6 +20674,56 @@ class LlamaBindings {
         >
       >('mtmd_bitmap_set_id');
   late final _mtmd_bitmap_set_id = _mtmd_bitmap_set_idPtr
+      .asFunction<
+        void Function(ffi.Pointer<mtmd_bitmap>, ffi.Pointer<ffi.Char>)
+      >();
+
+  void mtmd_bitmap_set_is_video(
+    ffi.Pointer<mtmd_bitmap> bitmap,
+    bool is_video,
+  ) {
+    return _mtmd_bitmap_set_is_video(bitmap, is_video);
+  }
+
+  late final _mtmd_bitmap_set_is_videoPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<mtmd_bitmap>, ffi.Bool)
+        >
+      >('mtmd_bitmap_set_is_video');
+  late final _mtmd_bitmap_set_is_video = _mtmd_bitmap_set_is_videoPtr
+      .asFunction<void Function(ffi.Pointer<mtmd_bitmap>, bool)>();
+
+  void mtmd_bitmap_set_mergeable(
+    ffi.Pointer<mtmd_bitmap> bitmap,
+    bool mergeable,
+  ) {
+    return _mtmd_bitmap_set_mergeable(bitmap, mergeable);
+  }
+
+  late final _mtmd_bitmap_set_mergeablePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<mtmd_bitmap>, ffi.Bool)
+        >
+      >('mtmd_bitmap_set_mergeable');
+  late final _mtmd_bitmap_set_mergeable = _mtmd_bitmap_set_mergeablePtr
+      .asFunction<void Function(ffi.Pointer<mtmd_bitmap>, bool)>();
+
+  void mtmd_bitmap_set_transcript(
+    ffi.Pointer<mtmd_bitmap> bitmap,
+    ffi.Pointer<ffi.Char> transcript,
+  ) {
+    return _mtmd_bitmap_set_transcript(bitmap, transcript);
+  }
+
+  late final _mtmd_bitmap_set_transcriptPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<mtmd_bitmap>, ffi.Pointer<ffi.Char>)
+        >
+      >('mtmd_bitmap_set_transcript');
+  late final _mtmd_bitmap_set_transcript = _mtmd_bitmap_set_transcriptPtr
       .asFunction<
         void Function(ffi.Pointer<mtmd_bitmap>, ffi.Pointer<ffi.Char>)
       >();
@@ -20037,6 +20836,264 @@ class LlamaBindings {
   late final _mtmd_free = _mtmd_freePtr
       .asFunction<void Function(ffi.Pointer<mtmd_context>)>();
 
+  int mtmd_gen_audio_g2p(
+    ffi.Pointer<mtmd_context> ctx,
+    ffi.Pointer<ffi.Char> word,
+    ffi.Pointer<ffi.Char> buf,
+    int buf_size,
+  ) {
+    return _mtmd_gen_audio_g2p(ctx, word, buf, buf_size);
+  }
+
+  late final _mtmd_gen_audio_g2pPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<mtmd_context>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Size,
+          )
+        >
+      >('mtmd_gen_audio_g2p');
+  late final _mtmd_gen_audio_g2p = _mtmd_gen_audio_g2pPtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<mtmd_context>,
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<ffi.Char>,
+          int,
+        )
+      >();
+
+  mtmd_gen_audio_info mtmd_gen_audio_get_info(ffi.Pointer<mtmd_context> ctx) {
+    return _mtmd_gen_audio_get_info(ctx);
+  }
+
+  late final _mtmd_gen_audio_get_infoPtr =
+      _lookup<
+        ffi.NativeFunction<
+          mtmd_gen_audio_info Function(ffi.Pointer<mtmd_context>)
+        >
+      >('mtmd_gen_audio_get_info');
+  late final _mtmd_gen_audio_get_info = _mtmd_gen_audio_get_infoPtr
+      .asFunction<mtmd_gen_audio_info Function(ffi.Pointer<mtmd_context>)>();
+
+  ffi.Pointer<mtmd_bitmap> mtmd_gen_audio_get_voice(
+    ffi.Pointer<mtmd_context> ctx,
+    ffi.Pointer<ffi.Char> name,
+  ) {
+    return _mtmd_gen_audio_get_voice(ctx, name);
+  }
+
+  late final _mtmd_gen_audio_get_voicePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<mtmd_bitmap> Function(
+            ffi.Pointer<mtmd_context>,
+            ffi.Pointer<ffi.Char>,
+          )
+        >
+      >('mtmd_gen_audio_get_voice');
+  late final _mtmd_gen_audio_get_voice = _mtmd_gen_audio_get_voicePtr
+      .asFunction<
+        ffi.Pointer<mtmd_bitmap> Function(
+          ffi.Pointer<mtmd_context>,
+          ffi.Pointer<ffi.Char>,
+        )
+      >();
+
+  int mtmd_gen_audio_process(
+    ffi.Pointer<mtmd_context> ctx,
+    ffi.Pointer<mtmd_gen_state> state,
+    ffi.Pointer<mtmd_gen_inp> inp,
+    ffi.Pointer<mtmd_gen_out> out,
+  ) {
+    return _mtmd_gen_audio_process(ctx, state, inp, out);
+  }
+
+  late final _mtmd_gen_audio_processPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<mtmd_context>,
+            ffi.Pointer<mtmd_gen_state>,
+            ffi.Pointer<mtmd_gen_inp>,
+            ffi.Pointer<mtmd_gen_out>,
+          )
+        >
+      >('mtmd_gen_audio_process');
+  late final _mtmd_gen_audio_process = _mtmd_gen_audio_processPtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<mtmd_context>,
+          ffi.Pointer<mtmd_gen_state>,
+          ffi.Pointer<mtmd_gen_inp>,
+          ffi.Pointer<mtmd_gen_out>,
+        )
+      >();
+
+  int mtmd_gen_audio_read_tensor(
+    ffi.Pointer<mtmd_context> ctx,
+    ffi.Pointer<ffi.Char> name,
+    ffi.Pointer<ffi.Float> out,
+    int n_max,
+  ) {
+    return _mtmd_gen_audio_read_tensor(ctx, name, out, n_max);
+  }
+
+  late final _mtmd_gen_audio_read_tensorPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Size Function(
+            ffi.Pointer<mtmd_context>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Float>,
+            ffi.Size,
+          )
+        >
+      >('mtmd_gen_audio_read_tensor');
+  late final _mtmd_gen_audio_read_tensor = _mtmd_gen_audio_read_tensorPtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<mtmd_context>,
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<ffi.Float>,
+          int,
+        )
+      >();
+
+  ffi.Pointer<ffi.Char> mtmd_gen_audio_voice_name(
+    ffi.Pointer<mtmd_context> ctx,
+    int idx,
+  ) {
+    return _mtmd_gen_audio_voice_name(ctx, idx);
+  }
+
+  late final _mtmd_gen_audio_voice_namePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Char> Function(ffi.Pointer<mtmd_context>, ffi.Int32)
+        >
+      >('mtmd_gen_audio_voice_name');
+  late final _mtmd_gen_audio_voice_name = _mtmd_gen_audio_voice_namePtr
+      .asFunction<
+        ffi.Pointer<ffi.Char> Function(ffi.Pointer<mtmd_context>, int)
+      >();
+
+  mtmd_gen_inp mtmd_gen_inp_default(ffi.Pointer<mtmd_context> ctx) {
+    return _mtmd_gen_inp_default(ctx);
+  }
+
+  late final _mtmd_gen_inp_defaultPtr =
+      _lookup<
+        ffi.NativeFunction<mtmd_gen_inp Function(ffi.Pointer<mtmd_context>)>
+      >('mtmd_gen_inp_default');
+  late final _mtmd_gen_inp_default = _mtmd_gen_inp_defaultPtr
+      .asFunction<mtmd_gen_inp Function(ffi.Pointer<mtmd_context>)>();
+
+  void mtmd_gen_state_free(ffi.Pointer<mtmd_gen_state> state) {
+    return _mtmd_gen_state_free(state);
+  }
+
+  late final _mtmd_gen_state_freePtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Void Function(ffi.Pointer<mtmd_gen_state>)>
+      >('mtmd_gen_state_free');
+  late final _mtmd_gen_state_free = _mtmd_gen_state_freePtr
+      .asFunction<void Function(ffi.Pointer<mtmd_gen_state>)>();
+
+  ffi.Pointer<ffi.Int32> mtmd_gen_state_get_ref_codes(
+    ffi.Pointer<mtmd_gen_state> state,
+    ffi.Pointer<ffi.Size> n_codes,
+  ) {
+    return _mtmd_gen_state_get_ref_codes(state, n_codes);
+  }
+
+  late final _mtmd_gen_state_get_ref_codesPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Int32> Function(
+            ffi.Pointer<mtmd_gen_state>,
+            ffi.Pointer<ffi.Size>,
+          )
+        >
+      >('mtmd_gen_state_get_ref_codes');
+  late final _mtmd_gen_state_get_ref_codes = _mtmd_gen_state_get_ref_codesPtr
+      .asFunction<
+        ffi.Pointer<ffi.Int32> Function(
+          ffi.Pointer<mtmd_gen_state>,
+          ffi.Pointer<ffi.Size>,
+        )
+      >();
+
+  ffi.Pointer<mtmd_gen_state> mtmd_gen_state_init(
+    ffi.Pointer<mtmd_context> ctx,
+    mtmd_gen_state_params params,
+  ) {
+    return _mtmd_gen_state_init(ctx, params);
+  }
+
+  late final _mtmd_gen_state_initPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<mtmd_gen_state> Function(
+            ffi.Pointer<mtmd_context>,
+            mtmd_gen_state_params,
+          )
+        >
+      >('mtmd_gen_state_init');
+  late final _mtmd_gen_state_init = _mtmd_gen_state_initPtr
+      .asFunction<
+        ffi.Pointer<mtmd_gen_state> Function(
+          ffi.Pointer<mtmd_context>,
+          mtmd_gen_state_params,
+        )
+      >();
+
+  mtmd_gen_state_params mtmd_gen_state_params_default() {
+    return _mtmd_gen_state_params_default();
+  }
+
+  late final _mtmd_gen_state_params_defaultPtr =
+      _lookup<ffi.NativeFunction<mtmd_gen_state_params Function()>>(
+        'mtmd_gen_state_params_default',
+      );
+  late final _mtmd_gen_state_params_default = _mtmd_gen_state_params_defaultPtr
+      .asFunction<mtmd_gen_state_params Function()>();
+
+  void mtmd_gen_state_reset(ffi.Pointer<mtmd_gen_state> state) {
+    return _mtmd_gen_state_reset(state);
+  }
+
+  late final _mtmd_gen_state_resetPtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Void Function(ffi.Pointer<mtmd_gen_state>)>
+      >('mtmd_gen_state_reset');
+  late final _mtmd_gen_state_reset = _mtmd_gen_state_resetPtr
+      .asFunction<void Function(ffi.Pointer<mtmd_gen_state>)>();
+
+  int mtmd_gen_state_set_ref(
+    ffi.Pointer<mtmd_context> ctx,
+    ffi.Pointer<mtmd_gen_state> state,
+  ) {
+    return _mtmd_gen_state_set_ref(ctx, state);
+  }
+
+  late final _mtmd_gen_state_set_refPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<mtmd_context>,
+            ffi.Pointer<mtmd_gen_state>,
+          )
+        >
+      >('mtmd_gen_state_set_ref');
+  late final _mtmd_gen_state_set_ref = _mtmd_gen_state_set_refPtr
+      .asFunction<
+        int Function(ffi.Pointer<mtmd_context>, ffi.Pointer<mtmd_gen_state>)
+      >();
+
   int mtmd_get_audio_sample_rate(ffi.Pointer<mtmd_context> ctx) {
     return _mtmd_get_audio_sample_rate(ctx);
   }
@@ -20085,13 +21142,84 @@ class LlamaBindings {
   late final _mtmd_get_output_embd = _mtmd_get_output_embdPtr
       .asFunction<ffi.Pointer<ffi.Float> Function(ffi.Pointer<mtmd_context>)>();
 
+  mtmd_video_config mtmd_get_video_config(
+    ffi.Pointer<mtmd_context> ctx,
+    int src_width,
+    int src_height,
+    int src_n_frames,
+    double src_fps,
+  ) {
+    return _mtmd_get_video_config(
+      ctx,
+      src_width,
+      src_height,
+      src_n_frames,
+      src_fps,
+    );
+  }
+
+  late final _mtmd_get_video_configPtr =
+      _lookup<
+        ffi.NativeFunction<
+          mtmd_video_config Function(
+            ffi.Pointer<mtmd_context>,
+            ffi.Int32,
+            ffi.Int32,
+            ffi.Int32,
+            ffi.Float,
+          )
+        >
+      >('mtmd_get_video_config');
+  late final _mtmd_get_video_config = _mtmd_get_video_configPtr
+      .asFunction<
+        mtmd_video_config Function(
+          ffi.Pointer<mtmd_context>,
+          int,
+          int,
+          int,
+          double,
+        )
+      >();
+
+  int mtmd_helper_audio_stream_get_logit_bias(
+    ffi.Pointer<mtmd_context> mctx,
+    ffi.Pointer<llama_model> model,
+    ffi.Pointer<llama_logit_bias> out,
+    int n_max,
+  ) {
+    return _mtmd_helper_audio_stream_get_logit_bias(mctx, model, out, n_max);
+  }
+
+  late final _mtmd_helper_audio_stream_get_logit_biasPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<mtmd_context>,
+            ffi.Pointer<llama_model>,
+            ffi.Pointer<llama_logit_bias>,
+            ffi.Int32,
+          )
+        >
+      >('mtmd_helper_audio_stream_get_logit_bias');
+  late final _mtmd_helper_audio_stream_get_logit_bias =
+      _mtmd_helper_audio_stream_get_logit_biasPtr
+          .asFunction<
+            int Function(
+              ffi.Pointer<mtmd_context>,
+              ffi.Pointer<llama_model>,
+              ffi.Pointer<llama_logit_bias>,
+              int,
+            )
+          >();
+
   mtmd_helper_bitmap_wrapper mtmd_helper_bitmap_init_from_buf(
     ffi.Pointer<mtmd_context> ctx,
     ffi.Pointer<ffi.UnsignedChar> buf,
     int len,
     bool placeholder,
+    mtmd_helper_init_opt opt,
   ) {
-    return _mtmd_helper_bitmap_init_from_buf(ctx, buf, len, placeholder);
+    return _mtmd_helper_bitmap_init_from_buf(ctx, buf, len, placeholder, opt);
   }
 
   late final _mtmd_helper_bitmap_init_from_bufPtr =
@@ -20102,6 +21230,7 @@ class LlamaBindings {
             ffi.Pointer<ffi.UnsignedChar>,
             ffi.Size,
             ffi.Bool,
+            mtmd_helper_init_opt,
           )
         >
       >('mtmd_helper_bitmap_init_from_buf');
@@ -20113,6 +21242,7 @@ class LlamaBindings {
               ffi.Pointer<ffi.UnsignedChar>,
               int,
               bool,
+              mtmd_helper_init_opt,
             )
           >();
 
@@ -20120,8 +21250,9 @@ class LlamaBindings {
     ffi.Pointer<mtmd_context> ctx,
     ffi.Pointer<ffi.Char> fname,
     bool placeholder,
+    mtmd_helper_init_opt opt,
   ) {
-    return _mtmd_helper_bitmap_init_from_file(ctx, fname, placeholder);
+    return _mtmd_helper_bitmap_init_from_file(ctx, fname, placeholder, opt);
   }
 
   late final _mtmd_helper_bitmap_init_from_filePtr =
@@ -20131,6 +21262,7 @@ class LlamaBindings {
             ffi.Pointer<mtmd_context>,
             ffi.Pointer<ffi.Char>,
             ffi.Bool,
+            mtmd_helper_init_opt,
           )
         >
       >('mtmd_helper_bitmap_init_from_file');
@@ -20141,6 +21273,7 @@ class LlamaBindings {
               ffi.Pointer<mtmd_context>,
               ffi.Pointer<ffi.Char>,
               bool,
+              mtmd_helper_init_opt,
             )
           >();
 
@@ -20306,6 +21439,312 @@ class LlamaBindings {
         )
       >();
 
+  int mtmd_helper_gen_audio_flush(ffi.Pointer<mtmd_helper_gen_audio> ctx) {
+    return _mtmd_helper_gen_audio_flush(ctx);
+  }
+
+  late final _mtmd_helper_gen_audio_flushPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(ffi.Pointer<mtmd_helper_gen_audio>)
+        >
+      >('mtmd_helper_gen_audio_flush');
+  late final _mtmd_helper_gen_audio_flush = _mtmd_helper_gen_audio_flushPtr
+      .asFunction<int Function(ffi.Pointer<mtmd_helper_gen_audio>)>();
+
+  void mtmd_helper_gen_audio_free(ffi.Pointer<mtmd_helper_gen_audio> ctx) {
+    return _mtmd_helper_gen_audio_free(ctx);
+  }
+
+  late final _mtmd_helper_gen_audio_freePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<mtmd_helper_gen_audio>)
+        >
+      >('mtmd_helper_gen_audio_free');
+  late final _mtmd_helper_gen_audio_free = _mtmd_helper_gen_audio_freePtr
+      .asFunction<void Function(ffi.Pointer<mtmd_helper_gen_audio>)>();
+
+  ffi.Pointer<llama_logit_bias> mtmd_helper_gen_audio_get_logit_bias(
+    ffi.Pointer<mtmd_helper_gen_audio> ctx,
+    ffi.Pointer<ffi.Size> n_bias,
+  ) {
+    return _mtmd_helper_gen_audio_get_logit_bias(ctx, n_bias);
+  }
+
+  late final _mtmd_helper_gen_audio_get_logit_biasPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<llama_logit_bias> Function(
+            ffi.Pointer<mtmd_helper_gen_audio>,
+            ffi.Pointer<ffi.Size>,
+          )
+        >
+      >('mtmd_helper_gen_audio_get_logit_bias');
+  late final _mtmd_helper_gen_audio_get_logit_bias =
+      _mtmd_helper_gen_audio_get_logit_biasPtr
+          .asFunction<
+            ffi.Pointer<llama_logit_bias> Function(
+              ffi.Pointer<mtmd_helper_gen_audio>,
+              ffi.Pointer<ffi.Size>,
+            )
+          >();
+
+  int mtmd_helper_gen_audio_get_output(
+    ffi.Pointer<mtmd_helper_gen_audio> ctx,
+    ffi.Pointer<ffi.Int32> out_sample_rate,
+    ffi.Pointer<ffi.Pointer<ffi.Char>> out_data,
+    ffi.Pointer<ffi.Size> out_data_len,
+    ffi.Pointer<ffi.Int64> out_n_samples,
+  ) {
+    return _mtmd_helper_gen_audio_get_output(
+      ctx,
+      out_sample_rate,
+      out_data,
+      out_data_len,
+      out_n_samples,
+    );
+  }
+
+  late final _mtmd_helper_gen_audio_get_outputPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<mtmd_helper_gen_audio>,
+            ffi.Pointer<ffi.Int32>,
+            ffi.Pointer<ffi.Pointer<ffi.Char>>,
+            ffi.Pointer<ffi.Size>,
+            ffi.Pointer<ffi.Int64>,
+          )
+        >
+      >('mtmd_helper_gen_audio_get_output');
+  late final _mtmd_helper_gen_audio_get_output =
+      _mtmd_helper_gen_audio_get_outputPtr
+          .asFunction<
+            int Function(
+              ffi.Pointer<mtmd_helper_gen_audio>,
+              ffi.Pointer<ffi.Int32>,
+              ffi.Pointer<ffi.Pointer<ffi.Char>>,
+              ffi.Pointer<ffi.Size>,
+              ffi.Pointer<ffi.Int64>,
+            )
+          >();
+
+  ffi.Pointer<mtmd_helper_gen_audio> mtmd_helper_gen_audio_init(
+    ffi.Pointer<llama_context> lctx,
+    ffi.Pointer<mtmd_context> mctx,
+  ) {
+    return _mtmd_helper_gen_audio_init(lctx, mctx);
+  }
+
+  late final _mtmd_helper_gen_audio_initPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<mtmd_helper_gen_audio> Function(
+            ffi.Pointer<llama_context>,
+            ffi.Pointer<mtmd_context>,
+          )
+        >
+      >('mtmd_helper_gen_audio_init');
+  late final _mtmd_helper_gen_audio_init = _mtmd_helper_gen_audio_initPtr
+      .asFunction<
+        ffi.Pointer<mtmd_helper_gen_audio> Function(
+          ffi.Pointer<llama_context>,
+          ffi.Pointer<mtmd_context>,
+        )
+      >();
+
+  mtmd_helper_gen_audio_inp mtmd_helper_gen_audio_inp_default() {
+    return _mtmd_helper_gen_audio_inp_default();
+  }
+
+  late final _mtmd_helper_gen_audio_inp_defaultPtr =
+      _lookup<ffi.NativeFunction<mtmd_helper_gen_audio_inp Function()>>(
+        'mtmd_helper_gen_audio_inp_default',
+      );
+  late final _mtmd_helper_gen_audio_inp_default =
+      _mtmd_helper_gen_audio_inp_defaultPtr
+          .asFunction<mtmd_helper_gen_audio_inp Function()>();
+
+  int mtmd_helper_gen_audio_max_frames(ffi.Pointer<mtmd_helper_gen_audio> ctx) {
+    return _mtmd_helper_gen_audio_max_frames(ctx);
+  }
+
+  late final _mtmd_helper_gen_audio_max_framesPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(ffi.Pointer<mtmd_helper_gen_audio>)
+        >
+      >('mtmd_helper_gen_audio_max_frames');
+  late final _mtmd_helper_gen_audio_max_frames =
+      _mtmd_helper_gen_audio_max_framesPtr
+          .asFunction<int Function(ffi.Pointer<mtmd_helper_gen_audio>)>();
+
+  bool mtmd_helper_gen_audio_next_is_text(
+    ffi.Pointer<mtmd_helper_gen_audio> ctx,
+  ) {
+    return _mtmd_helper_gen_audio_next_is_text(ctx);
+  }
+
+  late final _mtmd_helper_gen_audio_next_is_textPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(ffi.Pointer<mtmd_helper_gen_audio>)
+        >
+      >('mtmd_helper_gen_audio_next_is_text');
+  late final _mtmd_helper_gen_audio_next_is_text =
+      _mtmd_helper_gen_audio_next_is_textPtr
+          .asFunction<bool Function(ffi.Pointer<mtmd_helper_gen_audio>)>();
+
+  void mtmd_helper_gen_audio_reset(ffi.Pointer<mtmd_helper_gen_audio> ctx) {
+    return _mtmd_helper_gen_audio_reset(ctx);
+  }
+
+  late final _mtmd_helper_gen_audio_resetPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<mtmd_helper_gen_audio>)
+        >
+      >('mtmd_helper_gen_audio_reset');
+  late final _mtmd_helper_gen_audio_reset = _mtmd_helper_gen_audio_resetPtr
+      .asFunction<void Function(ffi.Pointer<mtmd_helper_gen_audio>)>();
+
+  int mtmd_helper_gen_audio_set_input(
+    ffi.Pointer<mtmd_helper_gen_audio> ctx,
+    ffi.Pointer<mtmd_helper_gen_audio_inp> inp,
+  ) {
+    return _mtmd_helper_gen_audio_set_input(ctx, inp);
+  }
+
+  late final _mtmd_helper_gen_audio_set_inputPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<mtmd_helper_gen_audio>,
+            ffi.Pointer<mtmd_helper_gen_audio_inp>,
+          )
+        >
+      >('mtmd_helper_gen_audio_set_input');
+  late final _mtmd_helper_gen_audio_set_input =
+      _mtmd_helper_gen_audio_set_inputPtr
+          .asFunction<
+            int Function(
+              ffi.Pointer<mtmd_helper_gen_audio>,
+              ffi.Pointer<mtmd_helper_gen_audio_inp>,
+            )
+          >();
+
+  int mtmd_helper_gen_audio_step_gen(
+    ffi.Pointer<mtmd_helper_gen_audio> ctx,
+    int sampled,
+    ffi.Pointer<ffi.Float> h_state_in,
+    ffi.Pointer<ffi.Pointer<ffi.Float>> h_state_out,
+    ffi.Pointer<ffi.Bool> out_stop,
+  ) {
+    return _mtmd_helper_gen_audio_step_gen(
+      ctx,
+      sampled,
+      h_state_in,
+      h_state_out,
+      out_stop,
+    );
+  }
+
+  late final _mtmd_helper_gen_audio_step_genPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<mtmd_helper_gen_audio>,
+            llama_token,
+            ffi.Pointer<ffi.Float>,
+            ffi.Pointer<ffi.Pointer<ffi.Float>>,
+            ffi.Pointer<ffi.Bool>,
+          )
+        >
+      >('mtmd_helper_gen_audio_step_gen');
+  late final _mtmd_helper_gen_audio_step_gen =
+      _mtmd_helper_gen_audio_step_genPtr
+          .asFunction<
+            int Function(
+              ffi.Pointer<mtmd_helper_gen_audio>,
+              int,
+              ffi.Pointer<ffi.Float>,
+              ffi.Pointer<ffi.Pointer<ffi.Float>>,
+              ffi.Pointer<ffi.Bool>,
+            )
+          >();
+
+  int mtmd_helper_gen_audio_step_prompt(
+    ffi.Pointer<mtmd_helper_gen_audio> ctx,
+    int n_batch,
+  ) {
+    return _mtmd_helper_gen_audio_step_prompt(ctx, n_batch);
+  }
+
+  late final _mtmd_helper_gen_audio_step_promptPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(ffi.Pointer<mtmd_helper_gen_audio>, ffi.Int32)
+        >
+      >('mtmd_helper_gen_audio_step_prompt');
+  late final _mtmd_helper_gen_audio_step_prompt =
+      _mtmd_helper_gen_audio_step_promptPtr
+          .asFunction<int Function(ffi.Pointer<mtmd_helper_gen_audio>, int)>();
+
+  mtmd_helper_cap mtmd_helper_get_capabilities(
+    ffi.Pointer<llama_model> model,
+    ffi.Pointer<mtmd_context> mctx,
+  ) {
+    return _mtmd_helper_get_capabilities(model, mctx);
+  }
+
+  late final _mtmd_helper_get_capabilitiesPtr =
+      _lookup<
+        ffi.NativeFunction<
+          mtmd_helper_cap Function(
+            ffi.Pointer<llama_model>,
+            ffi.Pointer<mtmd_context>,
+          )
+        >
+      >('mtmd_helper_get_capabilities');
+  late final _mtmd_helper_get_capabilities = _mtmd_helper_get_capabilitiesPtr
+      .asFunction<
+        mtmd_helper_cap Function(
+          ffi.Pointer<llama_model>,
+          ffi.Pointer<mtmd_context>,
+        )
+      >();
+
+  int mtmd_helper_get_media_meta(
+    ffi.Pointer<ffi.UnsignedChar> buf,
+    int len,
+    mtmd_helper_init_opt opt,
+    ffi.Pointer<mtmd_helper_media_meta> out,
+  ) {
+    return _mtmd_helper_get_media_meta(buf, len, opt, out);
+  }
+
+  late final _mtmd_helper_get_media_metaPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<ffi.UnsignedChar>,
+            ffi.Size,
+            mtmd_helper_init_opt,
+            ffi.Pointer<mtmd_helper_media_meta>,
+          )
+        >
+      >('mtmd_helper_get_media_meta');
+  late final _mtmd_helper_get_media_meta = _mtmd_helper_get_media_metaPtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<ffi.UnsignedChar>,
+          int,
+          mtmd_helper_init_opt,
+          ffi.Pointer<mtmd_helper_media_meta>,
+        )
+      >();
+
   int mtmd_helper_get_n_pos(ffi.Pointer<mtmd_input_chunks> chunks) {
     return _mtmd_helper_get_n_pos(chunks);
   }
@@ -20356,6 +21795,17 @@ class LlamaBindings {
             )
           >();
 
+  mtmd_helper_init_opt mtmd_helper_init_opt_default() {
+    return _mtmd_helper_init_opt_default();
+  }
+
+  late final _mtmd_helper_init_opt_defaultPtr =
+      _lookup<ffi.NativeFunction<mtmd_helper_init_opt Function()>>(
+        'mtmd_helper_init_opt_default',
+      );
+  late final _mtmd_helper_init_opt_default = _mtmd_helper_init_opt_defaultPtr
+      .asFunction<mtmd_helper_init_opt Function()>();
+
   void mtmd_helper_log_set(
     ggml_log_callback log_callback,
     ffi.Pointer<ffi.Void> user_data,
@@ -20372,6 +21822,88 @@ class LlamaBindings {
   late final _mtmd_helper_log_set = _mtmd_helper_log_setPtr
       .asFunction<void Function(ggml_log_callback, ffi.Pointer<ffi.Void>)>();
 
+  @Deprecated('use mtmd_helper_get_capabilities() instead')
+  bool mtmd_helper_model_can_chat(
+    ffi.Pointer<llama_context> lctx,
+    ffi.Pointer<mtmd_context> mctx,
+  ) {
+    return _mtmd_helper_model_can_chat(lctx, mctx);
+  }
+
+  late final _mtmd_helper_model_can_chatPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(
+            ffi.Pointer<llama_context>,
+            ffi.Pointer<mtmd_context>,
+          )
+        >
+      >('mtmd_helper_model_can_chat');
+  late final _mtmd_helper_model_can_chat = _mtmd_helper_model_can_chatPtr
+      .asFunction<
+        bool Function(ffi.Pointer<llama_context>, ffi.Pointer<mtmd_context>)
+      >();
+
+  void mtmd_helper_resampler_free(ffi.Pointer<mtmd_helper_resampler> ctx) {
+    return _mtmd_helper_resampler_free(ctx);
+  }
+
+  late final _mtmd_helper_resampler_freePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Void Function(ffi.Pointer<mtmd_helper_resampler>)
+        >
+      >('mtmd_helper_resampler_free');
+  late final _mtmd_helper_resampler_free = _mtmd_helper_resampler_freePtr
+      .asFunction<void Function(ffi.Pointer<mtmd_helper_resampler>)>();
+
+  ffi.Pointer<mtmd_helper_resampler> mtmd_helper_resampler_init(
+    int rate_in,
+    int rate_out,
+  ) {
+    return _mtmd_helper_resampler_init(rate_in, rate_out);
+  }
+
+  late final _mtmd_helper_resampler_initPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<mtmd_helper_resampler> Function(ffi.Int32, ffi.Int32)
+        >
+      >('mtmd_helper_resampler_init');
+  late final _mtmd_helper_resampler_init = _mtmd_helper_resampler_initPtr
+      .asFunction<ffi.Pointer<mtmd_helper_resampler> Function(int, int)>();
+
+  int mtmd_helper_resampler_process(
+    ffi.Pointer<mtmd_helper_resampler> ctx,
+    ffi.Pointer<ffi.Float> in$,
+    int n_in,
+    ffi.Pointer<ffi.Pointer<ffi.Float>> out,
+  ) {
+    return _mtmd_helper_resampler_process(ctx, in$, n_in, out);
+  }
+
+  late final _mtmd_helper_resampler_processPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int64 Function(
+            ffi.Pointer<mtmd_helper_resampler>,
+            ffi.Pointer<ffi.Float>,
+            ffi.Size,
+            ffi.Pointer<ffi.Pointer<ffi.Float>>,
+          )
+        >
+      >('mtmd_helper_resampler_process');
+  late final _mtmd_helper_resampler_process = _mtmd_helper_resampler_processPtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<mtmd_helper_resampler>,
+          ffi.Pointer<ffi.Float>,
+          int,
+          ffi.Pointer<ffi.Pointer<ffi.Float>>,
+        )
+      >();
+
+  @Deprecated('use mtmd_helper_get_capabilities() instead')
   bool mtmd_helper_support_video(ffi.Pointer<mtmd_context> ctx) {
     return _mtmd_helper_support_video(ctx);
   }
@@ -20692,6 +22224,26 @@ class LlamaBindings {
   late final _mtmd_input_chunk_get_n_tokens = _mtmd_input_chunk_get_n_tokensPtr
       .asFunction<int Function(ffi.Pointer<mtmd_input_chunk>)>();
 
+  ffi.Pointer<mtmd_input_chunk> mtmd_input_chunk_get_placeholder(
+    ffi.Pointer<mtmd_input_chunk> chunk,
+  ) {
+    return _mtmd_input_chunk_get_placeholder(chunk);
+  }
+
+  late final _mtmd_input_chunk_get_placeholderPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<mtmd_input_chunk> Function(ffi.Pointer<mtmd_input_chunk>)
+        >
+      >('mtmd_input_chunk_get_placeholder');
+  late final _mtmd_input_chunk_get_placeholder =
+      _mtmd_input_chunk_get_placeholderPtr
+          .asFunction<
+            ffi.Pointer<mtmd_input_chunk> Function(
+              ffi.Pointer<mtmd_input_chunk>,
+            )
+          >();
+
   ffi.Pointer<mtmd_image_tokens> mtmd_input_chunk_get_tokens_image(
     ffi.Pointer<mtmd_input_chunk> chunk,
   ) {
@@ -20751,6 +22303,57 @@ class LlamaBindings {
       >('mtmd_input_chunk_get_type');
   late final _mtmd_input_chunk_get_type = _mtmd_input_chunk_get_typePtr
       .asFunction<int Function(ffi.Pointer<mtmd_input_chunk>)>();
+
+  ffi.Pointer<mtmd_input_chunk> mtmd_input_chunk_load(
+    ffi.Pointer<ffi.Char> buf,
+    int len,
+  ) {
+    return _mtmd_input_chunk_load(buf, len);
+  }
+
+  late final _mtmd_input_chunk_loadPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<mtmd_input_chunk> Function(
+            ffi.Pointer<ffi.Char>,
+            ffi.Size,
+          )
+        >
+      >('mtmd_input_chunk_load');
+  late final _mtmd_input_chunk_load = _mtmd_input_chunk_loadPtr
+      .asFunction<
+        ffi.Pointer<mtmd_input_chunk> Function(ffi.Pointer<ffi.Char>, int)
+      >();
+
+  int mtmd_input_chunk_save(
+    ffi.Pointer<mtmd_input_chunk> chunk,
+    ffi.Pointer<ffi.Char> out_buf,
+    int out_len,
+    ffi.Pointer<ffi.Size> expected_out_len,
+  ) {
+    return _mtmd_input_chunk_save(chunk, out_buf, out_len, expected_out_len);
+  }
+
+  late final _mtmd_input_chunk_savePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<mtmd_input_chunk>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Size,
+            ffi.Pointer<ffi.Size>,
+          )
+        >
+      >('mtmd_input_chunk_save');
+  late final _mtmd_input_chunk_save = _mtmd_input_chunk_savePtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<mtmd_input_chunk>,
+          ffi.Pointer<ffi.Char>,
+          int,
+          ffi.Pointer<ffi.Size>,
+        )
+      >();
 
   void mtmd_input_chunks_free(ffi.Pointer<mtmd_input_chunks> chunks) {
     return _mtmd_input_chunks_free(chunks);
@@ -20836,6 +22439,18 @@ class LlamaBindings {
   late final _mtmd_support_audio = _mtmd_support_audioPtr
       .asFunction<bool Function(ffi.Pointer<mtmd_context>)>();
 
+  /// //////////////////////////////////////
+  bool mtmd_support_audio_stream(ffi.Pointer<mtmd_context> ctx) {
+    return _mtmd_support_audio_stream(ctx);
+  }
+
+  late final _mtmd_support_audio_streamPtr =
+      _lookup<ffi.NativeFunction<ffi.Bool Function(ffi.Pointer<mtmd_context>)>>(
+        'mtmd_support_audio_stream',
+      );
+  late final _mtmd_support_audio_stream = _mtmd_support_audio_streamPtr
+      .asFunction<bool Function(ffi.Pointer<mtmd_context>)>();
+
   bool mtmd_support_vision(ffi.Pointer<mtmd_context> ctx) {
     return _mtmd_support_vision(ctx);
   }
@@ -20889,6 +22504,39 @@ class LlamaBindings {
           ffi.Pointer<mtmd_input_text>,
           ffi.Pointer<ffi.Pointer<mtmd_bitmap>>,
           int,
+        )
+      >();
+
+  int mtmd_tokenize_from_parts(
+    ffi.Pointer<mtmd_context> ctx,
+    ffi.Pointer<mtmd_input_chunks> output,
+    ffi.Pointer<ffi.Pointer<mtmd_input_part>> parts,
+    int n_parts,
+    bool add_special,
+  ) {
+    return _mtmd_tokenize_from_parts(ctx, output, parts, n_parts, add_special);
+  }
+
+  late final _mtmd_tokenize_from_partsPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Int32 Function(
+            ffi.Pointer<mtmd_context>,
+            ffi.Pointer<mtmd_input_chunks>,
+            ffi.Pointer<ffi.Pointer<mtmd_input_part>>,
+            ffi.Size,
+            ffi.Bool,
+          )
+        >
+      >('mtmd_tokenize_from_parts');
+  late final _mtmd_tokenize_from_parts = _mtmd_tokenize_from_partsPtr
+      .asFunction<
+        int Function(
+          ffi.Pointer<mtmd_context>,
+          ffi.Pointer<mtmd_input_chunks>,
+          ffi.Pointer<ffi.Pointer<mtmd_input_part>>,
+          int,
+          bool,
         )
       >();
 
@@ -21551,6 +23199,8 @@ const int GGML_FILE_MAGIC = 1734831468;
 
 const int GGML_FILE_VERSION = 2;
 
+const int GGML_INTERNAL_OP_PARAMS = 8;
+
 const int GGML_MAX_DIMS = 4;
 
 const int GGML_MAX_NAME = 64;
@@ -21651,6 +23301,8 @@ const int INT_LEAST8_MIN = -128;
 
 const int LLAMA_DEFAULT_SEED = 4294967295;
 
+const int LLAMA_DRY_MAX_SEQ_BREAKERS = 64;
+
 const int LLAMA_FILE_MAGIC_GGLA = 1734831201;
 
 const int LLAMA_FILE_MAGIC_GGSN = 1734833006;
@@ -21659,7 +23311,7 @@ const int LLAMA_FILE_MAGIC_GGSQ = 1734833009;
 
 const int LLAMA_SESSION_MAGIC = 1734833006;
 
-const int LLAMA_SESSION_VERSION = 9;
+const int LLAMA_SESSION_VERSION = 11;
 
 const int LLAMA_STATE_SEQ_FLAGS_NONE = 0;
 
@@ -21671,7 +23323,7 @@ const int LLAMA_STATE_SEQ_FLAGS_SWA_ONLY = 1;
 
 const int LLAMA_STATE_SEQ_MAGIC = 1734833009;
 
-const int LLAMA_STATE_SEQ_VERSION = 2;
+const int LLAMA_STATE_SEQ_VERSION = 4;
 
 const int LLAMA_TOKEN_NULL = -1;
 
@@ -21766,6 +23418,12 @@ const int MAC_OS_VERSION_26_3 = 260300;
 const int MAC_OS_VERSION_26_4 = 260400;
 
 const int MAC_OS_VERSION_26_5 = 260500;
+
+const int MAC_OS_VERSION_26_6 = 260600;
+
+const int MAC_OS_VERSION_27_0 = 270000;
+
+const int MAC_OS_VERSION_27_2 = 270200;
 
 const int MAC_OS_X_VERSION_10_0 = 1000;
 
@@ -22038,7 +23696,9 @@ const int __BRIDGEOS_10_3 = 100300;
 
 const int __BRIDGEOS_10_4 = 100400;
 
-const int __BRIDGEOS_26_5 = 260500;
+const int __BRIDGEOS_10_5 = 100500;
+
+const int __BRIDGEOS_10_6 = 100600;
 
 const int __BRIDGEOS_2_0 = 20000;
 
@@ -22194,6 +23854,12 @@ const int __DRIVERKIT_25_4 = 250400;
 
 const int __DRIVERKIT_25_5 = 250500;
 
+const int __DRIVERKIT_25_6 = 250600;
+
+const int __DRIVERKIT_27_0 = 270000;
+
+const int __DRIVERKIT_27_2 = 270200;
+
 const int __ENABLE_LEGACY_MAC_AVAILABILITY = 1;
 
 const int __IPHONE_10_0 = 100000;
@@ -22333,6 +23999,14 @@ const int __IPHONE_26_3 = 260300;
 const int __IPHONE_26_4 = 260400;
 
 const int __IPHONE_26_5 = 260500;
+
+const int __IPHONE_26_6 = 260600;
+
+const int __IPHONE_27_0 = 270000;
+
+const int __IPHONE_27_1 = 270100;
+
+const int __IPHONE_27_2 = 270200;
 
 const int __IPHONE_2_0 = 20000;
 
@@ -22540,7 +24214,13 @@ const int __MAC_26_4 = 260400;
 
 const int __MAC_26_5 = 260500;
 
-const int __MAC_OS_X_VERSION_MAX_ALLOWED = 260500;
+const int __MAC_26_6 = 260600;
+
+const int __MAC_27_0 = 270000;
+
+const int __MAC_27_2 = 270200;
+
+const int __MAC_OS_X_VERSION_MAX_ALLOWED = 270200;
 
 const int __MAC_OS_X_VERSION_MIN_REQUIRED = 260000;
 
@@ -22716,6 +24396,12 @@ const int __TVOS_26_4 = 260400;
 
 const int __TVOS_26_5 = 260500;
 
+const int __TVOS_26_6 = 260600;
+
+const int __TVOS_27_0 = 270000;
+
+const int __TVOS_27_2 = 270200;
+
 const int __TVOS_9_0 = 90000;
 
 const int __TVOS_9_1 = 90100;
@@ -22741,6 +24427,12 @@ const int __VISIONOS_26_3 = 260300;
 const int __VISIONOS_26_4 = 260400;
 
 const int __VISIONOS_26_5 = 260500;
+
+const int __VISIONOS_26_6 = 260600;
+
+const int __VISIONOS_27_0 = 270000;
+
+const int __VISIONOS_27_2 = 270200;
 
 const int __VISIONOS_2_0 = 20000;
 
@@ -22803,6 +24495,12 @@ const int __WATCHOS_26_3 = 260300;
 const int __WATCHOS_26_4 = 260400;
 
 const int __WATCHOS_26_5 = 260500;
+
+const int __WATCHOS_26_6 = 260600;
+
+const int __WATCHOS_27_0 = 270000;
+
+const int __WATCHOS_27_2 = 270200;
 
 const int __WATCHOS_2_0 = 20000;
 
@@ -23203,12 +24901,48 @@ typedef Dartggml_backend_comm_allreduce_tensor_tFunction =
       ffi.Pointer<ffi.Void> comm_ctx,
       ffi.Pointer<ffi.Pointer<ggml_tensor>> tensors,
     );
+typedef ggml_backend_comm_bootstrap_callback =
+    ffi.Pointer<
+      ffi.NativeFunction<ggml_backend_comm_bootstrap_callbackFunction>
+    >;
+typedef ggml_backend_comm_bootstrap_callbackFunction =
+    ffi.Bool Function(
+      ffi.Pointer<ffi.Void> user_data,
+      ffi.Pointer<ffi.Void> send_buf,
+      ffi.Pointer<ffi.Void> recv_buf,
+      ffi.Size size,
+    );
+typedef Dartggml_backend_comm_bootstrap_callbackFunction =
+    bool Function(
+      ffi.Pointer<ffi.Void> user_data,
+      ffi.Pointer<ffi.Void> send_buf,
+      ffi.Pointer<ffi.Void> recv_buf,
+      int size,
+    );
 typedef ggml_backend_comm_free_t =
     ffi.Pointer<ffi.NativeFunction<ggml_backend_comm_free_tFunction>>;
 typedef ggml_backend_comm_free_tFunction =
     ffi.Void Function(ffi.Pointer<ffi.Void> comm_ctx);
 typedef Dartggml_backend_comm_free_tFunction =
     void Function(ffi.Pointer<ffi.Void> comm_ctx);
+typedef ggml_backend_comm_init_rank_t =
+    ffi.Pointer<ffi.NativeFunction<ggml_backend_comm_init_rank_tFunction>>;
+typedef ggml_backend_comm_init_rank_tFunction =
+    ffi.Pointer<ffi.Void> Function(
+      ggml_backend_t backend,
+      ffi.Int rank,
+      ffi.Int world_size,
+      ggml_backend_comm_bootstrap_callback bootstrap_callback,
+      ffi.Pointer<ffi.Void> bootstrap_callback_data,
+    );
+typedef Dartggml_backend_comm_init_rank_tFunction =
+    ffi.Pointer<ffi.Void> Function(
+      ggml_backend_t backend,
+      int rank,
+      int world_size,
+      ggml_backend_comm_bootstrap_callback bootstrap_callback,
+      ffi.Pointer<ffi.Void> bootstrap_callback_data,
+    );
 typedef ggml_backend_comm_init_t =
     ffi.Pointer<ffi.NativeFunction<ggml_backend_comm_init_tFunction>>;
 typedef ggml_backend_comm_init_tFunction =
@@ -23235,23 +24969,44 @@ final class ggml_backend_dev_caps extends ffi.Struct {
   @ffi.Bool()
   external bool events;
 
+  @ffi.Bool()
+  external bool mmap_support;
+
+  @ffi.Bool()
+  external bool fast_async_host_input;
+
   static ffi.Pointer<ggml_backend_dev_caps> $allocate(
     ffi.Allocator $allocator, {
     required bool async,
     required bool host_buffer,
     required bool buffer_from_host_ptr,
     required bool events,
+    required bool mmap_support,
+    required bool fast_async_host_input,
   }) => $allocator<ggml_backend_dev_caps>()
     ..ref.async = async
     ..ref.host_buffer = host_buffer
     ..ref.buffer_from_host_ptr = buffer_from_host_ptr
-    ..ref.events = events;
+    ..ref.events = events
+    ..ref.mmap_support = mmap_support
+    ..ref.fast_async_host_input = fast_async_host_input;
 }
 
 typedef ggml_backend_dev_get_extra_bufts_t =
     ffi.Pointer<ffi.NativeFunction<ggml_backend_dev_get_extra_bufts_tFunction>>;
 typedef ggml_backend_dev_get_extra_bufts_tFunction =
     ffi.Pointer<ggml_backend_buffer_type_t> Function(ggml_backend_dev_t device);
+typedef ggml_backend_dev_graph_preprocess_t =
+    ffi.Pointer<
+      ffi.NativeFunction<ggml_backend_dev_graph_preprocess_tFunction>
+    >;
+typedef ggml_backend_dev_graph_preprocess_tFunction =
+    ffi.Void Function(
+      ggml_backend_dev_t device,
+      ffi.Pointer<ggml_cgraph> graph,
+    );
+typedef Dartggml_backend_dev_graph_preprocess_tFunction =
+    void Function(ggml_backend_dev_t device, ffi.Pointer<ggml_cgraph> graph);
 
 final class ggml_backend_dev_props extends ffi.Struct {
   external ffi.Pointer<ffi.Char> name;
@@ -23424,6 +25179,24 @@ typedef ggml_backend_reg_t = ffi.Pointer<ggml_backend_reg>;
 
 final class ggml_backend_sched extends ffi.Opaque {}
 
+typedef ggml_backend_sched_copy_callback =
+    ffi.Pointer<ffi.NativeFunction<ggml_backend_sched_copy_callbackFunction>>;
+typedef ggml_backend_sched_copy_callbackFunction =
+    ffi.Bool Function(
+      ggml_backend_t backend,
+      ffi.Pointer<ggml_tensor> src,
+      ffi.Pointer<ggml_tensor> dst,
+      ffi.Pointer<ggml_cgraph> graph,
+      ffi.Pointer<ffi.Void> user_data,
+    );
+typedef Dartggml_backend_sched_copy_callbackFunction =
+    bool Function(
+      ggml_backend_t backend,
+      ffi.Pointer<ggml_tensor> src,
+      ffi.Pointer<ggml_tensor> dst,
+      ffi.Pointer<ggml_cgraph> graph,
+      ffi.Pointer<ffi.Void> user_data,
+    );
 typedef ggml_backend_sched_eval_callback =
     ffi.Pointer<ffi.NativeFunction<ggml_backend_sched_eval_callbackFunction>>;
 typedef ggml_backend_sched_eval_callbackFunction =
@@ -23436,6 +25209,26 @@ typedef Dartggml_backend_sched_eval_callbackFunction =
     bool Function(
       ffi.Pointer<ggml_tensor> t,
       bool ask,
+      ffi.Pointer<ffi.Void> user_data,
+    );
+typedef ggml_backend_sched_realloc_callback =
+    ffi.Pointer<
+      ffi.NativeFunction<ggml_backend_sched_realloc_callbackFunction>
+    >;
+typedef ggml_backend_sched_realloc_callbackFunction =
+    ffi.Void Function(
+      ggml_backend_sched_t sched,
+      ffi.Pointer<ggml_cgraph> graph,
+      ffi.Bool backend_ids_changed,
+      ffi.Bool graph_size_changed,
+      ffi.Pointer<ffi.Void> user_data,
+    );
+typedef Dartggml_backend_sched_realloc_callbackFunction =
+    void Function(
+      ggml_backend_sched_t sched,
+      ffi.Pointer<ggml_cgraph> graph,
+      bool backend_ids_changed,
+      bool graph_size_changed,
       ffi.Pointer<ffi.Void> user_data,
     );
 typedef ggml_backend_sched_t = ffi.Pointer<ggml_backend_sched>;
@@ -23602,6 +25395,17 @@ typedef Dartggml_custom_op_tFunction =
     );
 typedef ggml_fp16_t = ffi.Uint16;
 typedef Dartggml_fp16_t = int;
+
+final class ggml_fp8_e4m3_t extends ffi.Struct {
+  @ffi.Uint8()
+  external int bits;
+
+  static ffi.Pointer<ggml_fp8_e4m3_t> $allocate(
+    ffi.Allocator $allocator, {
+    required int bits,
+  }) => $allocator<ggml_fp8_e4m3_t>()..ref.bits = bits;
+}
+
 typedef ggml_from_float_t =
     ffi.Pointer<ffi.NativeFunction<ggml_from_float_tFunction>>;
 typedef ggml_from_float_tFunction =
@@ -23641,7 +25445,8 @@ enum ggml_ftype {
   GGML_FTYPE_MOSTLY_MXFP4(25),
   GGML_FTYPE_MOSTLY_NVFP4(26),
   GGML_FTYPE_MOSTLY_Q1_0(27),
-  GGML_FTYPE_MOSTLY_Q2_0(28);
+  GGML_FTYPE_MOSTLY_Q2_0(28),
+  GGML_FTYPE_MOSTLY_F8_E4M3(29);
 
   final int value;
   const ggml_ftype(this.value);
@@ -23675,6 +25480,7 @@ enum ggml_ftype {
     26 => GGML_FTYPE_MOSTLY_NVFP4,
     27 => GGML_FTYPE_MOSTLY_Q1_0,
     28 => GGML_FTYPE_MOSTLY_Q2_0,
+    29 => GGML_FTYPE_MOSTLY_F8_E4M3,
     _ => throw ArgumentError('Unknown value for ggml_ftype: $value'),
   };
 }
@@ -23690,7 +25496,8 @@ enum ggml_glu_op {
   GGML_GLU_OP_SWIGLU_OAI(3),
   GGML_GLU_OP_GEGLU_ERF(4),
   GGML_GLU_OP_GEGLU_QUICK(5),
-  GGML_GLU_OP_COUNT(6);
+  GGML_GLU_OP_SWIGLU_CLAMP(6),
+  GGML_GLU_OP_COUNT(7);
 
   final int value;
   const ggml_glu_op(this.value);
@@ -23702,7 +25509,8 @@ enum ggml_glu_op {
     3 => GGML_GLU_OP_SWIGLU_OAI,
     4 => GGML_GLU_OP_GEGLU_ERF,
     5 => GGML_GLU_OP_GEGLU_QUICK,
-    6 => GGML_GLU_OP_COUNT,
+    6 => GGML_GLU_OP_SWIGLU_CLAMP,
+    7 => GGML_GLU_OP_COUNT,
     _ => throw ArgumentError('Unknown value for ggml_glu_op: $value'),
   };
 }
@@ -23811,103 +25619,103 @@ enum ggml_op {
   GGML_OP_DUP(1),
   GGML_OP_ADD(2),
   GGML_OP_ADD_ID(3),
-  GGML_OP_ADD1(4),
-  GGML_OP_ACC(5),
-  GGML_OP_SUB(6),
-  GGML_OP_MUL(7),
-  GGML_OP_DIV(8),
-  GGML_OP_SQR(9),
-  GGML_OP_SQRT(10),
-  GGML_OP_LOG(11),
-  GGML_OP_SIN(12),
-  GGML_OP_COS(13),
-  GGML_OP_SUM(14),
-  GGML_OP_SUM_ROWS(15),
-  GGML_OP_CUMSUM(16),
-  GGML_OP_MEAN(17),
-  GGML_OP_ARGMAX(18),
-  GGML_OP_COUNT_EQUAL(19),
-  GGML_OP_REPEAT(20),
-  GGML_OP_REPEAT_BACK(21),
-  GGML_OP_CONCAT(22),
-  GGML_OP_SILU_BACK(23),
-  GGML_OP_NORM(24),
-  GGML_OP_RMS_NORM(25),
-  GGML_OP_RMS_NORM_BACK(26),
-  GGML_OP_GROUP_NORM(27),
-  GGML_OP_L2_NORM(28),
-  GGML_OP_MUL_MAT(29),
-  GGML_OP_MUL_MAT_ID(30),
-  GGML_OP_OUT_PROD(31),
-  GGML_OP_SCALE(32),
-  GGML_OP_SET(33),
-  GGML_OP_CPY(34),
-  GGML_OP_CONT(35),
-  GGML_OP_RESHAPE(36),
-  GGML_OP_VIEW(37),
-  GGML_OP_PERMUTE(38),
-  GGML_OP_TRANSPOSE(39),
-  GGML_OP_GET_ROWS(40),
-  GGML_OP_GET_ROWS_BACK(41),
-  GGML_OP_SET_ROWS(42),
-  GGML_OP_DIAG(43),
-  GGML_OP_DIAG_MASK_INF(44),
-  GGML_OP_DIAG_MASK_ZERO(45),
-  GGML_OP_SOFT_MAX(46),
-  GGML_OP_SOFT_MAX_BACK(47),
-  GGML_OP_ROPE(48),
-  GGML_OP_ROPE_BACK(49),
-  GGML_OP_CLAMP(50),
-  GGML_OP_CONV_TRANSPOSE_1D(51),
-  GGML_OP_IM2COL(52),
-  GGML_OP_IM2COL_BACK(53),
-  GGML_OP_IM2COL_3D(54),
-  GGML_OP_COL2IM_1D(55),
-  GGML_OP_CONV_2D(56),
-  GGML_OP_CONV_3D(57),
-  GGML_OP_CONV_2D_DW(58),
-  GGML_OP_CONV_TRANSPOSE_2D(59),
-  GGML_OP_POOL_1D(60),
-  GGML_OP_POOL_2D(61),
-  GGML_OP_POOL_2D_BACK(62),
-  GGML_OP_UPSCALE(63),
-  GGML_OP_PAD(64),
-  GGML_OP_PAD_REFLECT_1D(65),
-  GGML_OP_ROLL(66),
-  GGML_OP_ARANGE(67),
-  GGML_OP_TIMESTEP_EMBEDDING(68),
-  GGML_OP_ARGSORT(69),
-  GGML_OP_TOP_K(70),
-  GGML_OP_LEAKY_RELU(71),
-  GGML_OP_TRI(72),
-  GGML_OP_FILL(73),
-  GGML_OP_FLASH_ATTN_EXT(74),
-  GGML_OP_FLASH_ATTN_BACK(75),
-  GGML_OP_SSM_CONV(76),
-  GGML_OP_SSM_SCAN(77),
-  GGML_OP_WIN_PART(78),
-  GGML_OP_WIN_UNPART(79),
-  GGML_OP_GET_REL_POS(80),
-  GGML_OP_ADD_REL_POS(81),
-  GGML_OP_RWKV_WKV6(82),
-  GGML_OP_GATED_LINEAR_ATTN(83),
-  GGML_OP_RWKV_WKV7(84),
-  GGML_OP_SOLVE_TRI(85),
-  GGML_OP_GATED_DELTA_NET(86),
-  GGML_OP_LIGHTNING_INDEXER(87),
-  GGML_OP_DSV4_HC_COMB(88),
-  GGML_OP_DSV4_HC_PRE(89),
-  GGML_OP_DSV4_HC_POST(90),
-  GGML_OP_UNARY(91),
-  GGML_OP_MAP_CUSTOM1(92),
-  GGML_OP_MAP_CUSTOM2(93),
-  GGML_OP_MAP_CUSTOM3(94),
-  GGML_OP_CUSTOM(95),
-  GGML_OP_CROSS_ENTROPY_LOSS(96),
-  GGML_OP_CROSS_ENTROPY_LOSS_BACK(97),
-  GGML_OP_OPT_STEP_ADAMW(98),
-  GGML_OP_OPT_STEP_SGD(99),
-  GGML_OP_GLU(100),
+  GGML_OP_ACC(4),
+  GGML_OP_SUB(5),
+  GGML_OP_MUL(6),
+  GGML_OP_DIV(7),
+  GGML_OP_SQR(8),
+  GGML_OP_SQRT(9),
+  GGML_OP_LOG(10),
+  GGML_OP_SIN(11),
+  GGML_OP_COS(12),
+  GGML_OP_SUM(13),
+  GGML_OP_SUM_ROWS(14),
+  GGML_OP_CUMSUM(15),
+  GGML_OP_MEAN(16),
+  GGML_OP_ARGMAX(17),
+  GGML_OP_COUNT_EQUAL(18),
+  GGML_OP_REPEAT(19),
+  GGML_OP_REPEAT_BACK(20),
+  GGML_OP_CONCAT(21),
+  GGML_OP_SILU_BACK(22),
+  GGML_OP_NORM(23),
+  GGML_OP_RMS_NORM(24),
+  GGML_OP_RMS_NORM_BACK(25),
+  GGML_OP_GROUP_NORM(26),
+  GGML_OP_L2_NORM(27),
+  GGML_OP_MUL_MAT(28),
+  GGML_OP_MUL_MAT_ID(29),
+  GGML_OP_OUT_PROD(30),
+  GGML_OP_SCALE(31),
+  GGML_OP_SET(32),
+  GGML_OP_CPY(33),
+  GGML_OP_CONT(34),
+  GGML_OP_RESHAPE(35),
+  GGML_OP_VIEW(36),
+  GGML_OP_PERMUTE(37),
+  GGML_OP_TRANSPOSE(38),
+  GGML_OP_GET_ROWS(39),
+  GGML_OP_GET_ROWS_BACK(40),
+  GGML_OP_SET_ROWS(41),
+  GGML_OP_DIAG(42),
+  GGML_OP_SOFT_MAX(43),
+  GGML_OP_SOFT_MAX_BACK(44),
+  GGML_OP_ROPE(45),
+  GGML_OP_ROPE_BACK(46),
+  GGML_OP_CLAMP(47),
+  GGML_OP_CONV_TRANSPOSE_1D(48),
+  GGML_OP_IM2COL(49),
+  GGML_OP_IM2COL_BACK(50),
+  GGML_OP_IM2COL_3D(51),
+  GGML_OP_COL2IM_1D(52),
+  GGML_OP_CONV_2D(53),
+  GGML_OP_CONV_3D(54),
+  GGML_OP_CONV_2D_DW(55),
+  GGML_OP_CONV_TRANSPOSE_2D(56),
+  GGML_OP_POOL_1D(57),
+  GGML_OP_POOL_2D(58),
+  GGML_OP_POOL_2D_BACK(59),
+  GGML_OP_UPSCALE(60),
+  GGML_OP_PAD(61),
+  GGML_OP_PAD_REFLECT_1D(62),
+  GGML_OP_ROLL(63),
+  GGML_OP_ARANGE(64),
+  GGML_OP_TIMESTEP_EMBEDDING(65),
+  GGML_OP_ARGSORT(66),
+  GGML_OP_TOP_K(67),
+  GGML_OP_LEAKY_RELU(68),
+  GGML_OP_TRI(69),
+  GGML_OP_FILL(70),
+  GGML_OP_FLASH_ATTN_EXT(71),
+  GGML_OP_FLASH_ATTN_BACK(72),
+  GGML_OP_SSM_CONV(73),
+  GGML_OP_SSM_SCAN(74),
+  GGML_OP_WIN_PART(75),
+  GGML_OP_WIN_UNPART(76),
+  GGML_OP_GET_REL_POS(77),
+  GGML_OP_ADD_REL_POS(78),
+  GGML_OP_RWKV_WKV6(79),
+  GGML_OP_GATED_LINEAR_ATTN(80),
+  GGML_OP_RWKV_WKV7(81),
+  GGML_OP_SOLVE_TRI(82),
+  GGML_OP_GATED_DELTA_NET(83),
+  GGML_OP_LIGHTNING_INDEXER(84),
+  GGML_OP_DSV4_HC_COMB(85),
+  GGML_OP_DSV4_HC_PRE(86),
+  GGML_OP_DSV4_HC_POST(87),
+  GGML_OP_TOP_K_MASK(88),
+  GGML_OP_UNARY(89),
+  GGML_OP_MAP_CUSTOM1(90),
+  GGML_OP_MAP_CUSTOM2(91),
+  GGML_OP_MAP_CUSTOM3(92),
+  GGML_OP_CUSTOM(93),
+  GGML_OP_CROSS_ENTROPY_LOSS(94),
+  GGML_OP_CROSS_ENTROPY_LOSS_BACK(95),
+  GGML_OP_OPT_STEP_ADAMW(96),
+  GGML_OP_OPT_STEP_SGD(97),
+  GGML_OP_GLU(98),
+  GGML_OP_SLEEP(99),
+  GGML_OP_SIGMOID_BACK(100),
   GGML_OP_COUNT(101);
 
   final int value;
@@ -23918,103 +25726,103 @@ enum ggml_op {
     1 => GGML_OP_DUP,
     2 => GGML_OP_ADD,
     3 => GGML_OP_ADD_ID,
-    4 => GGML_OP_ADD1,
-    5 => GGML_OP_ACC,
-    6 => GGML_OP_SUB,
-    7 => GGML_OP_MUL,
-    8 => GGML_OP_DIV,
-    9 => GGML_OP_SQR,
-    10 => GGML_OP_SQRT,
-    11 => GGML_OP_LOG,
-    12 => GGML_OP_SIN,
-    13 => GGML_OP_COS,
-    14 => GGML_OP_SUM,
-    15 => GGML_OP_SUM_ROWS,
-    16 => GGML_OP_CUMSUM,
-    17 => GGML_OP_MEAN,
-    18 => GGML_OP_ARGMAX,
-    19 => GGML_OP_COUNT_EQUAL,
-    20 => GGML_OP_REPEAT,
-    21 => GGML_OP_REPEAT_BACK,
-    22 => GGML_OP_CONCAT,
-    23 => GGML_OP_SILU_BACK,
-    24 => GGML_OP_NORM,
-    25 => GGML_OP_RMS_NORM,
-    26 => GGML_OP_RMS_NORM_BACK,
-    27 => GGML_OP_GROUP_NORM,
-    28 => GGML_OP_L2_NORM,
-    29 => GGML_OP_MUL_MAT,
-    30 => GGML_OP_MUL_MAT_ID,
-    31 => GGML_OP_OUT_PROD,
-    32 => GGML_OP_SCALE,
-    33 => GGML_OP_SET,
-    34 => GGML_OP_CPY,
-    35 => GGML_OP_CONT,
-    36 => GGML_OP_RESHAPE,
-    37 => GGML_OP_VIEW,
-    38 => GGML_OP_PERMUTE,
-    39 => GGML_OP_TRANSPOSE,
-    40 => GGML_OP_GET_ROWS,
-    41 => GGML_OP_GET_ROWS_BACK,
-    42 => GGML_OP_SET_ROWS,
-    43 => GGML_OP_DIAG,
-    44 => GGML_OP_DIAG_MASK_INF,
-    45 => GGML_OP_DIAG_MASK_ZERO,
-    46 => GGML_OP_SOFT_MAX,
-    47 => GGML_OP_SOFT_MAX_BACK,
-    48 => GGML_OP_ROPE,
-    49 => GGML_OP_ROPE_BACK,
-    50 => GGML_OP_CLAMP,
-    51 => GGML_OP_CONV_TRANSPOSE_1D,
-    52 => GGML_OP_IM2COL,
-    53 => GGML_OP_IM2COL_BACK,
-    54 => GGML_OP_IM2COL_3D,
-    55 => GGML_OP_COL2IM_1D,
-    56 => GGML_OP_CONV_2D,
-    57 => GGML_OP_CONV_3D,
-    58 => GGML_OP_CONV_2D_DW,
-    59 => GGML_OP_CONV_TRANSPOSE_2D,
-    60 => GGML_OP_POOL_1D,
-    61 => GGML_OP_POOL_2D,
-    62 => GGML_OP_POOL_2D_BACK,
-    63 => GGML_OP_UPSCALE,
-    64 => GGML_OP_PAD,
-    65 => GGML_OP_PAD_REFLECT_1D,
-    66 => GGML_OP_ROLL,
-    67 => GGML_OP_ARANGE,
-    68 => GGML_OP_TIMESTEP_EMBEDDING,
-    69 => GGML_OP_ARGSORT,
-    70 => GGML_OP_TOP_K,
-    71 => GGML_OP_LEAKY_RELU,
-    72 => GGML_OP_TRI,
-    73 => GGML_OP_FILL,
-    74 => GGML_OP_FLASH_ATTN_EXT,
-    75 => GGML_OP_FLASH_ATTN_BACK,
-    76 => GGML_OP_SSM_CONV,
-    77 => GGML_OP_SSM_SCAN,
-    78 => GGML_OP_WIN_PART,
-    79 => GGML_OP_WIN_UNPART,
-    80 => GGML_OP_GET_REL_POS,
-    81 => GGML_OP_ADD_REL_POS,
-    82 => GGML_OP_RWKV_WKV6,
-    83 => GGML_OP_GATED_LINEAR_ATTN,
-    84 => GGML_OP_RWKV_WKV7,
-    85 => GGML_OP_SOLVE_TRI,
-    86 => GGML_OP_GATED_DELTA_NET,
-    87 => GGML_OP_LIGHTNING_INDEXER,
-    88 => GGML_OP_DSV4_HC_COMB,
-    89 => GGML_OP_DSV4_HC_PRE,
-    90 => GGML_OP_DSV4_HC_POST,
-    91 => GGML_OP_UNARY,
-    92 => GGML_OP_MAP_CUSTOM1,
-    93 => GGML_OP_MAP_CUSTOM2,
-    94 => GGML_OP_MAP_CUSTOM3,
-    95 => GGML_OP_CUSTOM,
-    96 => GGML_OP_CROSS_ENTROPY_LOSS,
-    97 => GGML_OP_CROSS_ENTROPY_LOSS_BACK,
-    98 => GGML_OP_OPT_STEP_ADAMW,
-    99 => GGML_OP_OPT_STEP_SGD,
-    100 => GGML_OP_GLU,
+    4 => GGML_OP_ACC,
+    5 => GGML_OP_SUB,
+    6 => GGML_OP_MUL,
+    7 => GGML_OP_DIV,
+    8 => GGML_OP_SQR,
+    9 => GGML_OP_SQRT,
+    10 => GGML_OP_LOG,
+    11 => GGML_OP_SIN,
+    12 => GGML_OP_COS,
+    13 => GGML_OP_SUM,
+    14 => GGML_OP_SUM_ROWS,
+    15 => GGML_OP_CUMSUM,
+    16 => GGML_OP_MEAN,
+    17 => GGML_OP_ARGMAX,
+    18 => GGML_OP_COUNT_EQUAL,
+    19 => GGML_OP_REPEAT,
+    20 => GGML_OP_REPEAT_BACK,
+    21 => GGML_OP_CONCAT,
+    22 => GGML_OP_SILU_BACK,
+    23 => GGML_OP_NORM,
+    24 => GGML_OP_RMS_NORM,
+    25 => GGML_OP_RMS_NORM_BACK,
+    26 => GGML_OP_GROUP_NORM,
+    27 => GGML_OP_L2_NORM,
+    28 => GGML_OP_MUL_MAT,
+    29 => GGML_OP_MUL_MAT_ID,
+    30 => GGML_OP_OUT_PROD,
+    31 => GGML_OP_SCALE,
+    32 => GGML_OP_SET,
+    33 => GGML_OP_CPY,
+    34 => GGML_OP_CONT,
+    35 => GGML_OP_RESHAPE,
+    36 => GGML_OP_VIEW,
+    37 => GGML_OP_PERMUTE,
+    38 => GGML_OP_TRANSPOSE,
+    39 => GGML_OP_GET_ROWS,
+    40 => GGML_OP_GET_ROWS_BACK,
+    41 => GGML_OP_SET_ROWS,
+    42 => GGML_OP_DIAG,
+    43 => GGML_OP_SOFT_MAX,
+    44 => GGML_OP_SOFT_MAX_BACK,
+    45 => GGML_OP_ROPE,
+    46 => GGML_OP_ROPE_BACK,
+    47 => GGML_OP_CLAMP,
+    48 => GGML_OP_CONV_TRANSPOSE_1D,
+    49 => GGML_OP_IM2COL,
+    50 => GGML_OP_IM2COL_BACK,
+    51 => GGML_OP_IM2COL_3D,
+    52 => GGML_OP_COL2IM_1D,
+    53 => GGML_OP_CONV_2D,
+    54 => GGML_OP_CONV_3D,
+    55 => GGML_OP_CONV_2D_DW,
+    56 => GGML_OP_CONV_TRANSPOSE_2D,
+    57 => GGML_OP_POOL_1D,
+    58 => GGML_OP_POOL_2D,
+    59 => GGML_OP_POOL_2D_BACK,
+    60 => GGML_OP_UPSCALE,
+    61 => GGML_OP_PAD,
+    62 => GGML_OP_PAD_REFLECT_1D,
+    63 => GGML_OP_ROLL,
+    64 => GGML_OP_ARANGE,
+    65 => GGML_OP_TIMESTEP_EMBEDDING,
+    66 => GGML_OP_ARGSORT,
+    67 => GGML_OP_TOP_K,
+    68 => GGML_OP_LEAKY_RELU,
+    69 => GGML_OP_TRI,
+    70 => GGML_OP_FILL,
+    71 => GGML_OP_FLASH_ATTN_EXT,
+    72 => GGML_OP_FLASH_ATTN_BACK,
+    73 => GGML_OP_SSM_CONV,
+    74 => GGML_OP_SSM_SCAN,
+    75 => GGML_OP_WIN_PART,
+    76 => GGML_OP_WIN_UNPART,
+    77 => GGML_OP_GET_REL_POS,
+    78 => GGML_OP_ADD_REL_POS,
+    79 => GGML_OP_RWKV_WKV6,
+    80 => GGML_OP_GATED_LINEAR_ATTN,
+    81 => GGML_OP_RWKV_WKV7,
+    82 => GGML_OP_SOLVE_TRI,
+    83 => GGML_OP_GATED_DELTA_NET,
+    84 => GGML_OP_LIGHTNING_INDEXER,
+    85 => GGML_OP_DSV4_HC_COMB,
+    86 => GGML_OP_DSV4_HC_PRE,
+    87 => GGML_OP_DSV4_HC_POST,
+    88 => GGML_OP_TOP_K_MASK,
+    89 => GGML_OP_UNARY,
+    90 => GGML_OP_MAP_CUSTOM1,
+    91 => GGML_OP_MAP_CUSTOM2,
+    92 => GGML_OP_MAP_CUSTOM3,
+    93 => GGML_OP_CUSTOM,
+    94 => GGML_OP_CROSS_ENTROPY_LOSS,
+    95 => GGML_OP_CROSS_ENTROPY_LOSS_BACK,
+    96 => GGML_OP_OPT_STEP_ADAMW,
+    97 => GGML_OP_OPT_STEP_SGD,
+    98 => GGML_OP_GLU,
+    99 => GGML_OP_SLEEP,
+    100 => GGML_OP_SIGMOID_BACK,
     101 => GGML_OP_COUNT,
     _ => throw ArgumentError('Unknown value for ggml_op: $value'),
   };
@@ -24209,15 +26017,23 @@ final class ggml_opt_result extends ffi.Opaque {}
 typedef ggml_opt_result_t = ffi.Pointer<ggml_opt_result>;
 
 enum ggml_prec {
-  GGML_PREC_DEFAULT(0),
-  GGML_PREC_F32(10);
+  GGML_PREC_UNDEFINED(0),
+  GGML_PREC_F32(10),
+  GGML_PREC_BF16(15),
+  GGML_PREC_F16(20),
+  GGML_PREC_Q8(30),
+  GGML_PREC_Q4(40);
 
   final int value;
   const ggml_prec(this.value);
 
   static ggml_prec fromValue(int value) => switch (value) {
-    0 => GGML_PREC_DEFAULT,
+    0 => GGML_PREC_UNDEFINED,
     10 => GGML_PREC_F32,
+    15 => GGML_PREC_BF16,
+    20 => GGML_PREC_F16,
+    30 => GGML_PREC_Q8,
+    40 => GGML_PREC_Q4,
     _ => throw ArgumentError('Unknown value for ggml_prec: $value'),
   };
 }
@@ -24396,6 +26212,8 @@ enum ggml_tensor_flag {
   };
 }
 
+typedef ggml_tensor_t = ffi.Pointer<ggml_tensor>;
+
 final class ggml_threadpool extends ffi.Opaque {}
 
 final class ggml_threadpool_params extends ffi.Struct {
@@ -24487,7 +26305,8 @@ enum ggml_type {
   GGML_TYPE_NVFP4(40),
   GGML_TYPE_Q1_0(41),
   GGML_TYPE_Q2_0(42),
-  GGML_TYPE_COUNT(43);
+  GGML_TYPE_F8_E4M3(43),
+  GGML_TYPE_COUNT(44);
 
   final int value;
   const ggml_type(this.value);
@@ -24528,7 +26347,8 @@ enum ggml_type {
     40 => GGML_TYPE_NVFP4,
     41 => GGML_TYPE_Q1_0,
     42 => GGML_TYPE_Q2_0,
-    43 => GGML_TYPE_COUNT,
+    43 => GGML_TYPE_F8_E4M3,
+    44 => GGML_TYPE_COUNT,
     _ => throw ArgumentError('Unknown value for ggml_type: $value'),
   };
 }
@@ -24823,6 +26643,8 @@ final class llama_batch extends ffi.Struct {
     ..ref.logits = logits;
 }
 
+final class llama_batch_ext extends ffi.Opaque {}
+
 final class llama_chat_message extends ffi.Struct {
   external ffi.Pointer<ffi.Char> role;
 
@@ -24857,6 +26679,9 @@ final class llama_context_params extends ffi.Struct {
 
   @ffi.Uint32()
   external int n_outputs_max;
+
+  @ffi.Uint32()
+  external int n_outputs_max_per_seq;
 
   @ffi.Int32()
   external int n_threads;
@@ -24923,9 +26748,6 @@ final class llama_context_params extends ffi.Struct {
   @ffi.Uint32()
   external int yarn_orig_ctx;
 
-  @ffi.Float()
-  external double defrag_thold;
-
   external ggml_backend_sched_eval_callback cb_eval;
 
   external ffi.Pointer<ffi.Void> cb_eval_user_data;
@@ -24941,6 +26763,12 @@ final class llama_context_params extends ffi.Struct {
 
   ggml_type get type_v => ggml_type.fromValue(type_vAsInt);
   set type_v(ggml_type value) => type_vAsInt = value.value;
+
+  @ffi.Size()
+  external int moe_cache_size;
+
+  @ffi.Float()
+  external double moe_cache_cpu_share;
 
   external ggml_abort_callback abort_callback;
 
@@ -24979,6 +26807,7 @@ final class llama_context_params extends ffi.Struct {
     required int n_seq_max,
     required int n_rs_seq,
     required int n_outputs_max,
+    required int n_outputs_max_per_seq,
     required int n_threads,
     required int n_threads_batch,
     required llama_context_type ctx_type,
@@ -24993,11 +26822,12 @@ final class llama_context_params extends ffi.Struct {
     required double yarn_beta_fast,
     required double yarn_beta_slow,
     required int yarn_orig_ctx,
-    required double defrag_thold,
     required ggml_backend_sched_eval_callback cb_eval,
     required ffi.Pointer<ffi.Void> cb_eval_user_data,
     required ggml_type type_k,
     required ggml_type type_v,
+    required int moe_cache_size,
+    required double moe_cache_cpu_share,
     required ggml_abort_callback abort_callback,
     required ffi.Pointer<ffi.Void> abort_callback_data,
     required bool embeddings,
@@ -25016,6 +26846,7 @@ final class llama_context_params extends ffi.Struct {
     ..ref.n_seq_max = n_seq_max
     ..ref.n_rs_seq = n_rs_seq
     ..ref.n_outputs_max = n_outputs_max
+    ..ref.n_outputs_max_per_seq = n_outputs_max_per_seq
     ..ref.n_threads = n_threads
     ..ref.n_threads_batch = n_threads_batch
     ..ref.ctx_type = ctx_type
@@ -25030,11 +26861,12 @@ final class llama_context_params extends ffi.Struct {
     ..ref.yarn_beta_fast = yarn_beta_fast
     ..ref.yarn_beta_slow = yarn_beta_slow
     ..ref.yarn_orig_ctx = yarn_orig_ctx
-    ..ref.defrag_thold = defrag_thold
     ..ref.cb_eval = cb_eval
     ..ref.cb_eval_user_data = cb_eval_user_data
     ..ref.type_k = type_k
     ..ref.type_v = type_v
+    ..ref.moe_cache_size = moe_cache_size
+    ..ref.moe_cache_cpu_share = moe_cache_cpu_share
     ..ref.abort_callback = abort_callback
     ..ref.abort_callback_data = abort_callback_data
     ..ref.embeddings = embeddings
@@ -25060,6 +26892,46 @@ enum llama_context_type {
     1 => LLAMA_CONTEXT_TYPE_MTP,
     _ => throw ArgumentError('Unknown value for llama_context_type: $value'),
   };
+}
+
+enum llama_dflash_variant {
+  LLAMA_DFLASH_VARIANT_NONE(-1),
+  LLAMA_DFLASH_VARIANT_DFLASH(0),
+  LLAMA_DFLASH_VARIANT_DFLASH2(1),
+  LLAMA_DFLASH_VARIANT_DSPARK(2),
+  LLAMA_DFLASH_VARIANT_LILICORR(3);
+
+  final int value;
+  const llama_dflash_variant(this.value);
+
+  static llama_dflash_variant fromValue(int value) => switch (value) {
+    -1 => LLAMA_DFLASH_VARIANT_NONE,
+    0 => LLAMA_DFLASH_VARIANT_DFLASH,
+    1 => LLAMA_DFLASH_VARIANT_DFLASH2,
+    2 => LLAMA_DFLASH_VARIANT_DSPARK,
+    3 => LLAMA_DFLASH_VARIANT_LILICORR,
+    _ => throw ArgumentError('Unknown value for llama_dflash_variant: $value'),
+  };
+}
+
+final class llama_embd extends ffi.Struct {
+  external ffi.Pointer<ffi.Float> data;
+
+  @ffi.Size()
+  external int n_rows;
+
+  @ffi.Size()
+  external int n_embd;
+
+  static ffi.Pointer<llama_embd> $allocate(
+    ffi.Allocator $allocator, {
+    required ffi.Pointer<ffi.Float> data,
+    required int n_rows,
+    required int n_embd,
+  }) => $allocator<llama_embd>()
+    ..ref.data = data
+    ..ref.n_rows = n_rows
+    ..ref.n_embd = n_embd;
 }
 
 enum llama_flash_attn_type {
@@ -25115,6 +26987,7 @@ enum llama_ftype {
   LLAMA_FTYPE_MOSTLY_NVFP4(39),
   LLAMA_FTYPE_MOSTLY_Q1_0(40),
   LLAMA_FTYPE_MOSTLY_Q2_0(41),
+  LLAMA_FTYPE_MOSTLY_F8_E4M3(42),
   LLAMA_FTYPE_GUESSED(1024);
 
   final int value;
@@ -25157,12 +27030,30 @@ enum llama_ftype {
     39 => LLAMA_FTYPE_MOSTLY_NVFP4,
     40 => LLAMA_FTYPE_MOSTLY_Q1_0,
     41 => LLAMA_FTYPE_MOSTLY_Q2_0,
+    42 => LLAMA_FTYPE_MOSTLY_F8_E4M3,
     1024 => LLAMA_FTYPE_GUESSED,
     _ => throw ArgumentError('Unknown value for llama_ftype: $value'),
   };
 }
 
+enum llama_lazy_mode {
+  LLAMA_LAZY_MODE_OFF(0),
+  LLAMA_LAZY_MODE_AUTO(1),
+  LLAMA_LAZY_MODE_ON(2);
+
+  final int value;
+  const llama_lazy_mode(this.value);
+
+  static llama_lazy_mode fromValue(int value) => switch (value) {
+    0 => LLAMA_LAZY_MODE_OFF,
+    1 => LLAMA_LAZY_MODE_AUTO,
+    2 => LLAMA_LAZY_MODE_ON,
+    _ => throw ArgumentError('Unknown value for llama_lazy_mode: $value'),
+  };
+}
+
 enum llama_load_mode {
+  LLAMA_LOAD_MODE_AUTO(-1),
   LLAMA_LOAD_MODE_NONE(0),
   LLAMA_LOAD_MODE_MMAP(1),
   LLAMA_LOAD_MODE_MLOCK(2),
@@ -25173,6 +27064,7 @@ enum llama_load_mode {
   const llama_load_mode(this.value);
 
   static llama_load_mode fromValue(int value) => switch (value) {
+    -1 => LLAMA_LOAD_MODE_AUTO,
     0 => LLAMA_LOAD_MODE_NONE,
     1 => LLAMA_LOAD_MODE_MMAP,
     2 => LLAMA_LOAD_MODE_MLOCK,
@@ -25306,11 +27198,17 @@ final class llama_model_params extends ffi.Struct {
       llama_split_mode.fromValue(split_modeAsInt);
   set split_mode(llama_split_mode value) => split_modeAsInt = value.value;
 
-  @ffi.UnsignedInt()
+  @ffi.Int()
   external int load_modeAsInt;
 
   llama_load_mode get load_mode => llama_load_mode.fromValue(load_modeAsInt);
   set load_mode(llama_load_mode value) => load_modeAsInt = value.value;
+
+  @ffi.UnsignedInt()
+  external int lazy_modeAsInt;
+
+  llama_lazy_mode get lazy_mode => llama_lazy_mode.fromValue(lazy_modeAsInt);
+  set lazy_mode(llama_lazy_mode value) => lazy_modeAsInt = value.value;
 
   @ffi.Int32()
   external int main_gpu;
@@ -25338,6 +27236,9 @@ final class llama_model_params extends ffi.Struct {
   @ffi.Bool()
   external bool no_alloc;
 
+  @ffi.Bool()
+  external bool load_mtp;
+
   static ffi.Pointer<llama_model_params> $allocate(
     ffi.Allocator $allocator, {
     required ffi.Pointer<ggml_backend_dev_t> devices,
@@ -25346,6 +27247,7 @@ final class llama_model_params extends ffi.Struct {
     required int n_gpu_layers,
     required llama_split_mode split_mode,
     required llama_load_mode load_mode,
+    required llama_lazy_mode lazy_mode,
     required int main_gpu,
     required ffi.Pointer<ffi.Float> tensor_split,
     required llama_progress_callback progress_callback,
@@ -25356,12 +27258,14 @@ final class llama_model_params extends ffi.Struct {
     required bool use_extra_bufts,
     required bool no_host,
     required bool no_alloc,
+    required bool load_mtp,
   }) => $allocator<llama_model_params>()
     ..ref.devices = devices
     ..ref.tensor_buft_overrides = tensor_buft_overrides
     ..ref.n_gpu_layers = n_gpu_layers
     ..ref.split_mode = split_mode
     ..ref.load_mode = load_mode
+    ..ref.lazy_mode = lazy_mode
     ..ref.main_gpu = main_gpu
     ..ref.tensor_split = tensor_split
     ..ref.progress_callback = progress_callback
@@ -25371,7 +27275,8 @@ final class llama_model_params extends ffi.Struct {
     ..ref.check_tensors = check_tensors
     ..ref.use_extra_bufts = use_extra_bufts
     ..ref.no_host = no_host
-    ..ref.no_alloc = no_alloc;
+    ..ref.no_alloc = no_alloc
+    ..ref.load_mtp = load_mtp;
 }
 
 final class llama_model_quantize_params extends ffi.Struct {
@@ -25426,6 +27331,29 @@ final class llama_model_quantize_params extends ffi.Struct {
 
   external ffi.Pointer<ffi.Int32> prune_layers;
 
+  @ffi.Size()
+  external int max_buf_size;
+
+  external ffi.Pointer<llama_model_imatrix_data> activations;
+
+  external ffi.Pointer<llama_model_imatrix_data> statistics;
+
+  external ffi.Pointer<ffi.Pointer<ffi.Char>> stats_schema;
+
+  @ffi.Float()
+  external double target_bpw;
+
+  @ffi.Int64()
+  external int target_size;
+
+  external ffi.Pointer<ffi.Char> state_file;
+
+  external ffi.Pointer<ffi.UnsignedInt> target_exclude;
+
+  external ggml_abort_callback abort_callback;
+
+  external ffi.Pointer<ffi.Void> abort_callback_data;
+
   static ffi.Pointer<llama_model_quantize_params> $allocate(
     ffi.Allocator $allocator, {
     required int nthread,
@@ -25442,6 +27370,16 @@ final class llama_model_quantize_params extends ffi.Struct {
     required ffi.Pointer<llama_model_kv_override> kv_overrides,
     required ffi.Pointer<llama_model_tensor_override> tt_overrides,
     required ffi.Pointer<ffi.Int32> prune_layers,
+    required int max_buf_size,
+    required ffi.Pointer<llama_model_imatrix_data> activations,
+    required ffi.Pointer<llama_model_imatrix_data> statistics,
+    required ffi.Pointer<ffi.Pointer<ffi.Char>> stats_schema,
+    required double target_bpw,
+    required int target_size,
+    required ffi.Pointer<ffi.Char> state_file,
+    required ffi.Pointer<ffi.UnsignedInt> target_exclude,
+    required ggml_abort_callback abort_callback,
+    required ffi.Pointer<ffi.Void> abort_callback_data,
   }) => $allocator<llama_model_quantize_params>()
     ..ref.nthread = nthread
     ..ref.ftype = ftype
@@ -25456,7 +27394,17 @@ final class llama_model_quantize_params extends ffi.Struct {
     ..ref.imatrix = imatrix
     ..ref.kv_overrides = kv_overrides
     ..ref.tt_overrides = tt_overrides
-    ..ref.prune_layers = prune_layers;
+    ..ref.prune_layers = prune_layers
+    ..ref.max_buf_size = max_buf_size
+    ..ref.activations = activations
+    ..ref.statistics = statistics
+    ..ref.stats_schema = stats_schema
+    ..ref.target_bpw = target_bpw
+    ..ref.target_size = target_size
+    ..ref.state_file = state_file
+    ..ref.target_exclude = target_exclude
+    ..ref.abort_callback = abort_callback
+    ..ref.abort_callback_data = abort_callback_data;
 }
 
 typedef llama_model_set_tensor_data_t =
@@ -25576,6 +27524,12 @@ final class llama_perf_context_data extends ffi.Struct {
   @ffi.Int32()
   external int n_reused;
 
+  @ffi.Int32()
+  external int n_reallocs_same;
+
+  @ffi.Int32()
+  external int n_reallocs_diff;
+
   static ffi.Pointer<llama_perf_context_data> $allocate(
     ffi.Allocator $allocator, {
     required double t_start_ms,
@@ -25585,6 +27539,8 @@ final class llama_perf_context_data extends ffi.Struct {
     required int n_p_eval,
     required int n_eval,
     required int n_reused,
+    required int n_reallocs_same,
+    required int n_reallocs_diff,
   }) => $allocator<llama_perf_context_data>()
     ..ref.t_start_ms = t_start_ms
     ..ref.t_load_ms = t_load_ms
@@ -25592,7 +27548,9 @@ final class llama_perf_context_data extends ffi.Struct {
     ..ref.t_eval_ms = t_eval_ms
     ..ref.n_p_eval = n_p_eval
     ..ref.n_eval = n_eval
-    ..ref.n_reused = n_reused;
+    ..ref.n_reused = n_reused
+    ..ref.n_reallocs_same = n_reallocs_same
+    ..ref.n_reallocs_diff = n_reallocs_diff;
 }
 
 final class llama_perf_sampler_data extends ffi.Struct {
@@ -25635,6 +27593,21 @@ enum llama_pooling_type {
 
 typedef llama_pos = ffi.Int32;
 typedef Dartllama_pos = int;
+
+enum llama_process_type {
+  LLAMA_PROCESS_TYPE_ENCODE(0),
+  LLAMA_PROCESS_TYPE_DECODE(1);
+
+  final int value;
+  const llama_process_type(this.value);
+
+  static llama_process_type fromValue(int value) => switch (value) {
+    0 => LLAMA_PROCESS_TYPE_ENCODE,
+    1 => LLAMA_PROCESS_TYPE_DECODE,
+    _ => throw ArgumentError('Unknown value for llama_process_type: $value'),
+  };
+}
+
 typedef llama_progress_callback =
     ffi.Pointer<ffi.NativeFunction<llama_progress_callbackFunction>>;
 typedef llama_progress_callbackFunction =
@@ -25791,6 +27764,7 @@ final class llama_sampler_i extends ffi.Struct {
       ffi.Bool Function(
         ffi.Pointer<llama_sampler> smpl,
         ggml_backend_buffer_type_t buft,
+        ffi.Uint32 n_outputs_max_per_seq,
       )
     >
   >
@@ -25824,6 +27798,21 @@ final class llama_sampler_i extends ffi.Struct {
     ffi.NativeFunction<ffi.Void Function(ffi.Pointer<llama_sampler> smpl)>
   >
   backend_set_input;
+
+  external ffi.Pointer<
+    ffi.NativeFunction<ffi.Void Function(ffi.Pointer<llama_sampler> smpl)>
+  >
+  backend_reset;
+
+  external ffi.Pointer<
+    ffi.NativeFunction<
+      ffi.Void Function(
+        ffi.Pointer<llama_sampler> src,
+        ffi.Pointer<llama_sampler> dst,
+      )
+    >
+  >
+  copy_state;
 
   static ffi.Pointer<llama_sampler_i> $allocate(
     ffi.Allocator $allocator, {
@@ -25867,6 +27856,7 @@ final class llama_sampler_i extends ffi.Struct {
         ffi.Bool Function(
           ffi.Pointer<llama_sampler> smpl,
           ggml_backend_buffer_type_t buft,
+          ffi.Uint32 n_outputs_max_per_seq,
         )
       >
     >
@@ -25897,6 +27887,19 @@ final class llama_sampler_i extends ffi.Struct {
       ffi.NativeFunction<ffi.Void Function(ffi.Pointer<llama_sampler> smpl)>
     >
     backend_set_input,
+    required ffi.Pointer<
+      ffi.NativeFunction<ffi.Void Function(ffi.Pointer<llama_sampler> smpl)>
+    >
+    backend_reset,
+    required ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Void Function(
+          ffi.Pointer<llama_sampler> src,
+          ffi.Pointer<llama_sampler> dst,
+        )
+      >
+    >
+    copy_state,
   }) => $allocator<llama_sampler_i>()
     ..ref.name = name
     ..ref.accept = accept
@@ -25907,7 +27910,9 @@ final class llama_sampler_i extends ffi.Struct {
     ..ref.backend_init = backend_init
     ..ref.backend_accept = backend_accept
     ..ref.backend_apply = backend_apply
-    ..ref.backend_set_input = backend_set_input;
+    ..ref.backend_set_input = backend_set_input
+    ..ref.backend_reset = backend_reset
+    ..ref.copy_state = copy_state;
 }
 
 final class llama_sampler_seq_config extends ffi.Struct {
@@ -26062,7 +28067,9 @@ enum llama_vocab_type {
   LLAMA_VOCAB_TYPE_WPM(3),
   LLAMA_VOCAB_TYPE_UGM(4),
   LLAMA_VOCAB_TYPE_RWKV(5),
-  LLAMA_VOCAB_TYPE_PLAMO2(6);
+  LLAMA_VOCAB_TYPE_PLAMO2(6),
+  LLAMA_VOCAB_TYPE_TEST(7),
+  LLAMA_VOCAB_TYPE_PLAMO3(8);
 
   final int value;
   const llama_vocab_type(this.value);
@@ -26075,8 +28082,32 @@ enum llama_vocab_type {
     4 => LLAMA_VOCAB_TYPE_UGM,
     5 => LLAMA_VOCAB_TYPE_RWKV,
     6 => LLAMA_VOCAB_TYPE_PLAMO2,
+    7 => LLAMA_VOCAB_TYPE_TEST,
+    8 => LLAMA_VOCAB_TYPE_PLAMO3,
     _ => throw ArgumentError('Unknown value for llama_vocab_type: $value'),
   };
+}
+
+final class mtmd_audio_stream extends ffi.Opaque {}
+
+final class mtmd_audio_stream_params extends ffi.Struct {
+  @ffi.Int32()
+  external int step_ms;
+
+  external ffi.Pointer<llama_token> prompt;
+
+  @ffi.Size()
+  external int n_prompt;
+
+  static ffi.Pointer<mtmd_audio_stream_params> $allocate(
+    ffi.Allocator $allocator, {
+    required int step_ms,
+    required ffi.Pointer<llama_token> prompt,
+    required int n_prompt,
+  }) => $allocator<mtmd_audio_stream_params>()
+    ..ref.step_ms = step_ms
+    ..ref.prompt = prompt
+    ..ref.n_prompt = n_prompt;
 }
 
 final class mtmd_batch extends ffi.Opaque {}
@@ -26107,13 +28138,18 @@ final class mtmd_caps extends ffi.Struct {
   @ffi.Bool()
   external bool inp_audio;
 
+  @ffi.Bool()
+  external bool gen_audio;
+
   static ffi.Pointer<mtmd_caps> $allocate(
     ffi.Allocator $allocator, {
     required bool inp_vision,
     required bool inp_audio,
+    required bool gen_audio,
   }) => $allocator<mtmd_caps>()
     ..ref.inp_vision = inp_vision
-    ..ref.inp_audio = inp_audio;
+    ..ref.inp_audio = inp_audio
+    ..ref.gen_audio = gen_audio;
 }
 
 final class mtmd_context extends ffi.Opaque {}
@@ -26121,6 +28157,8 @@ final class mtmd_context extends ffi.Opaque {}
 final class mtmd_context_params extends ffi.Struct {
   @ffi.Bool()
   external bool use_gpu;
+
+  external ggml_backend_dev_t device;
 
   @ffi.Bool()
   external bool print_timings;
@@ -26163,6 +28201,7 @@ final class mtmd_context_params extends ffi.Struct {
   static ffi.Pointer<mtmd_context_params> $allocate(
     ffi.Allocator $allocator, {
     required bool use_gpu,
+    required ggml_backend_dev_t device,
     required bool print_timings,
     required int n_threads,
     required ffi.Pointer<ffi.Char> image_marker,
@@ -26178,6 +28217,7 @@ final class mtmd_context_params extends ffi.Struct {
     required ffi.Pointer<ffi.Void> progress_callback_user_data,
   }) => $allocator<mtmd_context_params>()
     ..ref.use_gpu = use_gpu
+    ..ref.device = device
     ..ref.print_timings = print_timings
     ..ref.n_threads = n_threads
     ..ref.image_marker = image_marker
@@ -26219,6 +28259,243 @@ final class mtmd_decoder_pos extends ffi.Struct {
     ..ref.z = z;
 }
 
+final class mtmd_gen_audio_info extends ffi.Struct {
+  @ffi.UnsignedInt()
+  external int typeAsInt;
+
+  mtmd_gen_audio_type get type => mtmd_gen_audio_type.fromValue(typeAsInt);
+  set type(mtmd_gen_audio_type value) => typeAsInt = value.value;
+
+  @ffi.Int32()
+  external int sample_rate;
+
+  @ffi.Int32()
+  external int n_channels;
+
+  external ffi.Pointer<ffi.Char> model_variant;
+
+  @ffi.Int32()
+  external int n_voices;
+
+  static ffi.Pointer<mtmd_gen_audio_info> $allocate(
+    ffi.Allocator $allocator, {
+    required mtmd_gen_audio_type type,
+    required int sample_rate,
+    required int n_channels,
+    required ffi.Pointer<ffi.Char> model_variant,
+    required int n_voices,
+  }) => $allocator<mtmd_gen_audio_info>()
+    ..ref.type = type
+    ..ref.sample_rate = sample_rate
+    ..ref.n_channels = n_channels
+    ..ref.model_variant = model_variant
+    ..ref.n_voices = n_voices;
+}
+
+/// //////////////////////////////////////
+enum mtmd_gen_audio_type {
+  MTMD_GEN_AUDIO_TYPE_NONE(0),
+  MTMD_GEN_AUDIO_TYPE_QWEN3TTS(1),
+  MTMD_GEN_AUDIO_TYPE_POCKETTTS(2),
+  MTMD_GEN_AUDIO_TYPE_SOPRANO(3),
+  MTMD_GEN_AUDIO_TYPE_LFM3A(4),
+  MTMD_GEN_AUDIO_TYPE_CHATTERBOX(5),
+  MTMD_GEN_AUDIO_TYPE_DRAMA3(6),
+  MTMD_GEN_AUDIO_TYPE_ZONOS3(7),
+  MTMD_GEN_AUDIO_TYPE_YUE2(8),
+  MTMD_GEN_AUDIO_TYPE_MINIMAX_MUSIC3(9),
+  MTMD_GEN_AUDIO_TYPE_FISH_S2(10),
+  MTMD_GEN_AUDIO_TYPE_MOSHI(11),
+  MTMD_GEN_AUDIO_TYPE_KOKORO(12),
+  MTMD_GEN_AUDIO_TYPE_TINY_VOCA(13),
+  MTMD_GEN_AUDIO_TYPE_VOXCPM2(14);
+
+  final int value;
+  const mtmd_gen_audio_type(this.value);
+
+  static mtmd_gen_audio_type fromValue(int value) => switch (value) {
+    0 => MTMD_GEN_AUDIO_TYPE_NONE,
+    1 => MTMD_GEN_AUDIO_TYPE_QWEN3TTS,
+    2 => MTMD_GEN_AUDIO_TYPE_POCKETTTS,
+    3 => MTMD_GEN_AUDIO_TYPE_SOPRANO,
+    4 => MTMD_GEN_AUDIO_TYPE_LFM3A,
+    5 => MTMD_GEN_AUDIO_TYPE_CHATTERBOX,
+    6 => MTMD_GEN_AUDIO_TYPE_DRAMA3,
+    7 => MTMD_GEN_AUDIO_TYPE_ZONOS3,
+    8 => MTMD_GEN_AUDIO_TYPE_YUE2,
+    9 => MTMD_GEN_AUDIO_TYPE_MINIMAX_MUSIC3,
+    10 => MTMD_GEN_AUDIO_TYPE_FISH_S2,
+    11 => MTMD_GEN_AUDIO_TYPE_MOSHI,
+    12 => MTMD_GEN_AUDIO_TYPE_KOKORO,
+    13 => MTMD_GEN_AUDIO_TYPE_TINY_VOCA,
+    14 => MTMD_GEN_AUDIO_TYPE_VOXCPM2,
+    _ => throw ArgumentError('Unknown value for mtmd_gen_audio_type: $value'),
+  };
+}
+
+final class mtmd_gen_inp extends ffi.Struct {
+  @ffi.UnsignedInt()
+  external int typeAsInt;
+
+  mtmd_gen_process_type get type => mtmd_gen_process_type.fromValue(typeAsInt);
+  set type(mtmd_gen_process_type value) => typeAsInt = value.value;
+
+  @ffi.Int32()
+  external int code0;
+
+  external ffi.Pointer<ffi.Float> embd;
+
+  @ffi.Int32()
+  external int top_k;
+
+  @ffi.Float()
+  external double top_p;
+
+  @ffi.Float()
+  external double temp;
+
+  @ffi.Float()
+  external double penalty_repeat;
+
+  @ffi.Int32()
+  external int penalty_last_n;
+
+  external ffi.Pointer<ffi.Int32> codes;
+
+  @ffi.Size()
+  external int n_codes;
+
+  external ffi.Pointer<ffi.Float> feats;
+
+  @ffi.Size()
+  external int n_feats;
+
+  @ffi.Float()
+  external double speed;
+
+  external ffi.Pointer<ffi.Uint8> backbone_state;
+
+  @ffi.Size()
+  external int backbone_state_size;
+
+  @ffi.Int32()
+  external int backbone_n_past;
+
+  @ffi.Int32()
+  external int n_steps;
+
+  @ffi.Float()
+  external double cfg_scale;
+
+  static ffi.Pointer<mtmd_gen_inp> $allocate(
+    ffi.Allocator $allocator, {
+    required mtmd_gen_process_type type,
+    required int code0,
+    required ffi.Pointer<ffi.Float> embd,
+    required int top_k,
+    required double top_p,
+    required double temp,
+    required double penalty_repeat,
+    required int penalty_last_n,
+    required ffi.Pointer<ffi.Int32> codes,
+    required int n_codes,
+    required ffi.Pointer<ffi.Float> feats,
+    required int n_feats,
+    required double speed,
+    required ffi.Pointer<ffi.Uint8> backbone_state,
+    required int backbone_state_size,
+    required int backbone_n_past,
+    required int n_steps,
+    required double cfg_scale,
+  }) => $allocator<mtmd_gen_inp>()
+    ..ref.type = type
+    ..ref.code0 = code0
+    ..ref.embd = embd
+    ..ref.top_k = top_k
+    ..ref.top_p = top_p
+    ..ref.temp = temp
+    ..ref.penalty_repeat = penalty_repeat
+    ..ref.penalty_last_n = penalty_last_n
+    ..ref.codes = codes
+    ..ref.n_codes = n_codes
+    ..ref.feats = feats
+    ..ref.n_feats = n_feats
+    ..ref.speed = speed
+    ..ref.backbone_state = backbone_state
+    ..ref.backbone_state_size = backbone_state_size
+    ..ref.backbone_n_past = backbone_n_past
+    ..ref.n_steps = n_steps
+    ..ref.cfg_scale = cfg_scale;
+}
+
+final class mtmd_gen_out extends ffi.Struct {
+  external ffi.Pointer<ffi.Int32> codes;
+
+  @ffi.Size()
+  external int n_codes;
+
+  external ffi.Pointer<ffi.Float> feats;
+
+  @ffi.Size()
+  external int n_feats;
+
+  external ffi.Pointer<ffi.Float> embd;
+
+  @ffi.Bool()
+  external bool is_eos;
+
+  external ffi.Pointer<ffi.Float> audio;
+
+  @ffi.Size()
+  external int n_samples;
+
+  static ffi.Pointer<mtmd_gen_out> $allocate(
+    ffi.Allocator $allocator, {
+    required ffi.Pointer<ffi.Int32> codes,
+    required int n_codes,
+    required ffi.Pointer<ffi.Float> feats,
+    required int n_feats,
+    required ffi.Pointer<ffi.Float> embd,
+    required bool is_eos,
+    required ffi.Pointer<ffi.Float> audio,
+    required int n_samples,
+  }) => $allocator<mtmd_gen_out>()
+    ..ref.codes = codes
+    ..ref.n_codes = n_codes
+    ..ref.feats = feats
+    ..ref.n_feats = n_feats
+    ..ref.embd = embd
+    ..ref.is_eos = is_eos
+    ..ref.audio = audio
+    ..ref.n_samples = n_samples;
+}
+
+enum mtmd_gen_process_type {
+  MTMD_GEN_PROCESS_TYPE_GEN_CODE(0),
+  MTMD_GEN_PROCESS_TYPE_GEN_WAV(1);
+
+  final int value;
+  const mtmd_gen_process_type(this.value);
+
+  static mtmd_gen_process_type fromValue(int value) => switch (value) {
+    0 => MTMD_GEN_PROCESS_TYPE_GEN_CODE,
+    1 => MTMD_GEN_PROCESS_TYPE_GEN_WAV,
+    _ => throw ArgumentError('Unknown value for mtmd_gen_process_type: $value'),
+  };
+}
+
+final class mtmd_gen_state extends ffi.Opaque {}
+
+final class mtmd_gen_state_params extends ffi.Struct {
+  @ffi.Uint32()
+  external int seed;
+
+  static ffi.Pointer<mtmd_gen_state_params> $allocate(
+    ffi.Allocator $allocator, {
+    required int seed,
+  }) => $allocator<mtmd_gen_state_params>()..ref.seed = seed;
+}
+
 final class mtmd_helper_bitmap_wrapper extends ffi.Struct {
   external ffi.Pointer<mtmd_bitmap> bitmap;
 
@@ -26233,14 +28510,429 @@ final class mtmd_helper_bitmap_wrapper extends ffi.Struct {
     ..ref.video_ctx = video_ctx;
 }
 
+final class mtmd_helper_cap extends ffi.Struct {
+  @ffi.Bool()
+  external bool chat;
+
+  @ffi.Bool()
+  external bool vision;
+
+  @ffi.Bool()
+  external bool audio;
+
+  @ffi.Bool()
+  external bool video;
+
+  @ffi.Bool()
+  external bool audio_stream;
+
+  @ffi.Bool()
+  external bool audio_duplex;
+
+  @ffi.Bool()
+  external bool text_gen;
+
+  @ffi.Bool()
+  external bool audio_gen;
+
+  @ffi.Bool()
+  external bool audio_gen_spk_ref;
+
+  static ffi.Pointer<mtmd_helper_cap> $allocate(
+    ffi.Allocator $allocator, {
+    required bool chat,
+    required bool vision,
+    required bool audio,
+    required bool video,
+    required bool audio_stream,
+    required bool audio_duplex,
+    required bool text_gen,
+    required bool audio_gen,
+    required bool audio_gen_spk_ref,
+  }) => $allocator<mtmd_helper_cap>()
+    ..ref.chat = chat
+    ..ref.vision = vision
+    ..ref.audio = audio
+    ..ref.video = video
+    ..ref.audio_stream = audio_stream
+    ..ref.audio_duplex = audio_duplex
+    ..ref.text_gen = text_gen
+    ..ref.audio_gen = audio_gen
+    ..ref.audio_gen_spk_ref = audio_gen_spk_ref;
+}
+
+final class mtmd_helper_embd_batch extends ffi.Struct {
+  @ffi.Int32()
+  external int n_tokens;
+
+  external ffi.Pointer<ffi.Float> embd;
+
+  @ffi.Int32()
+  external int n_embd;
+
+  external ffi.Pointer<llama_pos> pos;
+
+  @ffi.Int32()
+  external int n_pos;
+
+  @llama_seq_id()
+  external int seq_id;
+
+  static ffi.Pointer<mtmd_helper_embd_batch> $allocate(
+    ffi.Allocator $allocator, {
+    required int n_tokens,
+    required ffi.Pointer<ffi.Float> embd,
+    required int n_embd,
+    required ffi.Pointer<llama_pos> pos,
+    required int n_pos,
+    required int seq_id,
+  }) => $allocator<mtmd_helper_embd_batch>()
+    ..ref.n_tokens = n_tokens
+    ..ref.embd = embd
+    ..ref.n_embd = n_embd
+    ..ref.pos = pos
+    ..ref.n_pos = n_pos
+    ..ref.seq_id = seq_id;
+}
+
+final class mtmd_helper_gen_audio extends ffi.Opaque {}
+
+final class mtmd_helper_gen_audio_inp extends ffi.Struct {
+  @ffi.Bool()
+  external bool stream;
+
+  @llama_seq_id()
+  external int seq_id;
+
+  external ffi.Pointer<ffi.Char> prompt;
+
+  @ffi.Size()
+  external int prompt_len;
+
+  @ffi.Int32()
+  external int n_past;
+
+  @ffi.UnsignedInt()
+  external int out_modeAsInt;
+
+  mtmd_helper_gen_audio_out_mode get out_mode =>
+      mtmd_helper_gen_audio_out_mode.fromValue(out_modeAsInt);
+  set out_mode(mtmd_helper_gen_audio_out_mode value) =>
+      out_modeAsInt = value.value;
+
+  external ffi.Pointer<mtmd_bitmap> speaker_ref;
+
+  external ffi.Pointer<ffi.Char> speaker_ref_text;
+
+  external ffi.Pointer<ffi.Char> lang;
+
+  @ffi.Int32()
+  external int top_k;
+
+  @ffi.Float()
+  external double top_p;
+
+  @ffi.Float()
+  external double temp;
+
+  @ffi.Uint32()
+  external int seed;
+
+  @ffi.Float()
+  external double speed;
+
+  @ffi.Float()
+  external double loudness;
+
+  @ffi.Float()
+  external double cfg_scale;
+
+  @ffi.Int32()
+  external int flow_steps;
+
+  @ffi.UnsignedInt()
+  external int out_typeAsInt;
+
+  mtmd_helper_gen_audio_outtype get out_type =>
+      mtmd_helper_gen_audio_outtype.fromValue(out_typeAsInt);
+  set out_type(mtmd_helper_gen_audio_outtype value) =>
+      out_typeAsInt = value.value;
+
+  static ffi.Pointer<mtmd_helper_gen_audio_inp> $allocate(
+    ffi.Allocator $allocator, {
+    required bool stream,
+    required int seq_id,
+    required ffi.Pointer<ffi.Char> prompt,
+    required int prompt_len,
+    required int n_past,
+    required mtmd_helper_gen_audio_out_mode out_mode,
+    required ffi.Pointer<mtmd_bitmap> speaker_ref,
+    required ffi.Pointer<ffi.Char> speaker_ref_text,
+    required ffi.Pointer<ffi.Char> lang,
+    required int top_k,
+    required double top_p,
+    required double temp,
+    required int seed,
+    required double speed,
+    required double loudness,
+    required double cfg_scale,
+    required int flow_steps,
+    required mtmd_helper_gen_audio_outtype out_type,
+  }) => $allocator<mtmd_helper_gen_audio_inp>()
+    ..ref.stream = stream
+    ..ref.seq_id = seq_id
+    ..ref.prompt = prompt
+    ..ref.prompt_len = prompt_len
+    ..ref.n_past = n_past
+    ..ref.out_mode = out_mode
+    ..ref.speaker_ref = speaker_ref
+    ..ref.speaker_ref_text = speaker_ref_text
+    ..ref.lang = lang
+    ..ref.top_k = top_k
+    ..ref.top_p = top_p
+    ..ref.temp = temp
+    ..ref.seed = seed
+    ..ref.speed = speed
+    ..ref.loudness = loudness
+    ..ref.cfg_scale = cfg_scale
+    ..ref.flow_steps = flow_steps
+    ..ref.out_type = out_type;
+}
+
+enum mtmd_helper_gen_audio_out_mode {
+  MTMD_HELPER_GEN_AUDIO_OUT_AUTO(0),
+  MTMD_HELPER_GEN_AUDIO_OUT_TEXT(1),
+  MTMD_HELPER_GEN_AUDIO_OUT_AUDIO(2),
+  MTMD_HELPER_GEN_AUDIO_OUT_MIXED(3);
+
+  final int value;
+  const mtmd_helper_gen_audio_out_mode(this.value);
+
+  static mtmd_helper_gen_audio_out_mode fromValue(int value) => switch (value) {
+    0 => MTMD_HELPER_GEN_AUDIO_OUT_AUTO,
+    1 => MTMD_HELPER_GEN_AUDIO_OUT_TEXT,
+    2 => MTMD_HELPER_GEN_AUDIO_OUT_AUDIO,
+    3 => MTMD_HELPER_GEN_AUDIO_OUT_MIXED,
+    _ => throw ArgumentError(
+      'Unknown value for mtmd_helper_gen_audio_out_mode: $value',
+    ),
+  };
+}
+
+enum mtmd_helper_gen_audio_outtype {
+  MTMD_HELPER_GEN_AUDIO_OUTTYPE_PCM(0),
+  MTMD_HELPER_GEN_AUDIO_OUTTYPE_WAV(1);
+
+  final int value;
+  const mtmd_helper_gen_audio_outtype(this.value);
+
+  static mtmd_helper_gen_audio_outtype fromValue(int value) => switch (value) {
+    0 => MTMD_HELPER_GEN_AUDIO_OUTTYPE_PCM,
+    1 => MTMD_HELPER_GEN_AUDIO_OUTTYPE_WAV,
+    _ => throw ArgumentError(
+      'Unknown value for mtmd_helper_gen_audio_outtype: $value',
+    ),
+  };
+}
+
+final class mtmd_helper_init_opt extends ffi.Struct {
+  external mtmd_helper_video_init_params video_params;
+}
+
+final class mtmd_helper_media_meta extends ffi.Struct {
+  @ffi.UnsignedInt()
+  external int typeAsInt;
+
+  mtmd_helper_media_type get type =>
+      mtmd_helper_media_type.fromValue(typeAsInt);
+  set type(mtmd_helper_media_type value) => typeAsInt = value.value;
+
+  @ffi.Uint32()
+  external int width;
+
+  @ffi.Uint32()
+  external int height;
+
+  @ffi.Int32()
+  external int sample_rate;
+
+  @ffi.Float()
+  external double duration;
+
+  @ffi.Int32()
+  external int n_frames;
+
+  static ffi.Pointer<mtmd_helper_media_meta> $allocate(
+    ffi.Allocator $allocator, {
+    required mtmd_helper_media_type type,
+    required int width,
+    required int height,
+    required int sample_rate,
+    required double duration,
+    required int n_frames,
+  }) => $allocator<mtmd_helper_media_meta>()
+    ..ref.type = type
+    ..ref.width = width
+    ..ref.height = height
+    ..ref.sample_rate = sample_rate
+    ..ref.duration = duration
+    ..ref.n_frames = n_frames;
+}
+
+enum mtmd_helper_media_type {
+  MTMD_HELPER_MEDIA_TYPE_UNKNOWN(0),
+  MTMD_HELPER_MEDIA_TYPE_IMAGE(1),
+  MTMD_HELPER_MEDIA_TYPE_AUDIO(2),
+  MTMD_HELPER_MEDIA_TYPE_VIDEO(3);
+
+  final int value;
+  const mtmd_helper_media_type(this.value);
+
+  static mtmd_helper_media_type fromValue(int value) => switch (value) {
+    0 => MTMD_HELPER_MEDIA_TYPE_UNKNOWN,
+    1 => MTMD_HELPER_MEDIA_TYPE_IMAGE,
+    2 => MTMD_HELPER_MEDIA_TYPE_AUDIO,
+    3 => MTMD_HELPER_MEDIA_TYPE_VIDEO,
+    _ => throw ArgumentError(
+      'Unknown value for mtmd_helper_media_type: $value',
+    ),
+  };
+}
+
 typedef mtmd_helper_post_decode_callback =
     ffi.Pointer<ffi.NativeFunction<mtmd_helper_post_decode_callbackFunction>>;
 typedef mtmd_helper_post_decode_callbackFunction =
-    ffi.Int32 Function(llama_batch batch, ffi.Pointer<ffi.Void> user_data);
+    ffi.Int32 Function(
+      ffi.Pointer<mtmd_helper_embd_batch> batch,
+      ffi.Pointer<ffi.Void> user_data,
+    );
 typedef Dartmtmd_helper_post_decode_callbackFunction =
-    int Function(llama_batch batch, ffi.Pointer<ffi.Void> user_data);
+    int Function(
+      ffi.Pointer<mtmd_helper_embd_batch> batch,
+      ffi.Pointer<ffi.Void> user_data,
+    );
+
+final class mtmd_helper_resampler extends ffi.Opaque {}
 
 final class mtmd_helper_video extends ffi.Opaque {}
+
+final class mtmd_helper_video_decoder extends ffi.Struct {
+  external ffi.Pointer<
+    ffi.NativeFunction<
+      ffi.Pointer<ffi.Void> Function(
+        ffi.Pointer<ffi.Void> user_data,
+        ffi.Pointer<ffi.Char> path,
+        ffi.Pointer<ffi.UnsignedChar> buf,
+        ffi.Size len,
+        ffi.Pointer<mtmd_helper_video_stream_info> info,
+      )
+    >
+  >
+  open;
+
+  external ffi.Pointer<
+    ffi.NativeFunction<
+      ffi.Bool Function(
+        ffi.Pointer<ffi.Void> state,
+        ffi.Uint32 width,
+        ffi.Uint32 height,
+        ffi.Float fps,
+        ffi.Pointer<ffi.Bool> fps_picked,
+      )
+    >
+  >
+  start;
+
+  external ffi.Pointer<
+    ffi.NativeFunction<
+      ffi.Bool Function(
+        ffi.Pointer<ffi.Void> state,
+        ffi.Pointer<ffi.UnsignedChar> rgb,
+        ffi.Uint32 width,
+        ffi.Uint32 height,
+      )
+    >
+  >
+  read_frame;
+
+  external ffi.Pointer<
+    ffi.NativeFunction<
+      ffi.Pointer<ffi.Float> Function(
+        ffi.Pointer<ffi.Void> state,
+        ffi.Int sample_rate,
+        ffi.Pointer<ffi.Size> n_samples,
+      )
+    >
+  >
+  read_audio;
+
+  external ffi.Pointer<
+    ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void> state)>
+  >
+  close;
+
+  external ffi.Pointer<ffi.Void> user_data;
+
+  static ffi.Pointer<mtmd_helper_video_decoder> $allocate(
+    ffi.Allocator $allocator, {
+    required ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Pointer<ffi.Void> Function(
+          ffi.Pointer<ffi.Void> user_data,
+          ffi.Pointer<ffi.Char> path,
+          ffi.Pointer<ffi.UnsignedChar> buf,
+          ffi.Size len,
+          ffi.Pointer<mtmd_helper_video_stream_info> info,
+        )
+      >
+    >
+    open,
+    required ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Bool Function(
+          ffi.Pointer<ffi.Void> state,
+          ffi.Uint32 width,
+          ffi.Uint32 height,
+          ffi.Float fps,
+          ffi.Pointer<ffi.Bool> fps_picked,
+        )
+      >
+    >
+    start,
+    required ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Bool Function(
+          ffi.Pointer<ffi.Void> state,
+          ffi.Pointer<ffi.UnsignedChar> rgb,
+          ffi.Uint32 width,
+          ffi.Uint32 height,
+        )
+      >
+    >
+    read_frame,
+    required ffi.Pointer<
+      ffi.NativeFunction<
+        ffi.Pointer<ffi.Float> Function(
+          ffi.Pointer<ffi.Void> state,
+          ffi.Int sample_rate,
+          ffi.Pointer<ffi.Size> n_samples,
+        )
+      >
+    >
+    read_audio,
+    required ffi.Pointer<
+      ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void> state)>
+    >
+    close,
+    required ffi.Pointer<ffi.Void> user_data,
+  }) => $allocator<mtmd_helper_video_decoder>()
+    ..ref.open = open
+    ..ref.start = start
+    ..ref.read_frame = read_frame
+    ..ref.read_audio = read_audio
+    ..ref.close = close
+    ..ref.user_data = user_data;
+}
 
 final class mtmd_helper_video_info extends ffi.Struct {
   @ffi.Uint32()
@@ -26277,15 +28969,55 @@ final class mtmd_helper_video_init_params extends ffi.Struct {
   @ffi.Int64()
   external int timestamp_interval_ms;
 
+  @ffi.Bool()
+  external bool no_soundtrack;
+
+  external ffi.Pointer<mtmd_helper_video_decoder> decoder;
+
   static ffi.Pointer<mtmd_helper_video_init_params> $allocate(
     ffi.Allocator $allocator, {
     required double fps_target,
     required ffi.Pointer<ffi.Char> ffmpeg_bin_dir,
     required int timestamp_interval_ms,
+    required bool no_soundtrack,
+    required ffi.Pointer<mtmd_helper_video_decoder> decoder,
   }) => $allocator<mtmd_helper_video_init_params>()
     ..ref.fps_target = fps_target
     ..ref.ffmpeg_bin_dir = ffmpeg_bin_dir
-    ..ref.timestamp_interval_ms = timestamp_interval_ms;
+    ..ref.timestamp_interval_ms = timestamp_interval_ms
+    ..ref.no_soundtrack = no_soundtrack
+    ..ref.decoder = decoder;
+}
+
+final class mtmd_helper_video_stream_info extends ffi.Struct {
+  @ffi.Uint32()
+  external int width;
+
+  @ffi.Uint32()
+  external int height;
+
+  @ffi.Float()
+  external double fps;
+
+  @ffi.Int32()
+  external int n_frames;
+
+  @ffi.Float()
+  external double duration;
+
+  static ffi.Pointer<mtmd_helper_video_stream_info> $allocate(
+    ffi.Allocator $allocator, {
+    required int width,
+    required int height,
+    required double fps,
+    required int n_frames,
+    required double duration,
+  }) => $allocator<mtmd_helper_video_stream_info>()
+    ..ref.width = width
+    ..ref.height = height
+    ..ref.fps = fps
+    ..ref.n_frames = n_frames
+    ..ref.duration = duration;
 }
 
 final class mtmd_image_tokens extends ffi.Opaque {}
@@ -26295,7 +29027,8 @@ final class mtmd_input_chunk extends ffi.Opaque {}
 enum mtmd_input_chunk_type {
   MTMD_INPUT_CHUNK_TYPE_TEXT(0),
   MTMD_INPUT_CHUNK_TYPE_IMAGE(1),
-  MTMD_INPUT_CHUNK_TYPE_AUDIO(2);
+  MTMD_INPUT_CHUNK_TYPE_AUDIO(2),
+  MTMD_INPUT_CHUNK_TYPE_COUNT(3);
 
   final int value;
   const mtmd_input_chunk_type(this.value);
@@ -26304,11 +29037,26 @@ enum mtmd_input_chunk_type {
     0 => MTMD_INPUT_CHUNK_TYPE_TEXT,
     1 => MTMD_INPUT_CHUNK_TYPE_IMAGE,
     2 => MTMD_INPUT_CHUNK_TYPE_AUDIO,
+    3 => MTMD_INPUT_CHUNK_TYPE_COUNT,
     _ => throw ArgumentError('Unknown value for mtmd_input_chunk_type: $value'),
   };
 }
 
 final class mtmd_input_chunks extends ffi.Opaque {}
+
+final class mtmd_input_part extends ffi.Struct {
+  external ffi.Pointer<mtmd_input_text> text;
+
+  external ffi.Pointer<mtmd_bitmap> bitmap;
+
+  static ffi.Pointer<mtmd_input_part> $allocate(
+    ffi.Allocator $allocator, {
+    required ffi.Pointer<mtmd_input_text> text,
+    required ffi.Pointer<mtmd_bitmap> bitmap,
+  }) => $allocator<mtmd_input_part>()
+    ..ref.text = text
+    ..ref.bitmap = bitmap;
+}
 
 final class mtmd_input_text extends ffi.Struct {
   external ffi.Pointer<ffi.Char> text;
@@ -26341,6 +29089,59 @@ typedef mtmd_progress_callbackFunction =
     ffi.Bool Function(ffi.Float progress, ffi.Pointer<ffi.Void> user_data);
 typedef Dartmtmd_progress_callbackFunction =
     bool Function(double progress, ffi.Pointer<ffi.Void> user_data);
+
+final class mtmd_video_config extends ffi.Struct {
+  @ffi.UnsignedInt()
+  external int tmplAsInt;
+
+  mtmd_video_template get tmpl => mtmd_video_template.fromValue(tmplAsInt);
+  set tmpl(mtmd_video_template value) => tmplAsInt = value.value;
+
+  @ffi.Float()
+  external double fps;
+
+  @ffi.Int32()
+  external int n_frames;
+
+  @ffi.Int32()
+  external int frame_width;
+
+  @ffi.Int32()
+  external int frame_height;
+
+  static ffi.Pointer<mtmd_video_config> $allocate(
+    ffi.Allocator $allocator, {
+    required mtmd_video_template tmpl,
+    required double fps,
+    required int n_frames,
+    required int frame_width,
+    required int frame_height,
+  }) => $allocator<mtmd_video_config>()
+    ..ref.tmpl = tmpl
+    ..ref.fps = fps
+    ..ref.n_frames = n_frames
+    ..ref.frame_width = frame_width
+    ..ref.frame_height = frame_height;
+}
+
+enum mtmd_video_template {
+  MTMD_VIDEO_TEMPLATE_DEFAULT(0),
+  MTMD_VIDEO_TEMPLATE_LFM3(1),
+  MTMD_VIDEO_TEMPLATE_LFM3_OMNI(2),
+  MTMD_VIDEO_TEMPLATE_QWEN3VL(3);
+
+  final int value;
+  const mtmd_video_template(this.value);
+
+  static mtmd_video_template fromValue(int value) => switch (value) {
+    0 => MTMD_VIDEO_TEMPLATE_DEFAULT,
+    1 => MTMD_VIDEO_TEMPLATE_LFM3,
+    2 => MTMD_VIDEO_TEMPLATE_LFM3_OMNI,
+    3 => MTMD_VIDEO_TEMPLATE_QWEN3VL,
+    _ => throw ArgumentError('Unknown value for mtmd_video_template: $value'),
+  };
+}
+
 typedef off_t = __darwin_off_t;
 typedef ptrdiff_t = __darwin_ptrdiff_t;
 typedef register_t = ffi.Int64;

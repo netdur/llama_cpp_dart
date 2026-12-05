@@ -95,8 +95,11 @@ final class ContextParams {
   /// YaRN original context size.
   final int yarnOrigCtx;
 
-  /// KV-cache defragmentation threshold (`holes / size`). `<= 0` disables.
-  /// Marked deprecated upstream but still wired through.
+  /// KV-cache defragmentation threshold (`holes / size`).
+  ///
+  /// Removed from `llama_context_params` in upstream llama.cpp (b12347);
+  /// retained here as a no-op for source and JSON compatibility.
+  @Deprecated('Removed in upstream llama.cpp; this field is now a no-op.')
   final double defragThreshold;
 
   /// Offload K/Q/V matmul ops to GPU when applicable.
@@ -152,6 +155,7 @@ final class ContextParams {
     this.yarnBetaFast = 32.0,
     this.yarnBetaSlow = 1.0,
     this.yarnOrigCtx = 0,
+    @Deprecated('Removed in upstream llama.cpp; this field is now a no-op.')
     this.defragThreshold = -1.0,
     this.offloadKqv = true,
     this.embeddings = false,
@@ -204,6 +208,7 @@ final class ContextParams {
     double? yarnBetaFast,
     double? yarnBetaSlow,
     int? yarnOrigCtx,
+    @Deprecated('Removed in upstream llama.cpp; this field is now a no-op.')
     double? defragThreshold,
     bool? offloadKqv,
     bool? embeddings,
@@ -234,6 +239,7 @@ final class ContextParams {
       yarnBetaFast: yarnBetaFast ?? this.yarnBetaFast,
       yarnBetaSlow: yarnBetaSlow ?? this.yarnBetaSlow,
       yarnOrigCtx: yarnOrigCtx ?? this.yarnOrigCtx,
+      // ignore: deprecated_member_use_from_same_package
       defragThreshold: defragThreshold ?? this.defragThreshold,
       offloadKqv: offloadKqv ?? this.offloadKqv,
       embeddings: embeddings ?? this.embeddings,
@@ -266,6 +272,7 @@ final class ContextParams {
     'yarnBetaFast': yarnBetaFast,
     'yarnBetaSlow': yarnBetaSlow,
     'yarnOrigCtx': yarnOrigCtx,
+    // ignore: deprecated_member_use_from_same_package
     'defragThreshold': defragThreshold,
     'offloadKqv': offloadKqv,
     'embeddings': embeddings,
@@ -309,6 +316,7 @@ final class ContextParams {
     yarnBetaFast: (json['yarnBetaFast'] as num?)?.toDouble() ?? 32.0,
     yarnBetaSlow: (json['yarnBetaSlow'] as num?)?.toDouble() ?? 1.0,
     yarnOrigCtx: (json['yarnOrigCtx'] as int?) ?? 0,
+    // ignore: deprecated_member_use_from_same_package
     defragThreshold: (json['defragThreshold'] as num?)?.toDouble() ?? -1.0,
     offloadKqv: (json['offloadKqv'] as bool?) ?? true,
     embeddings: (json['embeddings'] as bool?) ?? false,

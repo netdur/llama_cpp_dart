@@ -19,8 +19,8 @@ import 'sampler_params.dart';
 /// Stages whose config is disabled are skipped. `greedy` short-circuits to
 /// argmax sampling and ignores everything else.
 ///
-/// Pass [model] when the chain may use grammar / DRY / infill / logit-bias /
-/// mirostat-v1 — those samplers need the vocab or `n_ctx_train`. A
+/// Pass [model] when the chain may use penalties / grammar / DRY / infill /
+/// logit-bias / mirostat-v1 — those samplers need the vocab or `n_vocab`. A
 /// [StateError] is thrown if a stage is requested without the model.
 final class SamplerFactory {
   SamplerFactory._();
@@ -69,10 +69,20 @@ final class SamplerFactory {
         params.frequencyPenalty != 0.0 ||
         params.presencePenalty != 0.0;
     if (hasPenalty) {
+      final nVocab = model == null
+          ? throw StateError(
+              'SamplerFactory.build: penalties require a model (n_vocab). '
+              'Pass `model:` when building the sampler.',
+            )
+          : b.llama_vocab_n_tokens(model.vocab.pointer);
+      final penaltyLastN = params.penaltyLastN < 0
+          ? model.trainCtx
+          : params.penaltyLastN;
       b.llama_sampler_chain_add(
         chain,
         b.llama_sampler_init_penalties(
-          params.penaltyLastN,
+          nVocab,
+          penaltyLastN,
           params.repeatPenalty,
           params.frequencyPenalty,
           params.presencePenalty,
@@ -93,15 +103,17 @@ final class SamplerFactory {
         allocated.add(s);
         breakerPtrs[i] = s.cast();
       }
+      final dryPenaltyLastN = params.dry.penaltyLastN < 0
+          ? m.trainCtx
+          : params.dry.penaltyLastN;
       b.llama_sampler_chain_add(
         chain,
         b.llama_sampler_init_dry(
           vocab,
-          m.trainCtx,
           params.dry.multiplier,
           params.dry.base,
           params.dry.allowedLength,
-          params.dry.penaltyLastN,
+          dryPenaltyLastN,
           breakerPtrs,
           breakers.length,
         ),

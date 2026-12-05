@@ -127,6 +127,7 @@ final class MultimodalContext implements Finalizable {
               buf,
               m.bytes.length,
               false,
+              b.mtmd_helper_init_opt_default(),
             )
             .bitmap;
         if (bm == nullptr) {
@@ -154,6 +155,7 @@ final class MultimodalContext implements Finalizable {
       textStruct = calloc<mtmd_input_text>();
       textStruct.ref
         ..text = promptPtr.cast()
+        ..text_len = promptPtr.length
         ..add_special = addSpecial
         ..parse_special = parseSpecial;
 
@@ -248,6 +250,7 @@ final class MultimodalContext implements Finalizable {
       textStruct = calloc<mtmd_input_text>();
       textStruct.ref
         ..text = promptPtr.cast()
+        ..text_len = promptPtr.length
         ..add_special = addSpecial
         ..parse_special = parseSpecial;
 
