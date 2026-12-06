@@ -154,16 +154,12 @@ void main() {
   });
 
   group('ChatTemplate', () {
-    test(
-      'builtinNames returns a non-empty list',
-      () {
-        // Engine setup loaded the library; ChatTemplate.builtinNames runs in
-        // the main isolate and uses the same bindings cached there. But the
-        // main isolate hasn't called LlamaLibrary.load directly, so we skip
-        // the check unless that path is exercised. ChatTemplate.apply is
-        // exercised through the worker via the chat tests above.
-      },
-      skip: 'main isolate has no LlamaLibrary.load; covered via worker',
-    );
+    test('builtinNames returns a non-empty list', () {
+      // Engine setup loaded the library; ChatTemplate.builtinNames runs in
+      // the main isolate and uses the same bindings cached there. But the
+      // main isolate hasn't called LlamaLibrary.load directly, so we skip
+      // the check unless that path is exercised. ChatTemplate.apply is
+      // exercised through the worker via the chat tests above.
+    }, skip: 'main isolate has no LlamaLibrary.load; covered via worker');
   });
 }
